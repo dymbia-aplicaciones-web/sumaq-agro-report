@@ -154,6 +154,13 @@ local function fix_table(tbl)
   local rows = rows_of(tbl)
   local ncols = tbl.colspecs and #tbl.colspecs or #tbl.widths
   if ncols < 2 then return tbl end
+  -- Evita que las fichas de entrevistas y videos compriman las etiquetas.
+  if ncols == 2 and rows[1] and cell_text(rows[1][1]):lower() == 'campo' then
+    for i, w in ipairs({ 0.32, 0.66 }) do
+      if tbl.colspecs then tbl.colspecs[i][2] = w else tbl.widths[i] = w end
+    end
+    return tbl
+  end
   local weight, longest_row = {}, 0
   for i = 1, ncols do weight[i] = 0 end
   for _, cells in ipairs(rows) do
@@ -211,6 +218,15 @@ local pass2 = {
 
   Image = normalize_width,
   Table = fix_table,
+
+  -- En el PDF, el Anexo D se consulta dentro del mismo documento.
+  Link = function(el)
+    if el.target == 'annexes/annex-d-evaluation-based-on-heuristics.md' then
+      local heading = pandoc.read('## Evaluación de User Experience según Heurísticas')
+      el.target = '#' .. heading.blocks[1].identifier
+      return el
+    end
+  end,
 
   Para = function(el)
     -- Las imágenes se separan del texto y se centran en su propio bloque
