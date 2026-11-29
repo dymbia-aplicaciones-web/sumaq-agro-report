@@ -1949,33 +1949,53 @@ Este contexto guarda los datos de contacto de cada usuario, registra las coopera
 Este contexto maneja los planes (Semilla, Cooperativa Pro y Asesor Técnico), los pagos con Niubiz y la cuota de parcelas que permite cada plan.
 
 ##### Web Application (Vue 3)
-![class-diagram-03-subscriptions-web.puml.png](assets/img/chapter-IV/class-diagrams/web-application/class-diagram-03-subscriptions-web.puml.png)
-- **Dominio:** `Plan`, `Subscription` y `Payment` representan las entidades del contexto. `PlanCode`, `SubscriptionStatus`, `BillingCycle` y `PaymentStatus` describen sus tipos y estados. La selección de un plan, el envío de un pago y la cancelación de una suscripción se representan mediante objetos JavaScript.
-- **Aplicación:** `SubscriptionsStore`, creado con Pinia, mantiene el catálogo de planes, la suscripción actual y el historial de pagos. Sus acciones cargan los datos, seleccionan un plan, envían un pago y cancelan la suscripción.
-- **Infraestructura:** `SubscriptionsApi` realiza las solicitudes HTTP al API de ASP.NET Core y devuelve `Promise`. Los mappers convierten las respuestas JSON en objetos del dominio.
-- **Presentación:** `PlansCatalogView.vue` muestra los planes; `CheckoutView.vue` permite realizar el pago; y `BillingHistoryView.vue` muestra los pagos y la suscripción.
+
+![web-01-domain.png](assets/img/chapter-IV/class-diagrams/03-subscriptions/web-01-domain.png)
+![web-02-application.png](assets/img/chapter-IV/class-diagrams/03-subscriptions/web-02-application.png)
+![web-03-infrastructure.png](assets/img/chapter-IV/class-diagrams/03-subscriptions/web-03-infrastructure.png)
+![web-04-presentation.png](assets/img/chapter-IV/class-diagrams/03-subscriptions/web-04-presentation.png)
+
+* **`domain/model`:** entidades `Plan`, `Subscription` y `Payment`, con identificadores propios y sin herencia de `BaseEntity`. Los precios y montos utilizan `Money`. `Subscription` referencia el plan y calcula la vigencia y la disponibilidad de parcelas. `PlanCode`, `BillingCycle`, `PaymentStatus`, `SubscriptionStatus` y `SubscriptionSegment` son objetos constantes creados con `Object.freeze`. La función `planForRole` determina el plan permitido según el rol. Los commands son `SelectSubscriptionPlanCommand`, `SubmitPaymentCommand`, `ApplyCouponCommand` y `CancelSubscriptionCommand`.
+* **`infrastructure`:** `SubscriptionsApi` hereda de `BaseApi` y agrupa `PlansApiEndpoint`, `SubscriptionsApiEndpoint` y `PaymentsApiEndpoint`. Los endpoints heredan de `BaseEndpoint` y utilizan `PlanAssembler`, `SubscriptionAssembler` y `PaymentAssembler`. Las llamadas HTTP usan Axios y devuelven `Promise`. `activeSubscriptionGuard` consulta la sesión y la vigencia del plan para permitir el acceso o redirigir al inicio de sesión o al catálogo. El módulo `payment-checkout.js` controla la disponibilidad del checkout y valida la URL de Mercado Pago. `buildReceiptPdf` genera el recibo localmente. La respuesta del checkout es un objeto JSON; no existe una clase `PaymentCheckout` ni su assembler.
+* **`application`:** `useSubscriptionsStore` es un store de Pinia que guarda los planes, la suscripción, los pagos, el ciclo de cobro, el plan seleccionado, el cupón y el resultado del pago de demostración. Utiliza `ref`, `computed` y `watch` de Vue. Expone `loadPlans`, `loadMySubscription`, `selectPlan`, `applyCoupon`, `submitPayment`, `cancelSubscription`, `downloadReceipt` y `resetCheckout`. También calcula `eligiblePlans`, `hasActivePlan`, `currentPlan`, `plotQuota` y `checkoutAmount`.
+* **`presentation`:** vistas `PlansCatalog`, `Checkout`, `PaymentResult` y `BillingHistory`, y componentes `PlanCard`, `SubscriptionsShell` y `CouponForm`. Están implementados como archivos `.vue` con PrimeVue. `CouponForm` existe como componente independiente, aunque no está integrado en la plantilla actual del checkout.
 
 **Relaciones principales:**
 
-- Una `Subscription` se basa en un `Plan` y puede tener varios `Payment`.
-- Cada `Plan` contiene un precio mensual y uno anual, representados mediante `Money`.
-- Las vistas `.vue` utilizan `SubscriptionsStore`, que se comunica con `SubscriptionsApi`.
+* `Subscription` --> `Plan`; `Plan`, `Payment` y `SubmitPaymentCommand` --> `Money`: los precios y montos utilizan el value object del Shared Kernel.
+* `useSubscriptionsStore` --> `SubscriptionsApi` y `useIamStore`: coordina los datos de la suscripción del usuario actual.
+* `useSubscriptionsStore` --> `planForRole`: limita la selección al plan correspondiente al rol.
+* `SubscriptionsApi` --> sus endpoints; cada endpoint --> su assembler: separa las llamadas HTTP de la conversión de recursos.
+* `Checkout` --> `SubscriptionsApi`: solicita el checkout, valida el `checkoutUrl` mediante `validatedCheckoutUrl` y redirige el navegador a Mercado Pago.
+* `PaymentResult` --> `SubscriptionsApi`: toma el identificador del pago desde la URL y solicita su confirmación al backend.
+* `Checkout` --> `useSubscriptionsStore`: coordina la selección, el monto y el pago de demostración.
+* `BillingHistory` --> `useSubscriptionsStore` --> `FileDownloader`: descarga el recibo PDF generado por `SubscriptionsApi.buildReceipt` y `buildReceiptPdf`.
+
+**Estado de implementación:** el checkout y la confirmación requieren `VITE_PAYMENT_CHECKOUT_ENABLED=true`; de lo contrario llaman a `pendingContract`. Los botones de pago de demostración se muestran en desarrollo con `VITE_DEMO_PAYMENTS_ENABLED=true`. Actualmente, `getCouponDiscount` devuelve `null`, por lo que no valida cupones.
 
 ##### RESTful API (ASP.NET Core)
 
-![class-diagram-03-subscription-api.puml.png](assets/img/chapter-IV/class-diagrams/restful-api/class-diagram-03-subscription-api.puml.png)
+![api-01-domain.png](assets/img/chapter-IV/class-diagrams/03-subscriptions/api-01-domain.png)
+![api-02-application.png](assets/img/chapter-IV/class-diagrams/03-subscriptions/api-02-application.png)
+![api-03-infrastructure.png](assets/img/chapter-IV/class-diagrams/03-subscriptions/api-03-infrastructure.png)
+![api-04-interfaces.png](assets/img/chapter-IV/class-diagrams/03-subscriptions/api-04-interfaces.png)
 
-- **Dominio:** `Subscription` es el agregado principal; `Plan` y `Payment` son entidades del contexto. `SubscriptionPeriod` representa las fechas de vigencia. La operación `canRegisterPlot()` comprueba si el usuario todavía dispone de cupo para registrar parcelas. El contexto contempla los eventos `SeedPlanAssignedEvent`, `SubscriptionPlanSelectedEvent`, `PaymentConfirmedEvent`, `SubscriptionActivatedEvent` y `SubscriptionCancelledEvent`.
-- **Aplicación:** `SubscriptionCommandService` y `SubscriptionQueryService` coordinan las operaciones. `UserSignedUpEventHandler` aplica la política P1 y asigna el plan Semilla cuando se registra un usuario. `PaymentConfirmedEventHandler` aplica la política P2 y activa la suscripción cuando se confirma el pago.
-- **Infraestructura:** `SubscriptionRepository` y `PlanRepository` utilizan Entity Framework Core. Un cliente de Niubiz gestiona la comunicación con la pasarela de pagos y valida la autenticidad de las confirmaciones recibidas.
-- **Interfaces:** `PlansController` y `SubscriptionsController` exponen las operaciones de planes y suscripciones. `PaymentsWebhookController` recibe las confirmaciones de Niubiz. `SubscriptionsContextFacade` permite que Field Management consulte el cupo de parcelas del plan.
+* **`domain`:** `Subscription` es el agregado, hereda de `AggregateRoot` e implementa `IAuditableEntity`. Guarda `StartDate` y `EndDate`, y expone `Period` como un `SubscriptionPeriod` calculado a partir de esas fechas. `Plan` está implementado como un `record` persistido y `Payment` como una entidad. Los enums son `EPlanCode`, `EBillingCycle`, `ESubscriptionStatus` y `EPaymentStatus`. También existen `SubscriptionId` y el record `PaymentCheckout`, que contiene las URL del checkout. Los repositorios son `ISubscriptionRepository`, `IPlanRepository` e `IPaymentRepository`. `ISubscriptionTransaction` representa la transacción de actualización de una cuenta.
+* **`application`:** `SubscriptionCommandService` implementa `ISubscriptionCommandService` y atiende la cancelación, el pago de demostración, el inicio del checkout y la confirmación del pago. `PlanCommandService` crea el catálogo. Las consultas están separadas en `PlanQueryService`, `SubscriptionQueryService` y `PaymentQueryService`, con sus interfaces. El puerto `IPaymentGateway` utiliza `CheckoutRequest`, `CheckoutSession` y `ProviderPayment`. `SubscriptionsContextFacade` consulta los límites vigentes y permite bloquear la cuenta. `PlanCatalogReadyEventHandler` implementa `IHostedService` para inicializar el catálogo al arrancar.
+* **`infrastructure`:** `MercadoPagoPaymentGateway` implementa `IPaymentGateway` mediante `HttpClient`, configurado con `MercadoPagoSettings`. Crea preferencias de Checkout Pro y consulta los pagos del proveedor. `PlanRepository`, `SubscriptionRepository` y `PaymentRepository` utilizan Entity Framework Core y `AppDbContext` para persistir en MySQL. `SubscriptionRepository` abre una transacción y bloquea la fila de la cuenta; `PaymentRepository` permite bloquear el pago por referencia. `ModelBuilderExtensions` configura el modelo persistido y `DemoPaymentsConvention` elimina el controlador de demostración cuando está deshabilitado.
+* **`interfaces`:** contiene `PlansController`, `SubscriptionsController`, `SubscriptionPaymentsController`, `PaymentCheckoutsController`, `PaymentConfirmationsController`, `PaymentNotificationsController` y `DemoPaymentsController`. `PlanSelectionAccess` comprueba que el plan corresponda al rol. Los recursos y assemblers convierten las solicitudes y respuestas; `SubscriptionsActionResultAssembler` transforma los resultados en respuestas HTTP. `ISubscriptionsContextFacade` expone `FetchCurrentSeedPlotLimit`, `FetchCurrentCooperativePlotLimit`, `FetchCurrentMemberLimit`, `FetchCurrentPlotLimit` y `LockAccount`.
 
 **Relaciones principales:**
 
-- Cada `Subscription` se basa en un `Plan`.
-- Una `Subscription` contiene su `SubscriptionPeriod` y puede registrar varios `Payment`.
-- Cada `Plan` tiene un precio mensual y uno anual, representados con `Money`.
-- Field Management consulta `SubscriptionsContextFacade` antes de permitir el registro de una nueva parcela.
+* `Subscription` --> `SubscriptionPeriod`: el período se calcula a partir de las fechas guardadas; no se persiste como un objeto separado.
+* `Payment` --> `Subscription`: un pago puede quedar asociado a la suscripción.
+* `SubscriptionCommandService` --> `IPaymentGateway`: el servicio depende del contrato del proveedor.
+* `MercadoPagoPaymentGateway` ..|> `IPaymentGateway`: implementa la creación del checkout y la consulta del pago en Mercado Pago.
+* `PaymentNotificationsController` y `PaymentConfirmationsController` --> `ISubscriptionCommandService`: ambos solicitan la confirmación. El servicio vuelve a consultar al proveedor, localiza la referencia interna y valida el monto y la moneda antes de aprobar el pago. Cuando la solicitud identifica al usuario, también comprueba que el pago le pertenezca.
+* `SubscriptionsContextFacade` ..|> `ISubscriptionsContextFacade`: Profiles y Field Management consultan sus cupos mediante este contrato.
+* `SubscriptionsContextFacade` --> `ISubscriptionRepository`: obtiene el bloqueo transaccional de la cuenta mediante `BeginAccountUpdateAsync`.
+* `PlanCatalogReadyEventHandler` --> `IPlanCommandService`: ejecuta `SeedPlansCommand` al iniciar.
+* `DemoPaymentsConvention` ..> `DemoPaymentsController`: elimina el controlador cuando `Subscriptions:DemoPayments:Enabled` está deshabilitado.
 
 #### 4.7.1.5. Field Management Context
 
@@ -1983,37 +2003,57 @@ Este contexto registra las parcelas con su polígono GPS, gestiona las campañas
 
 ##### Web Application (Vue 3)
 
-![class-diagram-04-field-management-web.puml.png](assets/img/chapter-IV/class-diagrams/web-application/class-diagram-04-field-management-web.puml.png)
+![web-01-domain.png](assets/img/chapter-IV/class-diagrams/04-field-management/web-01-domain.png)
+![web-02-application.png](assets/img/chapter-IV/class-diagrams/04-field-management/web-02-application.png)
+![web-03-infrastructure-1.png](assets/img/chapter-IV/class-diagrams/04-field-management/web-03-infrastructure-1.png)
+![web-04-infrastructure-2.png](assets/img/chapter-IV/class-diagrams/04-field-management/web-04-infrastructure-2.png)
+![web-05-presentation-1.png](assets/img/chapter-IV/class-diagrams/04-field-management/web-05-presentation-1.png)
+![web-06-presentation-2.png](assets/img/chapter-IV/class-diagrams/04-field-management/web-06-presentation-2.png)
 
-- **Dominio:** `FieldPlot`, `CropCampaign`, `CampaignLedger` y `ExpenseEntry` representan las entidades principales. `GeoCoordinate` describe los vértices de la parcela y `SoilBaseline` conserva los datos del análisis de suelo. Las operaciones permiten registrar y delimitar parcelas, iniciar campañas, elegir cultivo y variedad, registrar la siembra y los gastos, fijar el rendimiento esperado y exportar el reporte de costos.
-- **Aplicación:** `FieldManagementStore`, creado con Pinia, mantiene las parcelas, las campañas y el libro de costos mediante `ref` y `computed`. La sincronización de gastos sin conexión se contempla mediante `OfflineSyncService`.
-- **Infraestructura:** `FieldManagementApi` realiza solicitudes HTTP al API de ASP.NET Core y devuelve `Promise`. Los mappers convierten las respuestas JSON en entidades del frontend.
-- **Presentación:** `MyPlotDashboardView.vue`, `RegisteredPlotsView.vue`, `PlotRegistrationForm.vue`, `PlotBoundaryMapView.vue`, `CampaignFinancesView.vue` y `FieldExpenseForm.vue`. `PlotBoundaryMapView.vue` utiliza Leaflet para marcar los vértices de la parcela.
+* **`domain/model`:** clases `FieldPlot`, `CropCampaign`, `CampaignLedger`, `ExpenseEntry`, `GeoCoordinate` y `SoilBaseline`. Las entidades con identificador lo declaran directamente, sin heredar de `BaseEntity`. `CropType`, `CampaignStatus`, `PlotStatus`, `ExpenseCategory`, `SoilTexture` y `YieldUnit` son objetos constantes creados con `Object.freeze`. Hay commands por acción, como `RegisterFieldPlotCommand`, `DelineatePlotBoundaryCommand`, `RecordSoilBaselineCommand`, `StartCropCampaignCommand`, `CloseCropCampaignCommand`, `RecordInputExpenseCommand`, `SetExpectedYieldCommand`, `RecordActualYieldCommand` y `ExportCampaignCostReportCommand`.
+* **`application`:** `useFarmingStore` es un store de Pinia con `ref`, `computed` y `watch` de Vue. Coordina las parcelas, campañas y libros de costos del productor autenticado. Expone `registerPlot`, `delineateBoundary`, `recordSoilBaseline`, `startCampaign`, `updateCampaign`, `closeCampaign`, `recordExpense`, `setExpectedYield`, `recordActualYield`, `exportCostReport` y `syncPendingExpenses`. `CropCampaignSetup` es un tipo JSDoc que agrupa los commands de creación de una campaña. Actualmente, el cupo se obtiene de `SEED_PLAN_PLOT_QUOTA = 4`; este store no depende de `useSubscriptionsStore`.
+* **`infrastructure` (1 de 2):** `FarmingApi` hereda de `BaseApi` y agrupa `FieldPlotsApiEndpoint`, `CropCampaignsApiEndpoint` y `CampaignLedgersApiEndpoint`, que heredan de `BaseEndpoint`. Utilizan `FieldPlotAssembler`, `CropCampaignAssembler` y `CampaignLedgerAssembler` para convertir recursos JSON en modelos y viceversa. Las llamadas HTTP usan Axios y devuelven `Promise`.
+* **`infrastructure` (2 de 2):** `OfflineSync` conserva las operaciones pendientes en `localStorage` y observa la conexión del navegador. `PendingOperation` es un tipo JSDoc y `PendingOperationType` un objeto constante. `PendingExpenseAssembler` serializa los gastos y reconstruye sus commands al sincronizar. La función `buildCostReportPdf` genera localmente el reporte como un `Blob`, que se descarga mediante `FileDownloader`.
+* **`presentation` (1 de 2):** vistas `MyPlotDashboard`, `RegisteredPlots`, `PlotRegistration`, `PlotBoundary`, `PlotDetail`, `SoilAnalysis`, `CampaignStart`, `CampaignHistory`, `CampaignFinances`, `FieldExpense` y `CostReports`. Son componentes `.vue` que utilizan el store, los commands y los componentes visuales del contexto.
+* **`presentation` (2 de 2):** componentes como `PlotBoundaryMap` y `PlotPolygonViewer` (Leaflet), `NdviChartCard` y `CostDistributionCard` (vue-chartjs sobre Chart.js), `CampaignForm`, `CampaignSummaryCard`, `BreakevenPanel`, `PlotQuotaSummary`, `OfflineSyncBanner`, `PlotSavedDialog` y `CloseCampaignDialog`. Los mapas utilizan imágenes de Esri y, en el editor de polígonos, calles de OpenStreetMap. `CampaignSummary` es un tipo JSDoc de presentación construido por `campaignSummaryOf`.
 
 **Relaciones principales:**
 
-- Una `FieldPlot` contiene al menos tres `GeoCoordinate` para delimitar su polígono.
-- Una `FieldPlot` puede tener varias `CropCampaign` a lo largo del tiempo.
-- Cada `CropCampaign` tiene un `CampaignLedger`, que agrupa sus `ExpenseEntry`.
-- Las vistas `.vue` utilizan `FieldManagementStore`, que se comunica con `FieldManagementApi`.
+* `FieldPlot` --> `GeoCoordinate` y `SoilBaseline`: la parcela contiene su polígono y su análisis de suelo.
+* `CampaignLedger` --> `ExpenseEntry` y `ExpenseEntry` --> `Money`: los gastos calculan su importe con el value object del Shared Kernel.
+* `useFarmingStore` --> `FarmingApi`, `useIamStore`, `OfflineSync` y `PendingExpenseAssembler`: coordina la sesión, la persistencia y los gastos pendientes.
+* `OfflineSync` --> `PendingOperation`: mantiene la cola local; el store elimina las operaciones después de confirmar el guardado.
+* `useFarmingStore` --> `buildCostReportPdf` y `FileDownloader`: genera y descarga el reporte.
+* `MyPlotDashboard` --> `useCropHealthStore`: consulta las observaciones satelitales de Crop Health.
+* `NdviChartCard` --> `SatelliteObservation`: recibe las observaciones para construir el gráfico.
+* `PlotDetail` --> `FarmerAdvisoryPanel`: muestra el componente de asesoría de Profiles.
+
+**Estado de implementación:** la eliminación de parcelas no se ejecuta desde el store y los métodos de eliminación de la API llaman a `pendingContract`. La sincronización offline utiliza `clientSyncId` para evitar duplicados al combinar gastos.
+
 ##### RESTful API (ASP.NET Core)
 
-![class-diagram-04-field-management-api.puml.png](assets/img/chapter-IV/class-diagrams/restful-api/class-diagram-04-field-management-api.puml.png)
+![api-01-domain.png](assets/img/chapter-IV/class-diagrams/04-field-management/api-01-domain.png)
+![api-02-application.png](assets/img/chapter-IV/class-diagrams/04-field-management/api-02-application.png)
+![api-03-infrastructure.png](assets/img/chapter-IV/class-diagrams/04-field-management/api-03-infrastructure.png)
+![api-04-interfaces.png](assets/img/chapter-IV/class-diagrams/04-field-management/api-04-interfaces.png)
 
-- **Dominio:** `FieldPlot`, `CropCampaign` y `CampaignLedger` son los agregados principales. `ExpenseEntry` pertenece al libro de costos. Los objetos de valor `PlotBoundary` y `GeoCoordinate` validan la geometría de la parcela y permiten calcular su área en hectáreas. `CampaignLedger` calcula la inversión total, el precio de equilibrio y el precio sugerido.
-- **Aplicación:** `FieldPlotCommandService`, `CropCampaignCommandService`, `CampaignLedgerCommandService` y `FieldManagementQueryService` coordinan las operaciones. Los manejadores de eventos aplican las políticas P3, P8, P9 y P10:
-  - **P3:** al delimitar la parcela, registra el polígono en AgroMonitoring.
-  - **P8:** al iniciar una campaña, abre su libro de costos.
-  - **P9:** al registrar un gasto, recalcula el precio de equilibrio.
-  - **P10:** cuando Harvest Certification informa el peso de un lote entregado, registra el rendimiento real.
-- **Infraestructura:** los repositorios de parcelas, campañas y libros de costos utilizan Entity Framework Core. Un cliente de AgroMonitoring registra los polígonos y `CampaignCostReportGenerator` genera el reporte de costos en PDF.
-- **Interfaces:** `FieldPlotsController`, `CropCampaignsController` y `FinancesController` exponen las operaciones HTTP. `FieldManagementContextFacade` proporciona a otros contextos los datos de la parcela y la campaña. `ExternalSubscriptionService` consulta el cupo del plan antes de registrar una parcela.
+* **`domain`:** los agregados son `FieldPlot`, `CropCampaign` y `CampaignLedger`, que heredan de `AggregateRoot`. `CampaignLedger` contiene las entidades `ExpenseEntry`. Los value objects son `FieldPlotId`, `CropCampaignId`, `CropSeason`, `PlotBoundary`, `GeoCoordinate`, `SoilBaseline` y `Money`. Este `Money` pertenece a Farming y se utiliza para redondear y calcular importes; `ExpenseEntry.UnitPrice` se almacena como `decimal`. Los tipos de cultivo, estados, categorías, texturas y unidades se representan mediante cadenas validadas. Los events son `PlotBoundaryDelineatedEvent`, `FieldPlotPolygonLinkedEvent`, `CropCampaignStartedEvent`, `SowingDateRecordedEvent` y `CropCampaignClosedEvent`.
+* **`application`:** `FieldPlotCommandService`, `CropCampaignCommandService` y `CampaignLedgerCommandService` implementan sus interfaces de commands. Las consultas se implementan en `FieldPlotQueryService`, `CropCampaignQueryService` y `CampaignLedgerQueryService`. `FarmingContextFacade` publica las consultas para otros contextos mediante `IFieldPlotFacade`. El puerto de monitoreo es `IPolygonMonitoring`. `ExternalSubscriptionsService` y `ExternalProfilesService` encapsulan las consultas de cupos y pertenencia del socio. Los handlers `CropCampaignStartedEventHandler` y `CropCampaignClosedEventHandler` trabajan directamente con `ICampaignLedgerRepository` para abrir y congelar el libro. `PlotBoundaryDelineatedEventHandler` encola la integración con AgroMonitoring mediante `IAfterCommitActions`.
+* **`infrastructure`:** `PolygonMonitoring` implementa `IPolygonMonitoring` mediante `HttpClient`. Su operación `ReplaceAsync` intenta eliminar el polígono anterior y registra el nuevo en AgroMonitoring con geometría GeoJSON. Construye solicitudes JSON con objetos anónimos y lee respuestas con `JsonElement`. `FieldPlotRepository`, `CropCampaignRepository` y `CampaignLedgerRepository` heredan de `BaseRepository<T>` e implementan sus interfaces. Utilizan Entity Framework Core y `AppDbContext` para persistir en MySQL. `ModelBuilderExtensions.ApplyFarmingConfiguration` configura identificadores, relaciones, índices y control de concurrencia.
+* **`interfaces`:** contiene `FieldPlotsController`, `FieldPlotPolygonsController`, `FieldPlotSoilBaselinesController`, `CropCampaignsController`, `CropCampaignClosuresController`, `FieldPlotCropCampaignsController`, `CampaignLedgersController`, `CampaignLedgerExpensesController`, `CampaignLedgerYieldEstimatesController` y `CropCampaignLedgersController`. Los recursos y assemblers convierten las solicitudes y respuestas; `FarmingActionResultAssembler` transforma los resultados en respuestas HTTP. `IFarmingContextFacade` e `IFieldPlotFacade` exponen las consultas que utilizan otros contextos, con los records `FieldPlotLocation` y `FieldPlotMonitoring`.
 
 **Relaciones principales:**
 
-- `PlotBoundary` contiene al menos tres `GeoCoordinate` distintos que definen el polígono.
-- `CampaignLedger` contiene los `ExpenseEntry` de la campaña.
-- Al registrar la fecha de siembra, el servicio de campañas publica `SowingDateRecordedEvent`. Crop Health utiliza ese evento para programar el monitoreo satelital, según la política P4.
+* `CampaignLedger` "1" *-- "*" `ExpenseEntry`: el libro contiene sus gastos.
+* `ExpenseEntry` ..> `Money`: utiliza el value object para redondear el precio y calcular el total, pero guarda `UnitPrice` como `decimal`.
+* `FieldPlot` *-- `GeoCoordinate` y `SoilBaseline`: almacena los vértices del polígono y el análisis de suelo.
+* `FieldPlot` ..> `PlotBoundary`: valida el polígono y calcula su área antes de guardar los vértices.
+* `CropCampaign` *-- `FieldPlotId` y `CampaignLedger` *-- `CropCampaignId`: los agregados se relacionan mediante identificadores tipados.
+* `CropCampaign` ..> `CropCampaignStartedEvent` y `CropCampaignClosedEvent`: registra los eventos que abren y congelan el libro mediante sus handlers.
+* `PolygonMonitoring` ..|> `IPolygonMonitoring`: implementa la integración con AgroMonitoring.
+* `FieldPlotCommandService` --> `IExternalSubscriptionsService` e `IExternalProfilesService`: revisa el cupo de parcelas y que el directivo gestione al socio indicado.
+* `ExternalSubscriptionsService` ..> `ISubscriptionsContextFacade` y `ExternalProfilesService` ..> `IProfilesContextFacade`: realizan las consultas entre contextos mediante ACL.
+* `FarmingContextFacade` ..|> `IFieldPlotFacade` --|> `IFarmingContextFacade`: ofrece las consultas de parcelas a Profiles, Crop Health y Harvest Certification.
 
 #### 4.7.1.6. Crop Health Context
 
