@@ -2061,39 +2061,52 @@ Este contexto monitorea la salud del cultivo con imágenes satelitales y el clim
 
 ##### Web Application (Vue 3)
 
-![class-diagram-05-crop-health-web.puml.png](assets/img/chapter-IV/class-diagrams/web-application/class-diagram-05-crop-health-web.puml.png)
+![web-01-domain.png](assets/img/chapter-IV/class-diagrams/05-crop-health/web-01-domain.png)
+![web-02-application.png](assets/img/chapter-IV/class-diagrams/05-crop-health/web-02-application.png)
+![web-03-infrastructure-1.png](assets/img/chapter-IV/class-diagrams/05-crop-health/web-03-infrastructure-1.png)
+![web-04-infrastructure-2.png](assets/img/chapter-IV/class-diagrams/05-crop-health/web-04-infrastructure-2.png)
+![web-05-presentation.png](assets/img/chapter-IV/class-diagrams/05-crop-health/web-05-presentation.png)
 
-- **Dominio:** `SatelliteObservation`, `ClimateForecast`, `AgroclimaticAlert`, `ActionStep`, `RegionalBulletin`, `PestReport`, `FieldInspection` y `TechnicalPrescription` representan las entidades del contexto. Las operaciones del usuario incluyen reportar una plaga con fotografía, evaluar el daño, programar y completar inspecciones, emitir recetas técnicas, registrar la aplicación del tratamiento, evaluar su efectividad, completar pasos de un plan de acción, cerrar alertas y publicar boletines regionales.
-- **Aplicación:** `CropHealthStore`, creado con Pinia, mantiene las observaciones, los pronósticos, las alertas, los reportes de plagas y las recetas mediante `ref` y `computed`. La sincronización de reportes sin conexión se contempla mediante `OfflineSyncService` y un `clientSyncId` para evitar duplicados.
-- **Infraestructura:** `CropHealthApi` realiza solicitudes HTTP y devuelve `Promise`. `CropHealthMapper` transforma las respuestas JSON del API en entidades del frontend. El envío de fotografías utiliza `FormData`.
-- **Presentación:** `CropHealthView.vue` muestra el mapa y las capas NDVI/NDWI; `AgriculturalAlertsView.vue` y `AlertDetailView.vue` presentan las alertas y sus planes de acción; `AdvisorConsultationView.vue`, `PestReportForm.vue`, `DiagnosisInboxView.vue` y `PrescriptionForm.vue` apoyan el seguimiento de plagas; `RegionalBulletinForm.vue` permite emitir boletines. El mapa utiliza Leaflet.
+* **`domain.model`:** entidades `SatelliteObservation`, `ClimateForecast`, `AgroclimaticAlert`, `PestReport`, `FieldInspection` y `TechnicalPrescription`, y los modelos `CaseAssessment` y `TreatmentFollowUp`, que validan las evaluaciones y los seguimientos de tratamiento. Los commands son `RecordSatelliteObservationCommand`, `RecordClimateForecastCommand`, `IssueAgroclimaticAlertCommand`, `RecordPestReportCommand`, `ScheduleFieldInspectionCommand` e `IssueTechnicalPrescriptionCommand`.
+* **`infrastructure`:** `CropHealthApi` agrupa `SatelliteObservationsApiEndpoint`, `ClimateForecastsApiEndpoint`, `AgroclimaticAlertsApiEndpoint`, `PestReportsApiEndpoint`, `FieldInspectionsApiEndpoint` y `TechnicalPrescriptionsApiEndpoint`, cada uno con su assembler. También permite importar observaciones y pronósticos, consultar y publicar boletines, y obtener imágenes satelitales. `CaseAssessmentsApi` y `TreatmentFollowUpsApi` gestionan las evaluaciones y los seguimientos. `createSatelliteIndexTileLayer` crea la capa de teselas satelitales para Leaflet.
+* **`application`:** `useCropHealthStore`, implementado con Pinia, guarda las observaciones, alertas, pronósticos, reportes, inspecciones, recetas, seguimientos y evaluaciones. Expone acciones como `loadObservations`, `loadAlerts`, `loadClinicalData`, `recordReport`, `scheduleInspection`, `completeInspection`, `issuePrescription`, `applyPrescription`, `recordFollowUp` y `recordAssessment`. `useSatelliteImageryStore` administra los metadatos y la descarga de teselas de las imágenes satelitales.
+* **`presentation`:** vistas `CropHealth`, `AgriculturalAlerts`, `PestReportForm`, `DiagnosisInbox`, `FarmerCase`, `FieldInspections`, `PrescriptionForm`, `Prescriptions` y `AdvisorPlots`; y componentes `PlotSelector`, `SatelliteImport` y `RegionalBulletins`. Los composables `useSatelliteImport` y `useRegionalBulletins` gestionan la importación de observaciones y la consulta y publicación de boletines.
 
 **Relaciones principales:**
 
-- Una `AgroclimaticAlert` contiene uno o más `ActionStep`.
-- Un `PestReport` puede tener varias `FieldInspection` y, según este diseño, como máximo una `TechnicalPrescription`.
-- Las vistas `.vue` utilizan `CropHealthStore`, que se comunica con `CropHealthApi`.
+* `CropHealthApi` --|> `BaseApi`; los seis endpoints --|> `BaseEndpoint` y utilizan su assembler correspondiente.
+* `useCropHealthStore` --> `CropHealthApi`, `CaseAssessmentsApi` y `TreatmentFollowUpsApi`: consulta y actualiza los datos del contexto.
+* `useCropHealthStore` --> `useIamStore` y `useFarmingStore`: lee el usuario de la sesión y las parcelas del productor, y comparte la selección de la parcela.
+* `useCropHealthStore` --> `FarmingApi`, `ProfilesApi` y `PlotAdvisorAssignmentsApi`: consulta las parcelas, los perfiles y las asignaciones de los asesores.
+* `CropHealth` --> `useSatelliteImageryStore` y `createSatelliteIndexTileLayer`: carga y representa las imágenes satelitales con Leaflet.
+* `SatelliteImport` --> `useSatelliteImport` --> `CropHealthApi`: importa las observaciones satelitales.
+* `RegionalBulletins` --> `useRegionalBulletins` --> `CropHealthApi`: consulta y publica boletines regionales.
+* `DiagnosisInbox` --> `FarmerAdvisoryPanel`: la bandeja muestra el panel de asesoría de Profiles.
 
 ##### RESTful API (ASP.NET Core)
 
-![class-diagram-05-crop-health-api.puml.png](assets/img/chapter-IV/class-diagrams/restful-api/class-diagram-05-crop-health-api.puml.png)
+![api-02-domain-2.png](assets/img/chapter-IV/class-diagrams/05-crop-health/api-02-domain-2.png)
+![api-03-application-1.png](assets/img/chapter-IV/class-diagrams/05-crop-health/api-03-application-1.png)
+![api-04-application-2.png](assets/img/chapter-IV/class-diagrams/05-crop-health/api-04-application-2.png)
+![api-01-domain-1.png](assets/img/chapter-IV/class-diagrams/05-crop-health/api-01-domain-1.png)
+![api-05-application-3.png](assets/img/chapter-IV/class-diagrams/05-crop-health/api-05-application-3.png)
+![api-06-infrastructure.png](assets/img/chapter-IV/class-diagrams/05-crop-health/api-06-infrastructure.png)
+![api-07-interfaces.png](assets/img/chapter-IV/class-diagrams/05-crop-health/api-07-interfaces.png)
 
-- **Dominio:** `SatelliteObservation`, `ClimateForecast`, `AgroclimaticAlert`, `RegionalBulletin`, `PestReport`, `FieldInspection` y `TechnicalPrescription` son los agregados del contexto. `SatelliteObservation` identifica imágenes con exceso de nubosidad y analiza anomalías o estrés hídrico; `ClimateForecast` permite detectar riesgo de helada. Los objetos de valor son `VegetationIndexes` (NDVI y NDWI), `TemperatureRange`, `PhotoEvidence` y `Dosage`. `PestReport` conserva un `clientSyncId` para evitar duplicados cuando se sincronizan reportes creados sin conexión.
-- **Aplicación:** `SatelliteMonitoringCommandService`, `AgroclimaticAlertCommandService`, `AgronomicAdvisoryCommandService` y `CropHealthQueryService` coordinan las operaciones. Los manejadores de eventos aplican estas políticas:
-  - **P4:** `SowingDateRecordedEventHandler` programa el monitoreo después de registrar la siembra.
-  - **P5:** `CropRiskDetectedEventHandler` genera una alerta ante anomalías de vegetación, estrés hídrico o riesgo de helada.
-  - **P6:** `AgroclimaticAlertRaisedEventHandler` notifica al productor y al agrónomo.
-  - **P7:** `PestEvidencePhotoUploadedEventHandler` avisa al agrónomo asignado cuando se registra evidencia de una plaga.
-- **Procesamiento programado:** `SatelliteMonitoringScheduler` contempla la consulta de imágenes cada cinco días y del pronóstico climático diariamente.
-- **Infraestructura:** los repositorios utilizan Entity Framework Core. `AgroMonitoringClient` obtiene imágenes, índices de vegetación y datos climáticos; `PhotoStorageService` almacena las fotografías de plagas.
-- **Interfaces:** `MonitoringController`, `AlertsController` y `AdvisoryController` exponen las operaciones HTTP. Las notificaciones utilizan el contrato `INotificationSender` del Shared Kernel.
-- **Comunicación con otros contextos:** `ExternalFieldManagementService` obtiene el polígono de la parcela y `ExternalProfilesService` consulta el agrónomo asignado y sus datos de contacto.
+* **`domain`:** los agregados son `SatelliteObservation`, `ClimateForecast`, `AgroclimaticAlert`, `PestReport`, `FieldInspection`, `TechnicalPrescription` y `RegionalBulletin`, que heredan de `AggregateRoot`. Los value objects son `NdviIndex`, `NdwiIndex` y `Percentage`; las enumeraciones son `AgroclimaticAlertSeverity` y `PestReportSeverity`. Los estados de reportes, inspecciones y recetas se guardan como cadenas. Los eventos son `SatelliteObservationRecordedEvent`, `ClimateForecastRecordedEvent`, `AgroclimaticAlertIssuedEvent`, `PestReportRecordedEvent` y `FieldInspectionCompletedEvent`. También contiene los commands, queries, las interfaces de repositorio y los errores `CropError` y `CropErrors`.
+* **`application`:** servicios de commands y queries para cada agregado, con sus interfaces e implementaciones, como `IPestReportCommandService` / `PestReportCommandService` e `IPestReportQueryService` / `PestReportQueryService`. Los commands devuelven `Result<T>` y confirman los cambios mediante `IUnitOfWork`. Los puertos son `ISatelliteImagery`, `IWeatherForecasting`, `IExternalFarmingService`, `IExternalIamService` e `ISatelliteImportQueue`. `ExternalFarmingService` y `ExternalIamService` consultan otros contextos mediante ACL. Los event handlers atienden los eventos del contexto y `FieldPlotPolygonLinkedEvent` de Farming. `SatelliteImportJobProcessor` procesa las importaciones satelitales en segundo plano.
+* **`infrastructure`:** `AgroMonitoringSatelliteImagery` y `AgroMonitoringWeatherForecast` consultan AgroMonitoring mediante `HttpClient`. Los repositorios, como `PestReportRepository` y `SatelliteObservationRepository`, utilizan Entity Framework Core y `AppDbContext`. `ModelBuilderExtensions` configura el mapeo de los agregados. `SatelliteImportQueue` mantiene una cola en memoria mediante `Channel<SatelliteImportJob>` y `SatelliteImportWorker` consume sus trabajos.
+* **`interfaces`:** controllers `SatelliteObservationsController`, `ClimateForecastsController`, `AgroclimaticAlertsController`, `PestReportsController`, `FieldInspectionsController`, `TechnicalPrescriptionsController` y `RegionalBulletinsController`. También contiene `SatelliteObservationImportsController`, `ClimateForecastImportsController`, `FieldInspectionCompletionsController` y `TechnicalPrescriptionApplicationsController`. Los resources y assemblers transforman las solicitudes y respuestas HTTP. `CropActionResultAssembler` convierte los resultados en respuestas HTTP y utiliza `ProblemDetailsFactory` para los errores.
 
-**Relaciones principales:**
+* **Relaciones principales:**
 
-- Una `AgroclimaticAlert` contiene uno o más `ActionStep`.
-- Cada `FieldInspection` y `TechnicalPrescription` se vincula con un `PestReport`; un reporte puede tener varias inspecciones y, según este diseño, como máximo una receta.
-- Cada `SatelliteObservation` contiene sus `VegetationIndexes`.
+* Los siete agregados --|> `AggregateRoot`: registran eventos mediante `AddDomainEvent` cuando corresponde.
+* `SatelliteObservation` ..> `NdviIndex`, `NdwiIndex` y `Percentage`; `ClimateForecast` ..> `Percentage`: utilizan estos value objects para validar los valores numéricos. Los agregados guardan los valores como números y los eventos correspondientes contienen los value objects.
+* `AgroMonitoringSatelliteImagery` ..|> `ISatelliteImagery` y `AgroMonitoringWeatherForecast` ..|> `IWeatherForecasting`.
+* `FieldInspection` ..> `FieldInspectionCompletedEvent` (*registers*) y `FieldInspectionCompletedEventHandler` ..> `FieldInspectionCompletedEvent` (*handles*): el handler obtiene el reporte mediante `IPestReportRepository` y lo marca como inspeccionado si está pendiente.
+* `ExternalFarmingService` ..> `IFieldPlotFacade` y `ExternalIamService` ..> `IIamContextFacade`: consultan el identificador del polígono de AgroMonitoring, la región, los propietarios y sus correos.
+* `AgroclimaticAlertIssuedEventHandler` --> `IEmailSender` e `IAfterCommitActions`: programa el envío de alertas HIGH o CRITICAL después del commit, si el correo está habilitado.
+* `FieldPlotPolygonLinkedEventHandler` --> `ISatelliteImportQueue` e `IAfterCommitActions`: encola la importación después del commit. `SatelliteImportWorker` consume el trabajo y ejecuta `SatelliteImportJobProcessor`.
 
 
 #### 4.7.1.7. Harvest Certification Context
