@@ -1842,39 +1842,47 @@ Este contexto registra a los usuarios, los autentica con JWT, maneja sus roles y
 
 #####  Web Application (Vue 3)
 
-![class-diagram-01-iam-web.puml.png](assets/img/chapter-IV/class-diagrams/web-application/class-diagram-01-iam-web.puml.png)
+![web-01-domain.png](assets/img/chapter-IV/class-diagrams/01-iam/web-01-domain.png)
+![web-02-application.png](assets/img/chapter-IV/class-diagrams/01-iam/web-02-application.png)
+![web-03-infrastructure.png](assets/img/chapter-IV/class-diagrams/01-iam/web-03-infrastructure.png)
+![web-04-presentatio.png](assets/img/chapter-IV/class-diagrams/01-iam/web-04-presentatio.png)
 
-- **Dominio:** `User` y `AuthenticatedUser` representan al usuario y su sesión. `AuthenticatedUser` contiene el token y permite comprobar roles mediante `hasRole(role)`. `UserRole` define `FARMER`, `COOPERATIVE_MANAGER` y `AGRONOMIST`. Los datos de registro, inicio de sesión y recuperación de contraseña se representan como objetos JavaScript.
-- **Aplicación:** `AuthStore`, creado con Pinia, mantiene el usuario actual, el token y el estado de autenticación mediante `ref` y `computed`. Ofrece acciones para registrarse, iniciar sesión, cerrar sesión y recuperar la contraseña.
-- **Infraestructura:** `AuthService` realiza las solicitudes HTTP al API de ASP.NET Core y `AuthMapper` transforma las respuestas JSON en objetos del dominio. El cliente HTTP adjunta el token JWT a las solicitudes que lo requieren.
-- **Navegación:** Vue Router protege las rutas privadas mediante `beforeEach`, consultando el estado de `AuthStore`.
-- **Presentación:** `SignUpForm.vue`, `SignInForm.vue`, `ForgotPasswordForm.vue`, `ResetPasswordForm.vue` y `LogoutMenuItem.vue` permiten realizar las acciones de IAM desde la interfaz.
+* **`domain.model`:** `User` representa un descriptor del usuario con identificador, nombre visible, segmento y ruta inicial. `AuthenticatedUser` representa la sesión autenticada y contiene el correo, nombre, roles y token JWT. Ambas entidades exponen `hasRole(...roles)`. `UserRole` define los valores `FARMER`, `COOPERATIVE_DIRECTOR` y `AGRONOMIST` mediante un objeto JavaScript inmutable.
+* **`infrastructure`:** `IamApi` realiza las solicitudes de registro, inicio de sesión y recuperación de contraseña. Utiliza `AuthenticationAssembler` para construir los datos enviados y convertir la respuesta de autenticación en `AuthenticatedUser`. `authenticationGuard` protege las rutas y `canOpenWorkspace` verifica el acceso según el rol. `iam.interceptor.js` incorpora el JWT en las solicitudes protegidas e invalida la sesión ante un 401 correspondiente a la sesión vigente. `session-storage.js` permite guardar, restaurar y eliminar la sesión en `sessionStorage`, comprobando su expiración.
+* **`application`:** `IamStore`, implementado con Pinia, mantiene `currentUser` y expone las propiedades calculadas `currentUserId`, `currentRole` e `isSignedIn`. Proporciona `signUp`, `signIn`, `signOut`, `hasRole`, `requestPasswordReset`, `resetPassword` y `checkExpiration`. La función `authenticationErrorKey` selecciona el mensaje de error según la operación y la respuesta HTTP.
+* **`presentation`:** `AuthForm` implementa registro, inicio de sesión, solicitud de recuperación y restablecimiento mediante los modos `signUp`, `signIn`, `forgot` y `reset`. Mantiene localmente los campos, el estado de carga, los errores y la confirmación de la operación. Utiliza `AuthLayout`, que incluye el selector de idioma. `AuthenticationSection` muestra el usuario y sus opciones de cuenta. `iam-routes.js` asigna cada ruta al modo correspondiente de `AuthForm`.
 
 **Relaciones principales:**
 
-- `AuthStore` mantiene como máximo un `AuthenticatedUser` activo.
-- `AuthStore` utiliza `AuthService` para comunicarse con el API.
-- `AuthService` utiliza `AuthMapper` para transformar las respuestas.
-- Los formularios `.vue` envían los datos ingresados a las acciones de `AuthStore`.
-- Vue Router consulta `AuthStore` antes de permitir el acceso a rutas privadas.
-
+* `IamApi` --|> `BaseApi` y --> `AuthenticationAssembler`: utiliza el cliente HTTP compartido y transforma los datos de autenticación.
+* `AuthenticationAssembler` --> `AuthenticatedUser`: construye el usuario autenticado a partir de la respuesta de inicio de sesión.
+* `IamStore` --> `IamApi` y `AuthenticatedUser`: llama a la API y mantiene el usuario de la sesión.
+* `IamStore` --> `session-storage.js` e `iam.interceptor.js`: conserva la sesión y configura las funciones que permiten consultarla o invalidarla.
+* `AuthForm` --> `IamStore` y `AuthLayout`: envía las operaciones del formulario y utiliza la estructura visual de autenticación.
+* `authenticationGuard` --> `IamStore` y `canOpenWorkspace`: comprueba la sesión y los permisos antes de abrir una ruta privada.
+* `AuthenticationSection` --> `IamStore`: obtiene el usuario actual y permite cerrar sesión.
 
 ##### RESTful API (ASP.NET Core)
-![class-diagram-01-IAM-api.puml.png](assets/img/chapter-IV/class-diagrams/restful-api/class-diagram-01-IAM-api.puml.png)
 
-- **Dominio:** `User` es el agregado principal y contiene un `EmailAddress`, la contraseña protegida mediante hash y sus roles. `Role` representa los valores `ROLE_FARMER`, `ROLE_COOPERATIVE_MANAGER` y `ROLE_AGRONOMIST`. `PasswordResetToken` almacena un código temporal, su vencimiento y si ya fue utilizado. El contexto contempla los eventos `UserSignedUpEvent` y `UserSignedInEvent`.
-- **Aplicación:** `UserCommandService`, `UserQueryService` y `RoleCommandService` definen las operaciones de escritura, consulta y gestión de roles. Sus implementaciones coordinan los repositorios, la generación de tokens y el envío de notificaciones.
-- **Seguridad:** un servicio de hashing protege y verifica las contraseñas. Un servicio de tokens genera los JWT. La autenticación JWT de ASP.NET Core valida los tokens recibidos y las políticas de autorización controlan el acceso según el rol.
-- **Infraestructura:** los repositorios de usuarios, roles y tokens de recuperación utilizan Entity Framework Core para acceder a la base de datos. El correo de recuperación se envía mediante el contrato `INotificationSender` del Shared Kernel.
-- **Interfaces:** `AuthenticationController` expone el registro, el inicio de sesión y la recuperación de contraseña; `UsersController` expone las consultas de usuarios. `IamContextFacade` ofrece a otros contextos operaciones controladas para consultar usuarios y asignar roles.
+![api-02-Application.png](assets/img/chapter-IV/class-diagrams/01-iam/api-02-Application.png)
+![api-01-domain.png](assets/img/chapter-IV/class-diagrams/01-iam/api-01-domain.png)
+![api-03-Infrastructure.png](assets/img/chapter-IV/class-diagrams/01-iam/api-03-Infrastructure.png)
+![api-04-interfaces.png](assets/img/chapter-IV/class-diagrams/01-iam/api-04-interfaces.png)
+
+* **`domain`:** `User` es el agregado y hereda de `AggregateRoot`. Guarda su identificador `UserId`, el correo como `string`, el hash de la contraseña y una colección de `Role`. El correo se normaliza mediante el value object `EmailAddress`. `ERoles` define `Farmer`, `CooperativeDirector` y `Agronomist`, representados en la API como `ROLE_FARMER`, `ROLE_COOPERATIVE_DIRECTOR` y `ROLE_AGRONOMIST`. `PasswordResetToken` guarda el digest del código de recuperación, su vencimiento y si fue utilizado. Los commands son `SignUpCommand`, `SignInCommand`, `RequestPasswordResetCommand`, `ResetPasswordCommand` y `SeedRolesCommand`. Los puertos de persistencia son `IUserRepository`, `IRoleRepository` e `IPasswordResetTokenRepository`.
+* **`application`:** `UserCommandService`, `RoleCommandService` y `PasswordRecoveryService` implementan `IUserCommandService`, `IRoleCommandService` e `IPasswordRecoveryService`. `UserQueryService` implementa las consultas de usuarios. Los puertos son `IHashingService`, `ITokenService`, `IPasswordResetTokenCodec`, `IPasswordResetEmail` e `IInitialProfiles`. `InitialProfiles` conecta IAM con la fachada de Profiles. `ApplicationReadyEventHandler` crea el catálogo de roles al iniciar la aplicación. `IamContextFacade`, ubicada en `Application/Acl`, implementa las consultas que IAM ofrece a otros contextos.
+* **`infrastructure`:** `HashingService` genera y verifica hashes con BCrypt; `TokenService` genera y valida tokens JWT; y `SecurePasswordResetTokenCodec` genera códigos aleatorios y calcula su digest SHA-256. `BrevoPasswordResetEmail` envía el correo de recuperación, mientras que `DisabledPasswordResetEmail` se utiliza cuando el envío está deshabilitado por configuración. `UserRepository`, `RoleRepository` y `PasswordResetTokenRepository` implementan la persistencia mediante Entity Framework Core. `RequestAuthorizationMiddleware` procesa el token Bearer y carga al usuario; `AuthorizeAttribute` comprueba la autorización y los roles, y `AllowAnonymousAttribute` permite el acceso público.
+* **`interfaces`:** `UsersController` atiende el registro y `TokensController` el inicio de sesión. `PasswordRecoveryRequestsController` recibe las solicitudes de recuperación y `PasswordResetsController` realiza el cambio de contraseña. Los recursos y assemblers transforman las solicitudes y respuestas de la API. `IamActionResultAssembler` convierte los resultados de los servicios en respuestas HTTP. `IIamContextFacade` publica el contrato de integración con otros contextos e `IamAccount` representa la información de cuenta que devuelve.
 
 **Relaciones principales:**
 
-- Un `User` tiene uno o más `Role`.
-- Un `User` puede tener varios `PasswordResetToken` a lo largo del tiempo.
-- `UserCommandService` utiliza `INotificationSender` para enviar el correo de recuperación.
-- Al registrar un usuario, IAM publica `UserSignedUpEvent` para que el contexto de suscripciones pueda asignarle el plan Semilla, según la política P1. que Subscriptions and Payments escucha para asignarle el plan Semilla (política P1).
-
+* `User` --|> `AggregateRoot`: el usuario reutiliza la base de los agregados del Shared Kernel.
+* `User` "*" -- "*" `Role`: los usuarios y los roles mantienen una asociación de muchos a muchos.
+* `UserCommandService` --> `IUserRepository`, `IRoleRepository`, `IHashingService` e `ITokenService`: el servicio utiliza contratos para persistir usuarios, comprobar contraseñas y generar tokens.
+* `UserCommandService` --> `IInitialProfiles`, y `InitialProfiles` --> `IProfilesContextFacade`: durante el registro se crea el perfil y, cuando corresponde a un agrónomo, se aceptan sus invitaciones pendientes.
+* `TokensController` --> `IProfilesContextFacade`: consulta el nombre del perfil para incluirlo en la respuesta de inicio de sesión.
+* `BrevoPasswordResetEmail` y `DisabledPasswordResetEmail` ..|> `IPasswordResetEmail`: la recuperación de contraseña depende del puerto de correo.
+* `IamContextFacade` ..|> `IIamContextFacade`: otros contextos consultan las cuentas y sus roles mediante este contrato.
 #### 4.7.1.3. Profiles Context
 
 Este contexto guarda los datos de contacto de cada usuario, registra las cooperativas con su padrón de socios y controla qué agrónomo atiende cada parcela.
