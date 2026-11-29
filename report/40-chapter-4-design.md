@@ -2115,34 +2115,48 @@ Este contexto registra los lotes que llegan al acopio, califica su calidad (cali
 
 ##### Web Application (Vue 3)
 
-![class-diagram-06-harvest-certification-web.puml.png](assets/img/chapter-IV/class-diagrams/web-application/class-diagram-06-harvest-certification-web.puml.png)
+![web-01-domain.png](assets/img/chapter-IV/class-diagrams/06-harvest-certification/web-01-domain.png)
+![web-02-application.png](assets/img/chapter-IV/class-diagrams/06-harvest-certification/web-02-application.png)
+![web-03-infrastructure.png](assets/img/chapter-IV/class-diagrams/06-harvest-certification/web-03-infrastructure.png)
+![web-04-presentation.png](assets/img/chapter-IV/class-diagrams/06-harvest-certification/web-04-presentation.png)
 
-- **Dominio:** `HarvestBatch`, `RepresentativeSample`, `PotatoCaliberGrading`, `CoffeeCuppingResult`, `QualityCertificate` y `PublicTraceabilityRecord` representan los datos del contexto. Las operaciones permiten registrar y pesar un lote, extraer una muestra, calificar papa o café, emitir el certificado y consultar su trazabilidad mediante el QR.
-- **Aplicación:** `HarvestCertificationStore`, creado con Pinia, mantiene los lotes de la cooperativa, los certificados del socio y el resultado de la verificación pública.
-- **Infraestructura:** `HarvestCertificationApi` realiza solicitudes HTTP y devuelve `Promise`. Los mappers transforman las respuestas JSON del API en objetos del frontend.
-- **Presentación:** `HarvestBatchRegistrationView.vue`, `HarvestGradingSheetView.vue`, `HarvestCertificatesView.vue` y `PublicTraceabilityView.vue`. La ruta de trazabilidad pública puede abrirse al escanear el QR sin iniciar sesión.
+* **`domain.model`:** entidades `HarvestBatch` y `QualityCertificate`, que declaran directamente sus identificadores. `HarvestBatch` guarda los datos de origen, los pesos, la muestra, la calificación y el estado del lote; expone `netKg` y `canIssueCertificate`. `QualityCertificate` guarda el número, el hash SHA-256, el token de verificación, el emisor y el estado; ofrece `isActive()` e `isDemo()`. Los tipos `QualityCategory`, `CertificateStatus`, `BatchStatus` y `HarvestCropType` se implementan como objetos congelados. El módulo `quality-grading.js` contiene `netWeightKg`, `validateEvaluation` y `classifyQuality`.
+* **`infrastructure`:** `HarvestCertificationApi` hereda de `BaseApi` y crea dos clientes `BaseEndpoint` para los lotes y los certificados. Ofrece consultas, registro de lotes, pasos de evaluación, emisión, búsqueda, revocación, descarga y verificación pública de certificados. `HarvestBatchAssembler` y `QualityCertificateAssembler` convierten los recursos HTTP en entidades y viceversa.
+* **`application`:** `useHarvestCertificationStore`, implementado con Pinia, guarda los lotes, certificados y socios con sus parcelas. Lee la sesión desde `useIamStore` y consulta directamente `ProfilesApi` y `FarmingApi`. Expone `load`, `prepareDraft`, `issue`, `verifyCertificate` y `downloadCertificate`. La acción `issue` coordina el registro, pesaje, muestreo, calificación y emisión. El composable `useBatchWorkbench` permite ejecutar los pasos individualmente y buscar o revocar certificados mediante `reload`, `submit`, `find` y `revoke`.
+* **`presentation`:** vista `HarvestCertificates`, disponible para productores y directivos, y vista pública `PublicTraceability`, que consulta la verificación sin sesión. Los componentes son `BatchWorkbench`, `HarvestBatchRegistration`, `HarvestGradingSheet` y `CertificateDocument`. Los formularios comparten objetos reactivos y envían los datos como payloads JSON. La respuesta de trazabilidad se conserva como un objeto en `PublicTraceability`.
 
 **Relaciones principales:**
 
-- Un `HarvestBatch` puede tener una `RepresentativeSample` y una calificación de papa o de café, según el cultivo.
-- Un `HarvestBatch` puede tener como máximo un `QualityCertificate`.
-- Las vistas `.vue` utilizan `HarvestCertificationStore`, que se comunica con `HarvestCertificationApi`.
+* `HarvestCertificationApi` --|> `BaseApi` y contiene dos instancias de `BaseEndpoint`.
+* `HarvestBatchAssembler` --> `HarvestBatch` y `QualityCertificateAssembler` --> `QualityCertificate`: construyen las entidades a partir de los recursos HTTP.
+* `useHarvestCertificationStore` --> `HarvestCertificationApi`, ambos assemblers y `quality-grading.js`: carga los datos, valida la evaluación y coordina la emisión.
+* `useHarvestCertificationStore` --> `useIamStore`, `ProfilesApi` y `FarmingApi`: obtiene el usuario, la cooperativa, sus socios, las parcelas y las campañas.
+* `HarvestCertificates` --> `useHarvestCertificationStore` y `useIamStore`: muestra los certificados según el rol y une cada certificado con su lote para construir los listados.
+* `HarvestCertificates` contiene `BatchWorkbench`, `HarvestBatchRegistration`, `HarvestGradingSheet` y `CertificateDocument`.
+* `BatchWorkbench` --> `useBatchWorkbench` --> `HarvestCertificationApi` y `ProfilesApi`: administra las operaciones individuales del lote y la revocación.
+* `PublicTraceability` --> `useHarvestCertificationStore`: envía el número de certificado y su hash para consultar la autenticidad. `CertificateDocument` construye el enlace de verificación y la URL de la imagen QR mediante `api.qrserver.com`.
 
 ##### RESTful API (ASP.NET Core)
 
-![class-diagram-06-harvest-certification-api.puml.png](assets/img/chapter-IV/class-diagrams/restful-api/class-diagram-06-harvest-certification-api.puml.png)
+![api-01-domain.png](assets/img/chapter-IV/class-diagrams/06-harvest-certification/api-01-domain.png)
+![api-02-application.png](assets/img/chapter-IV/class-diagrams/06-harvest-certification/api-02-application.png)
+![api-03-infrastructure.png](assets/img/chapter-IV/class-diagrams/06-harvest-certification/api-03-infrastructure.png)
+![api-04-interfaces.png](assets/img/chapter-IV/class-diagrams/06-harvest-certification/api-04-interfaces.png)
 
-- **Dominio:** `HarvestBatch` y `QualityCertificate` son los agregados principales; `RepresentativeSample` pertenece al lote. Los objetos de valor `BatchCode`, `BatchWeight`, `PotatoCaliberGrading`, `CoffeeCuppingResult` y `CertificateHash` representan el código, el peso, las calificaciones y la huella digital del certificado. `QualityCategory` define los resultados `PREMIUM_GOLD`, `STANDARD`, `B_GRADE_REQUIRES_SORTING`, `SPECIALTY_COFFEE` y `COMMERCIAL_COFFEE`.
-- **Aplicación:** `HarvestBatchCommandService`, `QualityCertificateCommandService` y `HarvestCertificationQueryService` coordinan las operaciones. `BatchGradedEventHandler` aplica la política P11 al determinar la categoría de calidad después de calificar la papa o catar el café.
-- **Infraestructura:** `HarvestBatchRepository` y `QualityCertificateRepository` utilizan Entity Framework Core. `PdfQrGenerator` genera el PDF del certificado, el código QR y el hash utilizado para comprobar su integridad.
-- **Interfaces:** `HarvestBatchesController` y `QualityCertificatesController` exponen las operaciones de registro y certificación. `PublicTraceabilityController` permite consultar y verificar públicamente un certificado mediante su número y hash.
-- **Comunicación con otros contextos:** `ExternalProfilesService` valida que el socio pertenezca a la cooperativa. `ExternalFieldManagementService` obtiene el origen de la parcela y la variedad sembrada para la información de trazabilidad.
+* **`domain`:** los agregados son `HarvestBatch` y `QualityCertificate`, que heredan de `AggregateRoot`. `HarvestSample` representa la muestra y se expone mediante la propiedad calculada `RepresentativeSample` del lote. Los value objects son `PotatoCaliberDistribution`, `CoffeeCuppingScores`, `Percentage` y `CertificateHash`; las enumeraciones son `CropType`, `BatchStatus`, `QualityCategory` y `CertificateStatus`. Los eventos son `DeliveredBatchWeighedEvent` y `BatchGradedEvent`. También contiene los commands, queries, las interfaces `IHarvestBatchRepository` e `IQualityCertificateRepository`, y los errores `CertificationError` y `CertificationErrors`.
+* **`application`:** interfaces `IHarvestBatchCommandService`, `IQualityCertificateCommandService` e `IHarvestCertificationQueryService`, implementadas por `HarvestBatchCommandService`, `QualityCertificateCommandService` y `HarvestCertificationQueryService`. Los puertos de ACL son `IExternalFarmingService` e `IExternalProfilesService`. `BatchGradedEventHandler` obtiene el lote y asigna el puntaje y la categoría de calidad antes de guardar los cambios de la calificación. `PublicTraceability` es el modelo de lectura de la verificación pública y `FieldOrigin` contiene los datos de origen. `CertificationResults` centraliza el guardado mediante `IUnitOfWork` y la construcción de `Result<T>`.
+* **`infrastructure`:** `ExternalFarmingService` y `ExternalProfilesService` implementan los puertos de ACL. `CertificateSeal` calcula el hash SHA-256 del certificado y `CertificatePdf` genera el PDF con PDFsharp y el código QR con QRCoder. `HarvestBatchRepository` y `QualityCertificateRepository` implementan la persistencia con Entity Framework Core y `AppDbContext`. `ModelBuilderExtensions` configura el mapeo de los agregados.
+* **`interfaces`:** controllers `HarvestBatchesController`, `QualityCertificatesController` y `PublicTraceabilityController`. Las operaciones específicas se exponen mediante `HarvestBatchWeightsController`, `HarvestBatchSamplesController`, `HarvestBatchPotatoCalibersController`, `HarvestBatchCoffeeCuppingsController`, `HarvestBatchQualityCertificatesController`, `QualityCertificateRevocationsController` y `QualityCertificateDocumentsController`. `CertificationAccess` valida la gestión del directivo, la pertenencia de la parcela al socio y el acceso de lectura del productor. Los resources y assemblers transforman las solicitudes y respuestas; `CertificationActionResultAssembler` utiliza `ProblemDetailsFactory` para responder los errores.
 
 **Relaciones principales:**
 
-- Cada `QualityCertificate` corresponde a un `HarvestBatch` y contiene un `CertificateHash`.
-- Al registrar el peso de un lote, el servicio de lotes publica `DeliveredBatchWeighedEvent`. Field Management utiliza ese evento para registrar el rendimiento real, según la política P10.
-- La vista pública consulta `PublicTraceabilityController` sin requerir autenticación.
+* `HarvestBatch` y `QualityCertificate` --|> `AggregateRoot`.
+* `HarvestBatch` ..> `DeliveredBatchWeighedEvent` y `BatchGradedEvent` (*registers*); `BatchGradedEventHandler` ..> `BatchGradedEvent` (*handles*) y --> `IHarvestBatchRepository`.
+* `ExternalFarmingService` ..|> `IExternalFarmingService` y --> `IFieldPlotFacade`; `ExternalProfilesService` ..|> `IExternalProfilesService` y --> `IProfilesContextFacade`: consultan el origen y propietario de la parcela, la cooperativa y sus socios activos.
+* `QualityCertificateCommandService` --> `CertificateSeal`: calcula el hash al emitir el certificado, registra el certificado y marca el lote como certificado.
+* `CoffeeCuppingScores` *-- `Percentage`: contiene los puntajes validados. `PotatoCaliberDistribution` utiliza `Percentage` para validar los porcentajes y comprueba que los calibres sumen 100.
+* `QualityCertificateDocumentsController` --> `CertificatePdf`: entrega el PDF de un certificado activo al usuario autorizado. El QR incluye el número y el hash en el enlace al endpoint público de verificación.
+* `PublicTraceabilityController` --> `IHarvestCertificationQueryService`: verifica el certificado mediante su número y hash, sin requerir autenticación JWT.
 
 ## 4.8. Database Design
 
