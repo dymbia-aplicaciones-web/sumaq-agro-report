@@ -38,6 +38,7 @@ input-files:
 resource-path:
   - "${.}/../report"
   - "${.}/../report/front-matter"
+  - "${.}/../report/annexes"
   - "${.}/.."
 
 filters:
