@@ -1640,23 +1640,207 @@ Benjamin Solorzano trabajó en IAM y suscripciones. Miguel Sanca se encargó de 
 
 ### 5.2.4. Sprint 4
 
+El Sprint 4 tiene como objetivo consolidar la integración de la Web Application de SumaqAgro, desarrollada en Vue 3, con los RESTful Web Services implementados en C#, ASP.NET Core, Entity Framework Core y MySQL. La iteración se concentra en corregir los mecanismos de autenticación, alinear los contratos de los servicios, completar los procesos pendientes y validar los flujos principales de la plataforma.
+
+Este sprint comprende las semanas 13 y 14 del ciclo académico y culmina con la entrega TB2. Para organizar el trabajo se utiliza el enfoque **Spec-Driven Development (SDD)**, mediante el cual se definen primero los comportamientos esperados y sus criterios de aceptación, luego el plan técnico y finalmente las tareas necesarias para implementar y verificar el incremento.
+
+El alcance parte de los resultados del Sprint 3. Los pendientes registrados se contrastarán con el estado actual de los repositorios antes de incorporarlos al backlog, considerando que algunas funcionalidades pudieron integrarse después del corte de AV2.
+
 #### 5.2.4.1. Sprint Planning 4
+
+La planificación del Sprint 4 contempla la revisión de los servicios y las interfaces desarrolladas durante el sprint anterior. El equipo priorizará los problemas que afectan la autenticación, la comunicación entre frontend y backend, la persistencia de datos y la ejecución de los flujos seleccionados para TB2.
+
+| Sprint # | Sprint 4 |
+| :--- | :--- |
+| **Sprint Planning Background** | |
+| Date | 2026-11-22 |
+| Time | 1:00 PM |
+| Location | Discord / GitHub / Jira Software |
+| Prepared By | Sanca Condori Miguel |
+| Attendees | Vargas Enrique, Jose vargas / Sanca Condori, Miguel / Solorzano Sullca, Benjamin / Tejada Pumacayo, Yamil Jared / Duarte Ruffner, Drago Derick |
+| Sprint 3 Review Summary | El Sprint 3 comprendió el desarrollo de los RESTful Web Services con ASP.NET Core, Entity Framework Core y MySQL, además de la evolución de la Web Application en Vue 3. Se documentaron funcionalidades de autenticación, perfiles, cooperativas, parcelas, campañas, salud del cultivo y certificación. Permanecieron tareas pendientes o en revisión que requieren comprobar su integración y funcionamiento. |
+| Sprint 3 Retrospective Summary | Por completar con los acuerdos reales del equipo. Para esta planificación se propone resolver las diferencias entre contratos antes de integrar, validar los permisos desde el backend y registrar las evidencias junto con cada funcionalidad terminada. |
+| **Sprint Goal & User Stories** | |
+| Sprint 4 Goal | Our focus is on consolidating the integration between the SumaqAgro Vue Web Application and its ASP.NET Core RESTful Web Services with MySQL persistence. Users will complete the selected authentication, cooperative, campaign expense, crop care and certification flows against the real API. This will be confirmed through reproducible acceptance scenarios, consistent HTTP contracts and execution evidence from the published increment. |
+| Sprint 4 Velocity | Por calcular a partir de las historias aceptadas al cierre. |
+| Sum of Story Points | Por definir después de confirmar el alcance y estimar las historias seleccionadas. |
+| Initial Task Estimate | 102 horas propuestas para el alcance base y 6 horas adicionales para una tarea condicional de programación satelital. |
+
+##### Especificación del incremento
+
+La especificación establece los comportamientos que deberá cumplir el incremento y mantiene la trazabilidad con las historias trabajadas durante el Sprint 3.
+
+| Requirement ID | Especificación | Historias relacionadas |
+| :--- | :--- | :--- |
+| RF-01 | Permitir el registro, inicio y cierre de sesión, manteniendo una navegación protegida y un tratamiento consistente de las sesiones inválidas o vencidas. | US-10, US-11, US-14, TS-02. |
+| RF-02 | Consultar el catálogo y la suscripción vigente, y validar desde el backend la cuota de parcelas correspondiente al plan. El checkout conservará su carácter simulado. | US-12, US-22. |
+| RF-03 | Consultar y actualizar el perfil autorizado, y presentar el directorio de socios y parcelas de la cooperativa correspondiente. | US-16, US-18, US-21. |
+| RF-04 | Mantener la relación entre parcela y campaña, y registrar y consultar egresos persistentes de insumos, jornales y transporte. | US-29, US-32, US-33, US-34, US-37, US-38, US-39. |
+| RF-05 | Ejecutar el circuito de reporte de plaga, inspección, receta técnica y confirmación de aplicación, respetando permisos y transiciones válidas. | US-48, US-52; revisar trazabilidad adicional con US-49 y US-50. |
+| RF-06 | Revisar e integrar el registro de lotes, muestras, calificación, certificados y consulta pública de autenticidad. | US-54, US-56, US-59; regularizar la relación con US-60, US-61 y US-62. |
+| RF-07 | Revisar la importación satelital existente, el control de duplicados y el descarte por nubosidad conforme a la configuración del sistema. | TS-01, US-43. |
+| RF-08 | Mantener alineados los contratos OpenAPI y los consumidores de Vue, y demostrar el funcionamiento del incremento publicado. | TS-06, US-05. |
+
+La programación automática de consultas satelitales de US-42 se considerará una tarea condicional, sujeta a capacidad y disponibilidad del proveedor. El alcance base no incorpora pagos reales, sincronización offline ni cambios de framework.
+
+##### Criterios de aceptación
+
+| Acceptance ID | Criterio de aceptación |
+| :--- | :--- |
+| CA-01 | Una cuenta válida puede iniciar sesión y consultar sus datos mediante la API real. |
+| CA-02 | Las credenciales incorrectas y los tokens vencidos son rechazados; la interfaz muestra el error sin conservar una sesión aparente. |
+| CA-03 | Después del cierre de sesión, la navegación hacia una vista protegida exige un nuevo ingreso. |
+| CA-04 | Al alcanzar la cuota del plan, el backend rechaza el registro de una parcela adicional y no modifica el total persistido. |
+| CA-05 | El responsable consulta únicamente el directorio de su cooperativa; el acceso a otra cooperativa sin autorización no revela datos. |
+| CA-06 | Tres egresos de S/ 100, S/ 80 y S/ 20 permanecen después de recargar, presentan un total de S/ 200 y no se duplican por reintentos del mismo envío. |
+| CA-07 | Un importe negativo o un intento de registrar egresos en una campaña ajena es rechazado sin modificar el libro. |
+| CA-08 | El productor y el agrónomo autorizado completan el circuito de atención; un agrónomo sin asignación no puede intervenir. |
+| CA-09 | Un certificado emitido para un lote válido permite verificar su autenticidad mediante el número y hash correspondientes. |
+| CA-10 | Un hash alterado o un certificado inexistente no produce una confirmación de autenticidad. |
+| CA-11 | La importación repetida no duplica observaciones y las imágenes sobre el umbral de nubosidad configurado son descartadas. |
+| CA-12 | Los flujos seleccionados funcionan desde la URL publicada, conservan los datos y permiten recargar las rutas internas. |
 
 #### 5.2.4.2. Aspect Leaders and Collaborators
 
+Se propone conservar la distribución de la matriz Leadership-and-Collaboration Matrix del Sprint 3 para mantener la continuidad de los Bounded Contexts. Las responsabilidades de Profiles y Certification deberán confirmarse, debido a diferencias entre la matriz y la narración de colaboración del sprint anterior.
+
+| Team Member | GitHub Username | IAM & Subscriptions | Farming & Shared Kernel | Crop & AgroMonitoring | Profiles & Cooperatives | Certification |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| Jose Vargas | `JoseAngelKyo` | C | C | C | C | L |
+| Miguel Sanca | `MiguelSanca` | C | L | C | C | C |
+| Benjamin Solorzano | `benjass2` | L | C | C | C | C |
+| Yamil Tejada | `YamilTejada` | C | C | L | C | C |
+| Drago Duarte | `Drago0724` | C | C | C | L | C |
+
+**Leyenda:** L = Leader; C = Collaborator.
+
+Cada líder tendrá a su cargo la revisión de contratos, las correcciones y las evidencias de su contexto. Las pruebas de integración entre contextos, la regresión y la demostración del producto serán actividades compartidas.
+
 #### 5.2.4.3. Sprint Backlog 4
+
+El backlog propuesto contiene 22 tareas de alcance base, con una estimación inicial de 102 horas. También se considera una tarea condicional de 6 horas para la programación de consultas satelitales.
+
+Las estimaciones deberán revisarse después de comprobar los arrastres del Sprint 3 y la capacidad disponible. Los estados iniciales se presentan como To-do y se actualizarán según la ejecución real.
+
+| Task ID | Requirement | Task Description | Estimation | Assigned To — Propuesto | Status |
+| :--- | :--- | :--- | ---: | :--- | :--- |
+| S4-01 | RF-01 a RF-08 | Revisar ramas, pendientes e incidencias y registrar la revisión de cada producto. | 4 h | Miguel Sanca y líderes | To-do |
+| S4-02 | RF-08 | Acordar contratos, alcance, URL y responsables; resolver diferencias de trazabilidad. | 4 h | Miguel Sanca y líderes | To-do |
+| S4-03 | RF-01 | Corregir la validación JWT, las credenciales, la expiración y la autorización. | 5 h | Benjamin Solorzano | To-do |
+| S4-04 | RF-01 | Corregir el store de sesión, el interceptor HTTP y los guards de Vue. | 4 h | Benjamin Solorzano | To-do |
+| S4-05 | RF-02 | Revisar catálogo, suscripción, checkout simulado y validación de cuota. | 5 h | Benjamin Solorzano y Miguel Sanca | To-do |
+| S4-06 | RF-03 | Alinear los contratos de perfiles y su actualización autorizada. | 4 h | Drago Duarte | To-do |
+| S4-07 | RF-03 | Completar o corregir el directorio consolidado de socios y parcelas. | 5 h | Drago Duarte | To-do |
+| S4-08 | RF-04 | Completar la persistencia del libro de campaña y sus egresos. | 5 h | Miguel Sanca | To-do |
+| S4-09 | RF-04 | Completar los servicios de egresos, sus permisos y el tratamiento de reintentos. | 5 h | Miguel Sanca | To-do |
+| S4-10 | RF-04 | Integrar en Vue el registro de egresos y los totales persistidos. | 4 h | Miguel Sanca | To-do |
+| S4-11 | RF-05 | Integrar el circuito de reporte, inspección, receta y aplicación. | 5 h | Yamil Tejada | To-do |
+| S4-12 | RF-05 | Validar asignaciones, permisos y transiciones del circuito. | 4 h | Yamil Tejada | To-do |
+| S4-13 | RF-07 | Revisar importación satelital, duplicados y descarte por nubosidad. | 5 h | Yamil Tejada | To-do |
+| S4-14 | RF-06 | Integrar y revisar lotes, pesaje, muestras y calificación. | 5 h | Jose Vargas | To-do |
+| S4-15 | RF-06 | Validar certificados y consulta pública de autenticidad. | 5 h | Jose Vargas | To-do |
+| S4-16 | RF-01 a RF-08 | Preparar cuentas por rol y datos relacionados para las pruebas. | 4 h | Líderes de contexto | To-do |
+| S4-17 | RF-01 a RF-08 | Probar permisos, cuota, persistencia y control de duplicados. | 6 h | Líderes de contexto | To-do |
+| S4-18 | RF-08 | Actualizar OpenAPI, ejemplos y contratos consumidos por Vue. | 4 h | Yamil Tejada y líderes | To-do |
+| S4-19 | RF-08 | Verificar configuración, publicar la revisión y comprobar su funcionamiento. | 5 h | Miguel Sanca y Benjamin Solorzano | To-do |
+| S4-20 | RF-01 a RF-08 | Ejecutar y registrar la regresión de aceptación. | 6 h | Todos los integrantes | To-do |
+| S4-21 | RF-08 | Completar el reporte con los resultados y las evidencias reales. | 4 h | Miguel Sanca y líderes | To-do |
+| S4-22 | RF-08 | Grabar la demostración y registrar la review y retrospectiva. | 4 h | Miguel Sanca y equipo | To-do |
+| **Total base** | | | **102 h** | | |
+| S4-23 | US-42 — Condicional | Completar la consulta satelital programada si se incorpora al alcance. | 6 h | Yamil Tejada | To-do |
+
+##### Plan técnico y dependencias
+
+La ejecución seguirá la siguiente secuencia:
+
+1. Revisar los repositorios y confirmar los contratos, responsables y pendientes mediante S4-01 y S4-02.
+2. Estabilizar autenticación y autorización antes de validar los flujos protegidos.
+3. Completar los procesos de cada contexto y conectarlos con sus consumidores en Vue.
+4. Preparar los datos de prueba y ejecutar las verificaciones de integración.
+5. Actualizar OpenAPI y publicar una revisión identificada.
+6. Ejecutar la regresión sobre el incremento publicado y completar las evidencias de TB2.
+
+Se mantendrá la organización por Bounded Contexts y las capas domain, application, infrastructure e interfaces. Las reglas del negocio permanecerán en el dominio y la persistencia utilizará los repositorios y mapeos de Entity Framework Core.
+
+Una tarea se considerará terminada cuando su implementación esté integrada, los criterios de aceptación relacionados se hayan comprobado y exista evidencia vinculada con la versión evaluada.
 
 #### 5.2.4.4. Development Evidence for Sprint Review
 
+La evidencia de desarrollo relacionará los cambios implementados con los requisitos del sprint. Cada registro incluirá el repositorio, el commit o pull request, la fecha, la descripción del cambio y el requisito atendido.
+
+| Producto | Evidencia requerida | Estado |
+| :--- | :--- | :--- |
+| Web Application | Commits o PR de correcciones en sesión, consumidores HTTP, validaciones y pantallas de los flujos seleccionados. | Pendiente de registrar. |
+| RESTful Web Services | Commits o PR de autenticación, autorización, contratos, persistencia y reglas de negocio. | Pendiente de registrar. |
+| Base de datos | Migraciones aplicables y resultado de su validación. | Pendiente de registrar. |
+| Report | Cambios del Sprint 4 y referencias a sus evidencias. | Pendiente de registrar. |
+| Landing Page | Cambios del acceso al producto o del contenido de TB2, si se incluyen en el alcance. | Según alcance final. |
+
+Los cambios deberán conservar la trazabilidad entre requisito, tarea, implementación y resultado de validación.
+
 #### 5.2.4.5. Execution Evidence for Sprint Review
+
+Las evidencias de ejecución mostrarán los flujos seleccionados desde la Web Application conectada con la API real. Cada prueba registrará fecha, entorno, revisión del frontend y backend, datos utilizados, resultado esperado y resultado observado.
+
+| Escenarios | Evidencia de ejecución requerida | Estado |
+| :--- | :--- | :--- |
+| CA-01 a CA-03 | Ingreso válido, rechazo de credenciales o token inválidos y cierre de sesión. | Pendiente. |
+| CA-04 | Rechazo del registro de una parcela al alcanzar la cuota del plan. | Pendiente. |
+| CA-05 | Consulta del directorio propio y rechazo del acceso a una cooperativa ajena. | Pendiente. |
+| CA-06 y CA-07 | Persistencia de egresos, total de S/ 200 y rechazo de operaciones inválidas. | Pendiente. |
+| CA-08 | Circuito completo de atención y comprobación de permisos del agrónomo. | Pendiente. |
+| CA-09 y CA-10 | Verificación válida del certificado y rechazo de datos alterados o inexistentes. | Pendiente. |
+| CA-11 | Control de duplicados y descarte por nubosidad. | Pendiente. |
+| CA-12 | Recorrido desde el entorno publicado y recarga de las rutas internas. | Pendiente. |
+
+Las capturas se acompañarán de una explicación del comportamiento comprobado. Los datos de prueba del importador satelital se identificarán expresamente para distinguirlos de una consulta real al proveedor.
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
+La documentación de los RESTful Web Services se mantendrá mediante OpenAPI y Scalar. Cada operación modificada deberá presentar su método HTTP, ruta, parámetros, cuerpo de solicitud, autenticación, respuesta válida y errores.
+
+| Contexto | Documentación que se debe actualizar | Estado |
+| :--- | :--- | :--- |
+| IAM | Registro, inicio de sesión y respuestas ante credenciales o sesiones inválidas. | Pendiente. |
+| Subscriptions | Catálogo, suscripción vigente, cuota y checkout simulado. | Pendiente. |
+| Profiles | Contratos definitivos de perfiles y directorio de cooperativas. | Pendiente. |
+| Farming | Parcelas, campañas y registro y consulta de egresos. | Pendiente. |
+| Crop | Reportes, inspecciones, recetas y comportamiento de la importación. | Pendiente. |
+| Certification | Lotes, certificados y consulta pública de autenticidad. | Pendiente. |
+
+Antes del cierre se resolverán las diferencias entre las rutas descritas en el backlog y la tabla de servicios del Sprint 3, especialmente en perfiles y actualización del polígono.
+
+La disponibilidad de Scalar se documentará según el entorno real. Cuando el visor esté limitado a Development, se incorporará el archivo OpenAPI generado para la versión evaluada.
+
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
+
+Se propone conservar la Web Application en Firebase Hosting y los RESTful Web Services con MySQL en Railway, conforme a los apartados específicos de despliegue del Sprint 3. El destino efectivo de la Landing Page y cualquier alternativa de publicación se confirmarán antes del despliegue.
+
+| Producto | Validación requerida | Estado |
+| :--- | :--- | :--- |
+| Web Application | Compilación correcta, revisión publicada, URL efectiva, rutas internas y conexión con la API. | Pendiente. |
+| RESTful Web Services | Servicio disponible, revisión identificada, configuración CORS y autenticación operativas. | Pendiente. |
+| MySQL | Conexión, migración identificada y persistencia de los datos. | Pendiente. |
+| Landing Page | URL efectiva y enlace correcto hacia la Web Application, si corresponde. | Pendiente. |
+| Integración | Ejecución satisfactoria de CA-12 desde el entorno publicado. | Pendiente. |
+
+Las evidencias incluirán las revisiones desplegadas y los resultados de las pruebas posteriores a la publicación. Las capturas de configuración ocultarán contraseñas, claves y tokens.
+
+Antes del despliegue se identificará la versión anterior compatible y el procedimiento de recuperación aplicable. Las versiones y tags se registrarán después de comprobar su creación.
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
+La colaboración del equipo se documentará mediante las tareas, commits, pull requests y revisiones relacionados con los requisitos del Sprint 4. Los conteos utilizarán el periodo real de la iteración, en hora de Lima, e identificarán la rama de referencia utilizada.
 
+| Integrante | Responsabilidad propuesta | Evidencia por registrar |
+| :--- | :--- | :--- |
+| Benjamin Solorzano | IAM y Subscriptions. | Tareas, commits, PR y revisiones del periodo. |
+| Miguel Sanca | Farming y Shared Kernel. | Tareas, commits, PR y revisiones del periodo. |
+| Yamil Tejada | Crop y AgroMonitoring. | Tareas, commits, PR y revisiones del periodo. |
+| Drago Duarte | Profiles y Cooperatives, sujeto a confirmación. | Tareas, commits, PR y revisiones del periodo. |
+| Jose Vargas | Certification, sujeto a confirmación. | Tareas, commits, PR y revisiones del periodo. |
+
+Al finalizar la iteración se incorporarán los gráficos de contribución correspondientes, los resultados de la Sprint Review y los acuerdos de la retrospectiva. Las conclusiones deberán relacionar el trabajo realizado con el cumplimiento del objetivo y los criterios de aceptación del sprint.
 
 
 
