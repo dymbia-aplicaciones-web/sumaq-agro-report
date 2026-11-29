@@ -1620,26 +1620,25 @@ Siguiendo el enfoque Diagram-as-Code, el modelo se define mediante Structurizr D
 
 **Herramienta utilizada:** Structurizr (*Diagrams as Code*, mediante Structurizr DSL).
 
-![c4-system-context-diagram.png](assets/img/c4/c4-system-context-diagram.png)
+![C4-SystemContext-diagram.png](assets/img/chapter-IV/c4/C4-SystemContext-diagram.png)
 
 #### Explicación del Diagrama de Contexto
 
-El diagrama sitúa en el centro a SumaqAgro Platform, plataforma web que permite gestionar parcelas, consultar indicadores de vegetación, registrar costos de producción y administrar información de calidad y trazabilidad de las cosechas.
-
-A su alrededor se representan los siguientes actores y sistemas externos.
+El diagrama sitúa en el centro a SumaqAgro Platform, una plataforma web destinada a productores de papa andina y café de especialidad, cooperativas y profesionales agrónomos. Integra la gestión de parcelas, campañas agrícolas, costos de producción, monitoreo del cultivo, suscripciones y certificación de cosechas. Su monitoreo utiliza información satelital y meteorológica externa, sin requerir sensores propios instalados en campo.
 
 ##### 1. Actores y Usuarios del Dominio
-* **Agricultural Producer (Productor Agrícola):** Agricultor que utiliza la plataforma mediante un navegador web, desde un dispositivo móvil o una computadora, para registrar sus parcelas, consultar indicadores de vegetación NDVI y NDWI y registrar gastos de insumos, jornales y transporte.
-* **Cooperative Manager (Directivo de Cooperativa):** Usuario administrativo que supervisa el acopio de los socios, consulta los costos y resultados económicos por parcela y aprueba la emisión de certificados de calidad conforme al proceso definido por la cooperativa.
-* **Technical Field Advisor (Asesor Técnico de Campo):** Profesional agrónomo que consulta indicadores y alertas sobre posibles condiciones de estrés del cultivo, prioriza visitas de campo y registra recomendaciones agronómicas. Las alertas apoyan la evaluación técnica y requieren interpretación y verificación en campo.
-* **Visitor (Visitante):** Usuario que consulta, sin iniciar sesión, la información pública de un lote mediante el código QR asociado. Puede verificar la procedencia registrada, la variedad y el certificado de calidad disponible, de acuerdo con los datos publicados por la plataforma.
+* **Agricultural Producer (Productor Agrícola):** registra y delimita parcelas, registra análisis de suelo e inicia campañas agrícolas. Controla gastos de insumos, jornales y fletes, consulta la inversión y el precio de equilibrio, revisa observaciones del cultivo y reporta plagas. Accede a las capacidades correspondientes al plan Semilla.
+* **Cooperative Manager (Directivo de Cooperativa):** registra y administra la cooperativa, mantiene su padrón de socios e invita agrónomos al equipo técnico. Asigna profesionales a las parcelas y gestiona lotes de cosecha mediante pesaje, muestreo y evaluación de calidad. Emite y revoca certificados, y dispone del plan Cooperativa Pro.
+* **Technical Field Advisor (Asesor Técnico de Campo):** Consulta las parcelas y los casos a su cargo, atiende reportes de plagas, programa y completa inspecciones y emite recetas técnicas. También publica boletines regionales. Su plan es Asesor Técnico.
+* **Visitor (Visitante):** Verifica públicamente un certificado sin iniciar sesión. La consulta utiliza el número del certificado y su hash de verificación, que pueden recibirse mediante el enlace de un código QR. La Landing Page queda fuera del alcance de los dos repositorios analizados.
 
 ##### 2. Sistemas Externos e Integraciones
-* **Sentinel-2 Imagery Service (ESA/Copernicus):** Servicio externo de acceso a imágenes multiespectrales Sentinel-2. SumaqAgro obtiene las imágenes necesarias para calcular los índices NDVI y NDWI y apoyar el seguimiento de las parcelas. El proveedor y el mecanismo de acceso se precisarán durante la implementación.
-* **SENAMHI Weather Service:** Fuente externa de información meteorológica utilizada para complementar el monitoreo agrícola y generar alertas ante condiciones que puedan afectar los cultivos, como heladas o periodos de déficit hídrico. La integración dependerá de los mecanismos de acceso disponibles.
-* **Twilio Messaging Gateway:** Servicio externo de mensajería utilizado para enviar notificaciones y alertas mediante SMS o WhatsApp, según el canal habilitado y la conectividad del destinatario.
-* **Payment Gateway (Stripe / Niubiz):** Proveedor externo encargado de procesar los pagos de los planes de suscripción. La selección del proveedor y las condiciones de integración se definirán durante la implementación.
-* **MIDAGRI Producer Registry (PPA):** Sistema externo previsto para contrastar información de inscripción de los productores agrarios, sujeto a la disponibilidad y autorización de acceso. Esta consulta no se considera una acreditación de propiedad ni una validación catastral del predio.
+
+* **AgroMonitoring API:** Servicio satelital y meteorológico que guarda el polígono de cada parcela y devuelve, mediante JSON sobre HTTPS, las imágenes con los índices NDVI y NDWI y el pronóstico del clima de 5 días. Con esta información el sistema detecta anomalías del cultivo y emite alertas de helada y de estrés hídrico sin sensores en campo.
+* **Mercado Pago:** Plataforma de pagos que cobra los planes de suscripción mediante *Checkout Pro*. El sistema crea la preferencia de pago, el usuario paga en Mercado Pago y este confirma cada pago mediante un *webhook*. Antes de activar el plan, el sistema vuelve a consultar el pago en Mercado Pago y verifica el titular, el monto y la moneda.
+* **Brevo:** Servicio de correo transaccional que el sistema usa, mediante su API HTTPS, para enviar el enlace de recuperación de contraseña, la invitación que recibe un agrónomo cuando una cooperativa lo agrega a su equipo técnico y las alertas agroclimáticas graves.
+* **Esri ArcGIS Online:** proporciona las imágenes del mapa base satelital y las etiquetas geográficas. Estas capas ayudan a localizar y delimitar parcelas; cumplen una función diferente de las estadísticas agrícolas obtenidas desde AgroMonitoring. 
+* **OpenStreetMap:**proporciona el mapa base de calles utilizado como alternativa de visualización para ubicar parcelas y reconocer su entorno.
 
 ### 4.6.3. Software Architecture Container Diagrams
 
@@ -1647,31 +1646,26 @@ En esta sección se presenta y describe el Diagrama de Contenedores (Nivel 2 del
 
 **Herramienta utilizada:** Structurizr (*Diagrams as Code*, mediante Structurizr DSL).
 
-![SumaqAgroContainers-backend.png](assets/img/c4/SumaqAgroContainers-backend.png)
+![C4-Containers-diagram.png](assets/img/chapter-IV/c4/C4-Containers-diagram.png)
 
 #### Asignación de Responsabilidades y Decisiones Tecnológicas
 
-La topología de ejecución del sistema está conformada por cuatro contenedores independientes:
+Dentro del alcance de los repositorios analizados, el sistema está conformado por cuatro contenedores:
 
-* **Landing Page Container:**
-Sitio web público desarrollado con HTML5, CSS3 y Vue 3, alojado en un servicio cloud de distribución estática. Diseñado con una carga ligera para favorecer su rendimiento en dispositivos móviles bajo redes rurales 3G/4G. Su propósito es exponer la propuesta de valor del producto, presentar los planes de suscripción comercial (Semilla, Cooperativa Pro y Asesor Técnico) y canalizar prospectos comerciales hacia el backend mediante llamadas asíncronas HTTPS/JSON.
-
-* **Web Application Container (Single Page Application - SPA):**
-  Aplicación web cliente desarrollada con Vue 3, utilizando TypeScript y PrimeVue. Provee una interfaz reactiva y accesible para productores de campo, administradores de cooperativas e ingenieros agrónomos. Integra capacidades de operación sin conexión mediante Service Workers e IndexedDB, permitiendo el registro local de jornales, compras e insumos en predios rurales sin cobertura de datos móviles. La información pendiente se sincroniza con la API REST cuando se recupera la conexión a internet. Asimismo, aloja el visor público interactivo que permite consultar las credenciales y la trazabilidad de los lotes cuando un comprador escanea el código QR impreso.
-
-* **RESTful API Backend Container:**
-  Servidor de aplicaciones implementado en C# sobre .NET, utilizando ASP.NET Core y Entity Framework Core para el acceso y la persistencia de datos. Representa el núcleo transaccional del sistema y aloja la lógica de negocio basada en DDD para los 7 Bounded Contexts identificados. Sus responsabilidades abarcan la emisión y validación de tokens JWT para el control de acceso, el cálculo de costos unitarios y puntos de equilibrio rural, el procesamiento desacoplado de reflectancia satelital y la exposición de endpoints documentados mediante OpenAPI 3.0 y Swagger UI.
-
-* **Database Engine Container:**
-  Motor relacional MySQL 8.0 configurado como la unidad de persistencia de datos. Almacena las tablas normalizadas del dominio, utilizando el motor InnoDB para asegurar transacciones ACID e integridad referencial mediante claves foráneas. Asimismo, utiliza tipos de datos espaciales para almacenar las geometrías perimetrales de las parcelas agrícolas.
+* **Landing Page:** Sitio web estático desarrollado con HTML5, CSS3 y JavaScript, publicado en Cloudflare Pages. Presenta la propuesta de valor, los planes *Semilla*, *Cooperativa Pro* y *Asesor Técnico* y el video *About the Product*. Sus botones de llamada a la acción llevan a cada segmento a su vista en la Web Application. No se comunica con los RESTful Web Services.
+* **Static Content:** aloja y sirve los archivos compilados de la Web Application: HTML, CSS, JavaScript, imágenes y otros recursos generados por Vite en la carpeta dist. El frontend incluye configuraciones alternativas para Firebase Hosting y para Nginx mediante Docker. Estos recursos permiten cargar tanto las vistas privadas como la vista pública de verificación de certificados.
+* **Web Application:** *Single Page Application* desarrollada con Vue 3, JavaScript y PrimeVue 4, disponible en español e inglés mediante Vue I18n. Utiliza Pinia para gestionar el estado, Vue Router para la navegación y Axios para consumir la API. Incorpora Leaflet para mapas y Chart.js para gráficos. Se organiza por contextos de negocio y almacena localmente los gastos pendientes registrados sin conexión.
+* **RESTful Web Services:** aplicación desarrollada con C# 14 y ASP.NET Core 10, que implementa los seis contextos de negocio: IAM, Profiles, Subscriptions, Farming, Crop y Certification, además del Shared Kernel. Se organiza en las capas Interfaces, Application, Domain e Infrastructure. Gestiona autenticación mediante JWT, autorización, reglas de negocio y persistencia mediante Entity Framework Core. Utiliza Cortex.Mediator para eventos de dominio, devuelve errores estructurados con Problem Details y ofrece documentación OpenAPI con Scalar en Development. Incluye un Dockerfile para su ejecución en contenedor.
+* **Database:** base de datos relacional MySQL que almacena la información de los seis contextos. La aplicación utiliza un AppDbContext compartido, configuraciones de persistencia por contexto y migraciones de Entity Framework Core. Los módulos organizan el acceso mediante sus repositorios; no son seis bases de datos independientes.
 
 #### Protocolos de Interoperabilidad y Comunicación
 
-* **Acceso de Usuarios:** Los usuarios finales interactúan con los contenedores web (Landing Page y Web Application) mediante conexiones seguras sobre HTTPS.
-* **Cliente Web a Backend:** La Single Page Application consume los endpoints de negocio y sincroniza los registros almacenados localmente mediante solicitudes REST sobre HTTPS/JSON. Las operaciones protegidas utilizan tokens de autorización Bearer JWT, mientras que los endpoints destinados a la consulta pública por QR permiten el acceso sin iniciar sesión.
-* **Landing Page a Backend:** El sitio público envía los formularios de contacto y los datos de prospectos comerciales a la API REST mediante llamadas asíncronas sobre HTTPS, utilizando JSON como formato de intercambio.
-* **Backend a Base de Datos:**  Las operaciones transaccionales y de persistencia de los agregados se ejecutan mediante Entity Framework Core y un proveedor compatible con MySQL para .NET, utilizando el protocolo de MySQL sobre TCP, en el puerto 3306, con cifrado TLS para proteger la conexión.
-* **Backend a Servicios Externos:** Las consultas salientes hacia Sentinel-2 API, SENAMHI Weather API, Twilio Gateway, Stripe/Niubiz y MIDAGRI PPA se realizan mediante clientes HTTP desacoplados de .NET, utilizando conexiones seguras HTTPS. Se emplea JSON para los intercambios estructurados y el formato correspondiente para la descarga de imágenes satelitales.
+* **Acceso de Usuarios:** productores, directores y agrónomos utilizan la Web Application desde el navegador. El visitante puede acceder a la verificación pública de certificados sin iniciar sesión. El navegador descarga los archivos desde el alojamiento estático.
+* **Web Application a RESTful Web Services:** comunicación mediante JSON sobre HTTPS en un despliegue con TLS. Axios incorpora el token Bearer JWT en las solicitudes protegidas. Las operaciones públicas, como el registro, el inicio de sesión y la verificación de certificados, no requieren una sesión autenticada.
+* **Entrega y encaminamiento de solicitudes:** en desarrollo, Vite puede reenviar /api hacia el backend. La alternativa Docker utiliza Nginx para servir la aplicación y actuar como proxy de la API. La configuración actual de Firebase Hosting sirve la SPA, pero no incluye ese proxy.
+* **RESTful Web Services a Database:** acceso mediante Entity Framework Core y su proveedor MySQL, utilizando el protocolo de MySQL. Las migraciones mantienen la estructura de persistencia.
+* **RESTful Web Services a servicios externos:** comunicación mediante JSON sobre HTTPS con AgroMonitoring, Mercado Pago y Brevo. Mercado Pago también envía notificaciones al webhook del backend, que consulta el pago al proveedor antes de aplicar la confirmación.
+* **Web Application a proveedores cartográficos:** el navegador solicita directamente por HTTPS las imágenes y etiquetas de Esri ArcGIS Online y las teselas del mapa de calles de OpenStreetMap.
 
 ### 4.6.4. Software Architecture Components Diagrams
 
@@ -1683,70 +1677,72 @@ En esta sección se presentan y explican los Diagramas de Componentes (Nivel 3 d
 
 El diagrama de componentes del contenedor Landing Page descompone la estructura del sitio web público de SumaqAgro, desarrollado con Vue 3, TypeScript, HTML5 y CSS3. Su arquitectura liviana está orientada a maximizar la velocidad de carga y facilitar la conversión de visitantes en dispositivos móviles bajo redes rurales 3G/4G.
 
-![SumaqAgroContainers-backend.png](assets/img/c4/SumaqAgroContainers-backend.png)
+![c4-landingComponents-diagram.png](assets/img/chapter-IV/c4/c4-landingComponents-diagram.png)
 
 ##### Desglose de Componentes de la Landing Page:
-* **`Navigation & Hero Component`:** Componente de presentación desarrollado con Vue 3, HTML5 semántico y maquetación responsiva mediante CSS3 Flexbox. Administra la barra de navegación superior, la identidad visual corporativa de SumaqAgro, la propuesta de valor agroclimática orientada a café de especialidad y papa andina, y el llamado a la acción (CTA) que conduce al formulario de registro y demostración.
-* **`Pricing & Plans Catalog Component`:** Componente visual desarrollado con Vue 3 y maquetado mediante CSS3 Grid. Presenta la matriz comparativa de los planes de suscripción comercial SaaS: el plan Semilla (gratuito para pequeños productores familiares), el plan Cooperativa Pro (para gremios con monitoreo consolidado de socios) y el plan Asesor Técnico (para agrónomos independientes con carteras de clientes).
-* **`Lead Capture Form Component`:**  Módulo interactivo implementado con Vue 3 y TypeScript. Gestiona de forma reactiva los datos ingresados para solicitudes de contacto y demostraciones técnicas. Ejecuta validaciones sintácticas del lado del cliente, como formato de correo electrónico, longitud del número celular y campos obligatorios, para prevenir envíos incompletos. Los datos validados se transfieren al componente de comunicación HTTP.
-* **`Landing HTTP Client:`:** Componente de comunicación asíncrona implementado en TypeScript, utilizando la API nativa Fetch del navegador. Serializa los datos del formulario en una carga útil JSON y envía una petición POST sobre HTTPS hacia el endpoint /api/v1/users del backend implementado en C# con ASP.NET Core sobre .NET. Gestiona las respuestas y comunica al formulario los estados de envío, confirmación o error ante incidencias de conectividad.
+
+* **`Navigation & Hero Component`:** barra de navegación responsiva, selector de idioma y presentación principal con paisaje andino animado. Permite acceder al catálogo, ver la demostración y abrir el inicio de sesión de la aplicación Vue.
+* **`Pricing & Plans Catalog Component`:** comparación de los planes Semilla, Cooperativa Pro y Asesor Técnico. Incluye precios mensuales y anuales, recomendación según el perfil y generación de una consulta por correo con el plan seleccionado.
+* **`Demostration and trust component`:**  videos del producto y del equipo, objetivos de impacto, testimonios, misión, visión, integrantes y preguntas frecuentes. Los reproductores de YouTube se cargan cuando el visitante pulsa reproducir.
+* **`Footer and legal Component`:** enlaces de navegación, contacto, redes e inicio de sesión. Presenta las políticas de privacidad, términos de servicio y cookies mediante un diálogo, con alternativa de apertura como página completa.
 
 #### 4.6.4.2. Web Application Container Components Diagram (Vue 3 **SPA**)
 
 El contenedor de la aplicación cliente SPA, implementado con Vue 3, TypeScript y PrimeVue, descompone sus módulos para brindar una experiencia de usuario interactiva y garantizar la persistencia local de datos en campo mediante capacidades desconectadas (offline-first).
 
-![WebApplicationComponents-backend.png](assets/img/c4/WebApplicationComponents-backend.png)
+![C4-components-webapp-diagra.png](assets/img/chapter-IV/c4/C4-components-webapp-diagra.png)
 
 ##### Desglose de Componentes de la Web Application:
-* **`Auth & Role Guard`:** Componente de control de navegación implementado mediante guardias de Vue Router, utilizando router.beforeEach y metadatos de ruta. Intercepta la navegación hacia rutas protegidas, comprueba la presencia y expiración del token JWT almacenado en sessionStorage y aplica restricciones de navegación basadas en roles (RBAC) para productores, directivos y agrónomos. La validación criptográfica del token y la autorización de las operaciones se realizan también en el backend ASP.NET Core. Las rutas de consulta pública por QR permanecen accesibles sin iniciar sesión.
-* **`Plot Management View Component`:** Interfaz gráfica desarrollada con Vue 3, PrimeVue y Composition API, utilizando ref, reactive y v-model para gestionar formularios y validaciones. Permite la georreferenciación de predios, la captura interactiva de vértices perimetrales GPS y el registro botánico y fenológico de las campañas agrícolas.
-* **`Vegetation & Alerting View Component`:** Componente analítico que integra Leaflet con Vue 3. Renderiza capas geoespaciales y series temporales de índices de vegetación NDVI y NDWI. Asimismo, presenta el buzón de alertas agroclimáticas y las recetas fitosanitarias emitidas por el asesor técnico.
-* **`Field Cost Ledger View Component`:**  Módulo de captura contable rural desarrollado con Vue 3 y PrimeVue, utilizando formularios con estado reactivo para registrar compras de fertilizantes, jornales diarios y fletes. Estos registros alimentan los paneles de estimación de costos unitarios y punto de equilibrio.
-* **`Harvest & Traceability View Component`:**  Conjunto de vistas desarrollado con Vue 3 y PrimeVue para registrar la calificación física de calibres de tubérculo conforme a la norma técnica MIDAGRI contemplada por el proyecto y los resultados de catación sensorial de café conforme al estándar SCA. Incluye el visor público accesible mediante el escaneo del código QR para consultar los certificados y auditar la procedencia de los lotes.
-* **`Client State & Offline Store`:**  Capa de gestión de estado y almacenamiento transaccional local implementada con Pinia e IndexedDB mediante Dexie.js. Mantiene el estado reactivo compartido y conserva las operaciones efectuadas en parcelas sin señal de red celular. Coordina el envío diferido en lote mediante el cliente REST cuando se recupera la conectividad y el backend está disponible, manteniendo pendientes los registros cuyo envío no se haya confirmado.
-* **`Service Worker Cache Engine`:**  Módulo de Progressive Web App implementado mediante vite-plugin-pwa y Workbox. Almacena en caché los recursos estáticos compilados de la aplicación, incluidos HTML, CSS, archivos de aplicación e iconografía vectorial. Permite cargar la interfaz previamente almacenada sin conexión y consultar los recursos cartográficos disponibles en caché, de acuerdo con la estrategia configurada.
-* **`REST API Client Service`:** Módulo centralizado de comunicación implementado en TypeScript con Axios, reutilizable desde los componentes y los stores de Vue 3. Encapsula las solicitudes HTTPS/JSON hacia el backend implementado en C# con ASP.NET Core sobre .NET. Utiliza interceptores de solicitudes para incorporar el encabezado Authorization: Bearer <JWT> en las operaciones protegidas e interceptores de respuestas para unificar la gestión de errores HTTP y problemas de conectividad. Las consultas públicas por QR no requieren un token de autenticación.
 
-#### 4.6.4.3. RESTful API Backend Container Components Diagram (Spring Boot)
+* **`IAM Component`** (`src/app/iam`): Registro, inicio de sesión y recuperación de contraseña. Contiene el guard que protege las rutas privadas según la sesión y el rol, y el interceptor que agrega el token JWT a cada petición.
+* **`Profiles Component`** (`src/app/profiles`): Configuración de la cuenta, registro de la cooperativa, padrón de socios, equipo técnico de agrónomos y asignación de un agrónomo a cada parcela.
+* **`Subscriptions and Payments Component`** (`src/app/subscriptions`): Catálogo de planes, pago con Mercado Pago, resultado del pago e historial de cobros.
+* **`Field Management Component`** (`src/app/farming`): Registro de parcelas con el mapa para delimitar el polígono (Leaflet), campañas agrícolas y libro de costos con gráficos (Chart.js), incluida la cola de gastos registrados sin conexión.
+* **`Crop Health Component`** (`src/app/crop`): Mapa con los índices NDVI y NDWI (Leaflet), pronóstico del clima, alertas agroclimáticas, reportes de plagas, inspecciones y recetas técnicas.
+* **`Harvest Certification Component`** (`src/app/certification`): Lotes de cosecha, calificación de calibres de papa y catación de café, certificados de calidad y la vista pública de verificación por código QR.
+* **`Shared Component`** (`src/app/shared`): *Layout* con el menú según el rol, selector de idioma, clases base para llamar a la API y manejo de errores.
+
+#### Relaciones entre Componentes
+
+* **Usuarios:** el productor usa Field Management, Crop Health y Subscriptions and Payments; el directivo usa Profiles, Harvest Certification y Subscriptions and Payments; el agrónomo usa Crop Health y Subscriptions and Payments; y el visitante se registra en IAM o verifica un certificado en Harvest Certification.
+* **IAM:** los demás componentes revisan la sesión y el rol del usuario con el *guard* de IAM antes de abrir sus rutas, y Shared lee el rol desde IAM para mostrar el menú que le corresponde.
+* **Lecturas entre contextos:** Crop Health y Profiles leen las parcelas desde el store de Field Management; Harvest Certification lee la cooperativa y sus socios desde Profiles; y Field Management lee el cupo de parcelas del plan desde Subscriptions and Payments.
+* **RESTful Web Services:** cada componente llama solo al componente de su mismo bounded context en el backend, con JSON sobre HTTPS. Subscriptions and Payments, además, lleva al usuario a pagar a Mercado Pago.
+
+
+#### 4.6.4.3. RESTful API Backend Container Components Diagram (Vue SPA)
 
 El contenedor transaccional de backend, desarrollado en C# con ASP.NET Core sobre .NET, implementa una arquitectura en capas desacopladas orientada al dominio (Layered Architecture / DDD). Centraliza las reglas de negocio de los 7 Bounded Contexts y sus respectivos agregados, exponiendo servicios REST para la aplicación cliente desarrollada con Vue 3.
 
-![BackendComponents.png](assets/img/c4/BackendComponents.png)
+![c4-backend-diagram.png](assets/img/chapter-IV/c4/c4-backend-diagram.png)
 
-##### Desglose de Componentes del Backend por Capa Técnica:
+##### Desglose de Componentes del Backend:
 
-* **Capa de Controladores REST (Inbound Controllers):**
-  Controladores anotados con `ControllerBase`  identificados mediante los atributos [ApiController] y [Route]. Exponen los endpoints del sistema sobre HTTPS/JSON, reciben las peticiones del cliente Vue 3 y validan los DTOs de entrada mediante Data Annotations, como [Required], [EmailAddress] y [Range]. Delegan la ejecución de los casos de uso en los servicios de aplicación:
-  * `IamController`: Expone `/api/v1/auth` y `/api/v1/users` para registro, inicio de sesión seguro, emisión de JWT y gestión de perfiles institucionales.
-  * `SubscriptionController`: Expone `/api/v1/subscriptions` para consulta de membresías y confirmación transaccional de planes comerciales.
-  * `PlotController`: Expone `/api/v1/plots` para catastro de coordenadas GPS, delimitación perimetral y calendarios de siembra.
-  * `MonitoringController`: Expone `/api/v1/monitoring` para mapas multiespectrales, series NDVI/NDWI y recetas agronómicas.
-  * `CostController`: Expone `/api/v1/finances` para la bitácora financiera, sincronización diferida de asientos y cálculo de punto de equilibrio.
-  * `QualityController`: Expone `/api/v1/harvests` para pesaje de acopio, catación SCA, graduación de calibres y certificados.
-  * `SettlementController`: Expone `/api/v1/settlements` para publicación comercial de lotes y liquidaciones de venta.
+* **`IAM Component`** (`iam`): Registro, inicio de sesión con JWT, roles y recuperación de contraseña. Cifra las contraseñas con BCrypt.
+* **`Profiles Component`** (`profiles`): Perfiles, cooperativas, padrón de socios, invitaciones a agrónomos y asignación de agrónomos a las parcelas.
+* **`Subscriptions and Payments Component`** (`subscriptions`): Planes, suscripciones, pagos con Mercado Pago y cupos de cada plan.
+* **`Field Management Component`** (`farming`): Parcelas y sus polígonos, campañas agrícolas, libro de costos y precio de equilibrio.
+* **`Crop Health Component`** (`crop`): Observaciones satelitales, pronóstico del clima, alertas agroclimáticas, reportes de plagas, inspecciones de campo y recetas técnicas.
+* **`Harvest Certification Component`** (`certification`): Lotes de cosecha, calificación de calibres de papa y catación de café, certificados de calidad con código QR y su verificación pública.
+* **`Shared Kernel Component`** (`shared`): Clase base de los agregados, `Result` y `ApplicationError`, *Problem Details* (RFC 9457), publicador de *domain events*, puerto de envío de correos, i18n y configuración de OpenAPI.
 
-* **Capa de Servicios de Aplicación (Domain Application Services):** Clases de C# registradas en el contenedor de inyección de dependencias de ASP.NET Core mediante AddScoped. Orquestan los casos de uso y las transacciones locales, invocan el comportamiento de los agregados para preservar sus invariantes y coordinan el acceso a repositorios y adaptadores salientes:  
-  * `UserAccountService`: Administra el ciclo de vida del agregado `UserAccount`, gestionando el hashing seguro de claves y la asignación de permisos.
-  * `SubscriptionService`: Gobierna el agregado `Subscription`, controlando la vigencia de membresías y cuotas de predios asignados.
-  * `FieldPlotService`: Administra el agregado `FieldPlot`, validando que los polígonos perimetrales no presenten autointersecciones.
-  * `VegetationAnalysisService`: Gestiona el agregado `VegetationAnalysis`, calculando algoritmos de reflectancia sobre bandas satelitales y despachando alertas preventivas de estrés foliar.
-  * `LotFinancialLedgerService`: Orquesta el agregado `LotFinancialLedger`, calculando la sumatoria de egresos operativos para deducir el costo unitario de producción y el precio de equilibrio.
-  * `HarvestBatchService`: Supervisa el agregado `HarvestBatch`, validando umbrales mínimos de calidad sensorial y física antes de autorizar la emisión de acreditaciones.
-  * `CommercialSettlementService`: Gobierna el agregado `CommercialSettlement`, protegiendo que la postura comercial aceptada cubra el margen mínimo de ganancia sobre el costo acumulado.
+##### Relaciones entre Componentes:
 
-* **Capa de Adaptadores de Infraestructura (Outbound Adapters):**
-  Componentes de integración implementados en C# e incorporados mediante inyección de dependencias. Los adaptadores de servicios externos utilizan clientes HttpClient administrados mediante IHttpClientFactory, mientras que el generador documental encapsula la creación de archivos PDF y códigos QR:
-  * `StripeClientAdapter`: Consume mediante cliente REST la API de Stripe/Niubiz para la tokenización de cobros y facturación recurrente.
-  * `MidagriClientAdapter`: Consulta el servicio gubernamental del Padrón de Productores Agrarios (PPA) para verificar la titularidad catastral.
-  * `SatelliteClientAdapter`: Descarga baldosas ópticas multiespectrales (Bandas B4, B8 y B8A) desde la API abierta de Sentinel-2 (ESA).
-  * `WeatherClientAdapter`: Consume los pronósticos agroclimáticos y alertas meteorológicas de SENAMHI.
-  * `TwilioNotificationAdapter`: Invoca la API de Twilio para remitir notificaciones prioritarias de emergencia vía SMS y WhatsApp.
-  * `PdfQrGeneratorAdapter`: Compila dinámicamente constancias técnicas en formato PDF y codifica el código QR de validación criptográfica pública.
+* **Consultas mediante ACL (facades):** los bounded contexts no leen las tablas de otros; se consultan mediante la fachada `*ContextFacade` que cada uno publica en `interfaces/acl`, y cada consumidor la envuelve en su propio servicio `External*Service`.
+  * IAM crea el perfil y acepta las invitaciones del agrónomo en Profiles al registrarse un usuario.
+  * Profiles busca cuentas por correo y revisa sus roles en IAM, lee el dueño de cada parcela en Field Management y revisa los cupos de socios y de asesorías en Subscriptions and Payments.
+  * Field Management revisa el cupo de parcelas en Subscriptions and Payments y la pertenencia del productor a la cooperativa en Profiles.
+  * Crop Health lee los polígonos, regiones y dueños de las parcelas en Field Management, y el correo de los productores a alertar en IAM.
+  * Harvest Certification valida la cooperativa y sus socios en Profiles, y lee la parcela de origen de cada lote en Field Management.
 
-* **Capa de Persistencia (ASP.NET Core Data Repositories):**
-  Implementaciones de repositorios en C# que cumplen contratos específicos por agregado. Estos contratos pueden compartir una interfaz base IRepository<T> definida por el proyecto. Los repositorios utilizan Entity Framework Core, un DbContext y un proveedor compatible con MySQL para mapear los agregados a las tablas de MySQL 8.0.  
-  La comunicación con la base de datos utiliza el protocolo MySQL sobre TCP, en el puerto 3306, con TLS para proteger la conexión.
-  * `UserAccountRepository`, `SubscriptionRepository`, `FieldPlotRepository`, `VegetationAnalysisRepository`, `CostLedgerRepository`, `HarvestBatchRepository` y `CommercialSettlementRepository`.
+* **Domain events:** cada bounded context reacciona a sus propios eventos con *event handlers* (por ejemplo, `CropCampaignStartedEvent` abre el libro de costos y `AgroclimaticAlertIssuedEvent` envía la alerta por correo), como se detalla en la implementación de las políticas de la sección 4.6.1.
+
+¿* **Sistemas externos:**
+  * Subscriptions and Payments crea el pago en Mercado Pago y recibe su confirmación por *webhook*.
+  * Field Management registra los polígonos de las parcelas en AgroMonitoring, y Crop Health obtiene de AgroMonitoring las imágenes, los índices y el pronóstico del clima.
+  * El Shared Kernel envía los correos de IAM, Profiles y Crop Health mediante la API de Brevo.
+* **Shared Kernel y base de datos:** todos los componentes usan las clases base del Shared Kernel, y leen y escriben en MySQL mediante JDBC.
+
 
 ## 4.7. Software Object-Oriented Design
 
