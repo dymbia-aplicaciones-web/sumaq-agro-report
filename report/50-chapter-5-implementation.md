@@ -1755,8 +1755,8 @@ Las entrevistas de validación se llevaron a cabo con usuarios de ambos segmento
 | Distrito | Comas              |
 | Ocupación | Agricultor de papa |
 | Fecha de entrevista | 14/11/2026         |
-| URL del video (Microsoft Stream) | (https://lix.li/UtN9TM) |
-| Minutaje | 00:00 – 10:45      |
+| URL del video (Microsoft Stream) | (https://lix.li/52uyw) |
+| Minutaje | 00:00 – 10:24      |
 
 #### Captura de la entrevista
 
@@ -1780,10 +1780,25 @@ Finalmente, manifestó que utilizaría principalmente el módulo de registro de 
 | Edad | 27                                                |
 | Distrito | Arequipa - San Martin                                    |
 | Fecha de entrevista | 14/11/2026                                   |
-| URL del video (Microsoft Stream) |(https://lix.li/UtN9TM)                              |
-| Minutaje | 10:45 - 17:35                                     |
+| URL del video (Microsoft Stream) |(https://lix.li/52uyw)                              |
+| Minutaje | 10:31 - 17:31                                     |
 
-### Entrevista 2 – Ingeniero agrónomo / Asesor técnico (Segmento 3)
+#### Captura de la entrevista
+
+![validacion 1.png](assets/img/interview/validacion%201.png)
+
+#### Resumen de Respuestas
+
+
+Durante la entrevista, el representante de la cooperativa manifestó una impresión positiva al conocer SumaqAgro, destacando que el panel de control permite visualizar un resumen general de la cooperativa antes de consultar información más detallada. Asimismo, señaló que pudo identificar fácilmente los indicadores relacionados con los socios activos, las parcelas monitoreadas, el acopio y la calidad de la producción.
+
+Respecto al módulo de Padrón, consideró que facilitaría la administración de los socios, ya que permite realizar búsquedas y consultar sus datos personales y parcelas desde un mismo expediente, contribuyendo a mantener la información organizada. En cuanto a los módulos de Salud de Parcelas y Alertas, destacó su utilidad para identificar parcelas que requieren atención y coordinar las acciones necesarias con el asesor agrónomo.
+
+Durante la demostración del proceso de atención de reportes de plagas, comprendió que la plataforma permite revisar los reportes y programar inspecciones. Sin embargo, manifestó que sería conveniente identificar con mayor claridad a la persona responsable de ejecutar la siguiente acción. También señaló que algunos indicadores técnicos, como el NDVI, deberían contar con explicaciones breves y sencillas que faciliten su interpretación.
+
+Finalmente, entre sus principales recomendaciones, propuso incorporar un resumen de los casos pendientes y las inspecciones programadas dentro del panel de control. Consideró que esta mejora le permitiría identificar rápidamente las actividades que requieren atención, facilitando la supervisión y la organización de las labores diarias de la cooperativa.
+
+### Entrevista 3 – Ingeniero agrónomo / Asesor técnico (Segmento 3)
 
 | Campo | Información                                       |
 |---|---------------------------------------------------|
@@ -1792,8 +1807,48 @@ Finalmente, manifestó que utilizaría principalmente el módulo de registro de 
 | Distrito | Arequipa - San Martin                                    |
 | Fecha de entrevista | 14/11/2026                                   |
 | Duración | 05:15                                             |
-| URL del video (Microsoft Stream) |(https://lix.li/UtN9TM)                              |
-| Minutaje | 17:35 - 25:30                                     |
+| URL del video (Microsoft Stream) |(https://lix.li/52uyw)                              |
+| Minutaje | 17:35 - 25:27                                    |
+
+#### Captura de la entrevista
+
+![validacion-seg3-1.png](assets/img/interview/validacion-seg3-1.png)
+
+#### Resumen de Respuestas
+
+Durante la entrevista, el asesor agrónomo manifestó una impresión positiva al conocer SumaqAgro, destacando la facilidad para acceder a las parcelas asignadas y los reportes de plagas desde el menú principal. Asimismo, comprendió que la plataforma reúne información relacionada con el monitoreo de cultivos, las inspecciones y las recetas técnicas, permitiéndole realizar un seguimiento organizado de cada caso.
+
+Respecto al monitoreo de parcelas, consideró que la posibilidad de consultar los indicadores de salud de los cultivos y las alertas correspondientes a cada región le facilitaría la preparación de las visitas de campo. En cuanto a los reportes de plagas, valoró la información presentada, especialmente la descripción, la severidad, el estado y las fotografías disponibles, ya que estos elementos le permitirían establecer prioridades de atención. También destacó la utilidad de filtrar los reportes según la parcela asignada.
+
+Durante la demostración del proceso de inspección y emisión de recetas técnicas, comprendió que primero debe completar la visita para posteriormente elaborar la receta correspondiente. Sin embargo, señaló que sería conveniente visualizar con mayor claridad los pasos pendientes de cada caso. Asimismo, manifestó que los indicadores técnicos, como el NDVI y el NDWI, deberían incluir explicaciones sencillas que faciliten su interpretación y aplicación en el monitoreo de las parcelas.
+
+Finalmente, entre sus principales recomendaciones, propuso incorporar un resumen que presente de manera ordenada el reporte de plagas, la visita de inspección, la receta técnica y el seguimiento correspondiente. Consideró que esta mejora le permitiría identificar rápidamente las acciones pendientes, optimizar la organización de sus actividades y facilitar la atención de las parcelas bajo su responsabilidad.
+
+| Campo | Información                                       |
+|---|---------------------------------------------------|
+| Nombre completo | Jeff                                              |
+| Edad | 30                                                |
+| Distrito | Ica (Santiago)                                    |
+| Ocupación | Ingeniero agrónomo y asesor técnico independiente |
+| Fecha de entrevista | 14/11/2026                                   |
+| Duración | 05:15                                             |
+| URL del video (Microsoft Stream) |(https://lix.li/52uyw)                              |
+| Minutaje | 25:41 - 30:44                                   |
+
+#### Captura de la entrevista
+
+![validacion-seg3-2.png](assets/img/interview/validacion-seg3-2.png)
+
+#### Resumen de Respuestas
+
+El entrevistado cuenta con tres años de experiencia como ingeniero agrónomo. Durante su primer año trabajó en una agroexportadora en Ica y, desde 2024, se desempeña como asesor técnico independiente, brindando apoyo a pequeños productores y a una cooperativa dedicada al cultivo de papa y quinua. Actualmente, atiende aproximadamente entre 15 y 20 productores y supervisa alrededor de 25 parcelas mensualmente. Durante la entrevista, explicó que una de sus principales dificultades es la distancia entre los terrenos agrícolas, lo que limita la cantidad de visitas que puede realizar diariamente. Asimismo, señaló que utiliza un cuaderno de campo y archivos de Excel para registrar sus actividades, mientras que las fotografías y recomendaciones técnicas las comparte mediante WhatsApp. Esta distribución de información dificulta recuperar los antecedentes de las visitas y consultar recomendaciones realizadas meses atrás.
+
+Respecto al monitoreo de las parcelas mediante información satelital, manifestó que sería beneficioso contar con herramientas que le permitan identificar cuáles presentan una disminución en sus indicadores de vegetación y, de esta manera, priorizar sus visitas técnicas. Considera importante disponer de información histórica sobre el comportamiento de los cultivos, así como datos de humedad, temperatura y etapa de desarrollo, debido a que estos factores permiten interpretar mejor las posibles afectaciones agrícolas. Sin embargo, aclaró que la información satelital debe utilizarse como complemento de las evaluaciones de campo y no como un diagnóstico definitivo, ya que la identificación de plagas y enfermedades requiere una inspección directa de los cultivos.
+
+Asimismo, destacó que contar con un historial digital de visitas técnicas, diagnósticos y recomendaciones sería incluso más importante que el propio monitoreo satelital. Considera que centralizar los reportes de los productores, las inspecciones realizadas y las recomendaciones permitiría evaluar si las indicaciones proporcionadas han dado resultados y disponer de evidencia ante posibles pérdidas de cultivos. Durante la evaluación del prototipo, valoró positivamente la visualización de las curvas de comportamiento de los indicadores satelitales, en lugar de mostrar únicamente un dato del día. También consideró sencillo localizar las parcelas y consultar su información geográfica, aunque mencionó que inicialmente no comprendió que el productor era quien debía delimitar su parcela. Por ello, sugirió incorporar una vista general con todas las parcelas organizadas por zonas, ya que esta distribución se ajustaría mejor a su manera de planificar las visitas.
+
+Finalmente, manifestó su disposición a incorporar SumaqAgro como herramienta de apoyo en sus actividades de asesoría agrícola, indicando que aprobaría su implementación junto con la cooperativa y que podría beneficiar inicialmente a unos 12 productores, principalmente por la posibilidad de consultar historiales y organizar las visitas técnicas. No obstante, expresó su preocupación por la adopción de la plataforma, debido a que si los agricultores no registran sus parcelas ni sus reportes, la información disponible para los asesores sería limitada.
+
 
 ### 5.3.3. Evaluaciones según heurísticas
 
@@ -1814,7 +1869,7 @@ El video "About the Product" presenta la propuesta de valor de SumaqAgro, el pro
 | **Duración** | 1 minuto 45 segundos |
 | **Fecha de Grabación** | 15/11/2026 |
 | **URL YouTube** | [https://youtu.be/QbSAPVPGZsU](https://youtu.be/QbSAPVPGZsU) |
-| **URL Microsoft Stream** | [Video About-the-Product en Microsoft Stream](https://upcedupe-my.sharepoint.com/personal/u20241e417_upc_edu_pe/_layouts/15/AccessDenied.aspx?Source=https%3A%2F%2Fupcedupe-my.sharepoint.com%2Fpersonal%2Fu20241e417_upc_edu_pe%2Fdocuments%2Fvideo+project+5.mp4%3Fweb%3D1&correlation=d6324fa2-10ee-e000-3696-d4d5f11b65eb&Type=item&name=4d49010d-13d2-4a1e-99b9-1143a1033fdc&listItemId=144&listItemUniqueId=83413582-5dac-44f5-9849-855dd2146e07&allowautoredirecttosource=true) |
+| **URL Microsoft Stream** | [Video About-the-Product](https://youtu.be/JUw03OtKlqY) |
 
 
 
