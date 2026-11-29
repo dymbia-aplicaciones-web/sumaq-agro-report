@@ -1864,8 +1864,8 @@ Este contexto registra a los usuarios, los autentica con JWT, maneja sus roles y
 
 ##### RESTful API (ASP.NET Core)
 
-![api-02-Application.png](assets/img/chapter-IV/class-diagrams/01-iam/api-02-Application.png)
 ![api-01-domain.png](assets/img/chapter-IV/class-diagrams/01-iam/api-01-domain.png)
+![api-02-Application.png](assets/img/chapter-IV/class-diagrams/01-iam/api-02-Application.png)
 ![api-03-Infrastructure.png](assets/img/chapter-IV/class-diagrams/01-iam/api-03-Infrastructure.png)
 ![api-04-interfaces.png](assets/img/chapter-IV/class-diagrams/01-iam/api-04-interfaces.png)
 
@@ -1883,40 +1883,67 @@ Este contexto registra a los usuarios, los autentica con JWT, maneja sus roles y
 * `TokensController` --> `IProfilesContextFacade`: consulta el nombre del perfil para incluirlo en la respuesta de inicio de sesión.
 * `BrevoPasswordResetEmail` y `DisabledPasswordResetEmail` ..|> `IPasswordResetEmail`: la recuperación de contraseña depende del puerto de correo.
 * `IamContextFacade` ..|> `IIamContextFacade`: otros contextos consultan las cuentas y sus roles mediante este contrato.
+
 #### 4.7.1.3. Profiles Context
 
 Este contexto guarda los datos de contacto de cada usuario, registra las cooperativas con su padrón de socios y controla qué agrónomo atiende cada parcela.
 
 ##### Web Application (Vue 3)
 
-![class-diagram-02-profiles-web.puml.png](assets/img/chapter-IV/class-diagrams/web-application/class-diagram-02-profiles-web.puml.png)
+![web-01-domain.png](assets/img/chapter-IV/class-diagrams/02-profiles/web-01-domain.png)
+![web-02-application.png](assets/img/chapter-IV/class-diagrams/02-profiles/web-02-application.png)
+![web-03-infrastructure-1.png](assets/img/chapter-IV/class-diagrams/02-profiles/web-03-infrastructure-1.png)
+![web-04-infrastructure-2.png](assets/img/chapter-IV/class-diagrams/02-profiles/web-04-infrastructure-2.png)
+![web-05-presentation.png](assets/img/chapter-IV/class-diagrams/02-profiles/web-05-presentation.png)
 
-- **Dominio:** `Profile`, `Cooperative`, `CooperativeMember`, `AgronomistInvitation` y `AgronomistAssignment` representan las entidades del contexto. `PreferredLanguage` indica el idioma elegido por el usuario e `InvitationStatus` describe el estado de una invitación. Los datos de actualización, registro, invitación y asignación se envían como objetos JavaScript.
-- **Aplicación:** `ProfilesStore`, creado con Pinia, mantiene el perfil, la cooperativa, sus socios y las asignaciones mediante `ref` y `computed`. Sus acciones permiten actualizar el perfil, registrar una cooperativa, agregar socios, invitar agrónomos y asignarlos a parcelas.
-- **Infraestructura:** `ProfilesApi` realiza solicitudes HTTP al API de ASP.NET Core y devuelve `Promise`. Los mappers transforman las respuestas JSON en objetos del dominio.
-- **Presentación:** `ProfileSettingsView.vue`, `CooperativeRegistrationForm.vue`, `MemberDirectoryView.vue` y `AgronomistAssignmentView.vue` muestran los datos y ejecutan las acciones del store.
+* **`domain/model`:** clases `FarmerProfile`, `Cooperative`, `CooperativeMember`, `TechnicalAdvisor` y `CooperativeDashboard`. Los tipos `MemberPlot`, `PlotAdvisorAssignment`, `AdvisorAssignmentHistory` y `NdviTrendPoint` se documentan mediante JSDoc. Los commands son `UpdateFarmerAccountCommand`, `UpdateFarmerContactCommand`, `UpdateCooperativeCommand`, `InviteTechnicalAdvisorCommand` y `ReassignTechnicalAdvisorCommand`. Las entidades declaran su propio identificador y no heredan de `BaseEntity`.
+* **`infrastructure` (1 de 2):** `ProfilesApi` agrupa `FarmerProfilesApiEndpoint`, `CooperativesApiEndpoint`, `CooperativeMembersApiEndpoint`, `CooperativeDashboardApiEndpoint` y `TechnicalAdvisorsApiEndpoint`. Los endpoints heredan de `BaseEndpoint`. `PlotAdvisorAssignmentsApi` es un cliente separado para consultar y guardar asignaciones. Ambos clientes de API heredan de `BaseApi`, utilizan Axios y devuelven `Promise`.
+* **`infrastructure` (2 de 2):** `FarmerProfileAssembler`, `CooperativeAssembler`, `CooperativeMemberAssembler`, `TechnicalAdvisorAssembler` y `CooperativeDashboardAssembler` transforman los recursos JSON en modelos del dominio. Las invitaciones y los candidatos se reciben como objetos JSON, sin las clases `AgronomistInvitation` e `InvitationStatus` del ejemplo Angular.
+* **`application`:** `useProfilesStore` es un store de Pinia que coordina el perfil, la cooperativa, los socios, los asesores y el resumen institucional. Expone acciones como `saveAccount`, `saveCooperative`, `registerCooperative`, `loadMemberDirectory`, `saveMember` y `supervisePlot`. `useFarmerAdvisoryStore` consulta la asesoría de las parcelas del productor. El composable `useTechnicalTeam` coordina las invitaciones y asignaciones del equipo técnico. El estado reactivo utiliza `ref`, `computed` y `watch` de Vue.
+* **`presentation`:** vistas `FarmerSettings`, `CooperativeRegistration`, `CooperativeSettings`, `CooperativeMembers` y `CooperativeDashboard`. Los componentes son `FarmerAdvisoryPanel`, `PlotAdvisorAssignment`, `TechnicalTeam`, `AdvisorDialog` y `ConfirmDeleteDialog`. Están implementados como archivos `.vue` y utilizan PrimeVue.
 
 **Relaciones principales:**
 
-- Una `Cooperative` agrupa a sus `CooperativeMember` y `AgronomistInvitation`.
-- Una `Cooperative` gestiona las `AgronomistAssignment` de sus parcelas.
-- Las vistas `.vue` utilizan `ProfilesStore`, que se comunica con `ProfilesApi`.
+* `CooperativeMember` --> `MemberPlot`: cada socio contiene las referencias de sus parcelas.
+* `PlotAdvisorAssignment` --> `AdvisorAssignmentHistory`: el tipo documenta los períodos anteriores de asesoría.
+* `ProfilesApi` --|> `BaseApi` y --> sus endpoints: la fachada reparte las operaciones entre los clientes HTTP.
+* Cada assembler ..> su modelo de dominio: construye el objeto a partir del recurso JSON.
+* `useProfilesStore` --> `ProfilesApi`, `PlotAdvisorAssignmentsApi` y `useIamStore`: coordina las operaciones y consulta la sesión.
+* `useProfilesStore` --> `FarmingApi` y `HarvestCertificationApi`: consulta las parcelas y campañas de los socios, además de sus lotes y certificados.
+* `useFarmerAdvisoryStore` --> `useIamStore`, `useFarmingStore`, `ProfilesApi` y `PlotAdvisorAssignmentsApi`: resuelve la asesoría de las parcelas del productor.
+* `CooperativeMembers` --> `useProfilesStore` y `PlotAdvisorAssignment`: carga el padrón mediante el store y recibe los cambios emitidos por el componente.
+* `TechnicalTeam` --> `useTechnicalTeam` --> `ProfilesApi`: delega las invitaciones y asignaciones en el composable.
+
+**Estado de implementación:** algunas operaciones de vinculación, asignación independiente y liberación de asesoría llaman a `pendingContract`. La búsqueda de candidatos y vinculación por correo requieren `VITE_MEMBER_ACCOUNTS_ENABLED=true`. Actualmente, `canAssign` de `useFarmerAdvisoryStore` devuelve `false`.
+
 ##### RESTful API (ASP.NET Core)
 
-![class-diagram-02-profiles-api.puml.png](assets/img/chapter-IV/class-diagrams/restful-api/class-diagram-02-profiles-api.puml.png)
+![api-01-domain-1.png](assets/img/chapter-IV/class-diagrams/02-profiles/api-01-domain-1.png)
+![api-02-domain-2.png](assets/img/chapter-IV/class-diagrams/02-profiles/api-02-domain-2.png)
+![api-03-application-1.png](assets/img/chapter-IV/class-diagrams/02-profiles/api-03-application-1.png)
+![api-04-application-2.png](assets/img/chapter-IV/class-diagrams/02-profiles/api-04-application-2.png)
+![api-05-infrastructure.png](assets/img/chapter-IV/class-diagrams/02-profiles/api-05-infrastructure.png)
+![api-06-interfaces.png](assets/img/chapter-IV/class-diagrams/02-profiles/api-06-interfaces.png)
 
-- **Dominio:** `Profile`, `Cooperative` y `AgronomistAssignment` son los agregados principales. `CooperativeMember` y `AgronomistInvitation` pertenecen a `Cooperative`. Los objetos de valor `PersonName`, `PhoneNumber`, `Ruc` y `Dni` validan los datos de personas y cooperativas. El contexto contempla los eventos `ProfileUpdatedEvent`, `CooperativeRegisteredEvent`, `CooperativeMemberAddedEvent`, `AgronomistInvitedEvent` y `AgronomistAssignedToPlotEvent`.
-- **Aplicación:** `ProfileCommandService`, `CooperativeCommandService`, `AgronomistAssignmentCommandService` y `ProfilesQueryService` coordinan las operaciones del contexto. La invitación a un agrónomo utiliza `INotificationSender` del Shared Kernel.
-- **Infraestructura:** los repositorios de perfiles, cooperativas y asignaciones utilizan Entity Framework Core para acceder a la base de datos.
-- **Interfaces:** `ProfilesController`, `CooperativesController` y `AgronomistAssignmentsController` exponen las operaciones HTTP. `ProfilesContextFacade` permite que Crop Health consulte al agrónomo asignado a una parcela y que Harvest Certification compruebe la pertenencia de un socio a una cooperativa.
-- **Comunicación con otros contextos:** `ExternalIamService` solicita la asignación del rol de agrónomo en IAM. `ExternalFieldManagementService` comprueba la existencia de la parcela en Field Management.
+* **`domain` (1 de 2):** los agregados son `Profile`, `Cooperative` y `AgronomistAssignment`, que heredan de `AggregateRoot` e implementan `IAuditableEntity`. `Cooperative` contiene las entidades `CooperativeMember` y `AgronomistInvitation`. Los value objects incluyen `PersonName`, `Dni`, `Ruc`, `EmailAddress`, `PhoneNumber` y `AssignmentHistoryEntry`, además de los identificadores tipados. Los enums son `EPreferredLanguage` y `EInvitationStatus`. El nombre se almacena como `PersonName`; el DNI, RUC, correo y teléfono se almacenan como cadenas y se validan mediante sus value objects.
+* **`domain` (2 de 2):** contiene los commands y queries de perfiles, cooperativas y asignaciones. Los events son `ProfileUpdatedEvent`, `CooperativeRegisteredEvent`, `CooperativeMemberAddedEvent`, `AgronomistInvitedEvent` y `AgronomistAssignedToPlotEvent`. Los puertos de persistencia son `IProfileRepository`, `ICooperativeRepository` e `IAgronomistAssignmentRepository`.
+* **`application` (1 de 2):** `ProfileCommandService`, `CooperativeCommandService` y `AgronomistAssignmentCommandService` implementan sus interfaces de commands. `ProfileQueryService`, `CooperativeQueryService` y `AgronomistAssignmentQueryService` implementan sus interfaces de queries. Las operaciones son asíncronas; los commands devuelven `Task<Result<T>>` o `Task<Result>`.
+* **`application` (2 de 2):** `ProfilesContextFacade` implementa `IProfilesContextFacade`. Los servicios `ExternalIamService` y `ExternalFarmingService` consultan los contextos externos mediante sus fachadas. `CooperativeMemberQuota` y `AdvisorPlotQuota` consultan los límites del plan y coordinan el bloqueo de cuenta durante las operaciones con cupos. `AgronomistInvitedEventHandler` encola el correo mediante `IAfterCommitActions` y utiliza `IEmailSender` para enviarlo cuando está habilitado.
+* **`infrastructure`:** los adaptadores `ProfileRepository`, `CooperativeRepository` y `AgronomistAssignmentRepository` heredan de `BaseRepository<T>` e implementan sus puertos de persistencia. Acceden a MySQL mediante `AppDbContext` y Entity Framework Core. `ModelBuilderExtensions.ApplyProfilesConfiguration` configura los identificadores, relaciones, índices e historial de asignaciones.
+* **`interfaces`:** contiene `ProfilesController`, `CooperativesController`, `CooperativeMembersController`, `CooperativeRosterMembersController`, `CooperativeMemberCandidatesController`, `CooperativeMemberAccountsController`, `CooperativeInvitationsController` y `AgronomistAssignmentsController`. `CooperativeAccess` comprueba que el usuario gestione la cooperativa o la asignación. Los recursos y assemblers transforman las solicitudes y respuestas; `ProfilesActionResultAssembler` convierte los resultados en respuestas HTTP. `IProfilesContextFacade` publica el contrato que consumen los otros contextos.
 
 **Relaciones principales:**
 
-- Una `Cooperative` contiene varios `CooperativeMember` y puede registrar varias `AgronomistInvitation`.
-- `PersonName` y `PhoneNumber` forman parte de los datos de `Profile`.
-- Una `Cooperative` puede gestionar varias `AgronomistAssignment`.
-- `CooperativeCommandService` utiliza `INotificationSender` para enviar las invitaciones sin depender directamente de un proveedor de correo.
+* `Cooperative` "1" *-- "*" `CooperativeMember` y "1" *-- "*" `AgronomistInvitation`: la cooperativa contiene su padrón y sus invitaciones.
+* `Profile` y `CooperativeMember` *-- `PersonName`: ambos almacenan el nombre como value object.
+* `AgronomistAssignment` *-- `AssignmentHistoryEntry`: conserva el historial de reasignaciones.
+* `Cooperative` ..> `AgronomistInvitedEvent` y `AgronomistInvitedEventHandler` ..> `AgronomistInvitedEvent`: el agregado registra el evento y el handler coordina el correo.
+* `ExternalIamService` ..> `IIamContextFacade` y `ExternalFarmingService` ..> `IFieldPlotFacade`: consultan las cuentas, sus roles y el propietario de cada parcela mediante ACL.
+* `CooperativeCommandService` --> `ICooperativeMemberQuota` y `AgronomistAssignmentCommandService` --> `IAdvisorPlotQuota`: comprueban los cupos mediante puertos propios de Profiles.
+* `CooperativeMemberQuota` y `AdvisorPlotQuota` ..> `ISubscriptionsContextFacade`: obtienen los límites vigentes del plan.
+* `AgronomistInvitedEventHandler` --> `IEmailSender` e `IAfterCommitActions`: encola el correo para enviarlo después de confirmar la transacción.
+* `ProfilesContextFacade` ..|> `IProfilesContextFacade`: permite que otros contextos consulten perfiles, cooperativas, socios y asesores.
+* 
 #### 4.7.1.4. Subscriptions and Payments Context
 
 Este contexto maneja los planes (Semilla, Cooperativa Pro y Asesor Técnico), los pagos con Niubiz y la cuota de parcelas que permite cada plan.
