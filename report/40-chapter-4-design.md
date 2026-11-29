@@ -1770,57 +1770,71 @@ El Shared Kernel reúne las clases comunes que reutilizan todos los bounded cont
 
 ##### Web Application (Vue 3)
 
-![class-diagram-00-shared-web.puml.png](assets/img/chapter-IV/class-diagrams/web-application/class-diagram-00-shared-web.puml.png)
+![web-01-domain.png](assets/img/chapter-IV/class-diagrams/00-shared/web-01-domain.png)
+![web-02-domain.png](assets/img/chapter-IV/class-diagrams/00-shared/web-02-domain.png)
+![web-03-domain.png](assets/img/chapter-IV/class-diagrams/00-shared/web-03-domain.png)
 
-- **`src/shared/domain/model`:**
-  - `BaseEntity`: clase base de las entidades del frontend; conserva su identificador y permite consultarlo o actualizarlo.
-  - `Money`: objeto de valor que representa un monto y una moneda. Permite sumar, multiplicar y mostrar importes con formato.
+* **`domain/model`:**
+  * `Money`: value object inmutable con monto y moneda; permite sumar importes de la misma moneda, multiplicar y dar formato a los montos.
 
-- **`src/shared/infrastructure`:**
-  - `BaseApiEndpoint`: reúne las operaciones HTTP comunes (`getAll`, `getById`, `create`, `update` y `delete`). Sus métodos devuelven `Promise`.
-  - `BaseAssembler`: transforma las respuestas JSON del API en entidades del frontend y viceversa. `BaseResource` y `BaseResponse` representan contratos de datos JavaScript.
-  - `OfflineSyncService`: componente previsto para guardar operaciones pendientes en IndexedDB y sincronizarlas cuando regrese la conexión.
-  - `AppUpdateService`: componente previsto para comprobar actualizaciones mediante el Service Worker del navegador.
+* **`infrastructure`:**
+  * `BaseEndpoint`: clase con las operaciones HTTP comunes `getAll`, `getAllBy`, `getById`, `create`, `update` y `delete`. Utiliza el cliente Axios proporcionado por `BaseApi`.
+  * `BaseApi`: clase base de las fachadas de API de cada contexto, como `IamApi` y `FarmingApi`. Configura la URL base e instala el interceptor de IAM.
+  * `base-assembler.js`: contiene funciones para extraer recursos de las respuestas y convertir fechas. Los assemblers de cada contexto realizan la transformación entre recursos y entidades.
+  * `apiError`: transforma errores HTTP y respuestas *Problem Details* en información que pueden mostrar las vistas.
+  * `FileDownloader`: descarga archivos mediante un objeto con las propiedades `fileName` y `content`.
+  * `PendingContractError` y `pendingContract`: permiten identificar y comunicar operaciones pendientes de integración.
 
-- **`src/shared/presentation`:**
-  - `TheAppLayout.vue`: estructura general y menú de navegación.
-  - `LanguageSwitcher.vue`: permite cambiar el idioma.
-  - `OfflineStatusBanner.vue`: muestra el estado de conexión cuando se habilite la sincronización sin conexión.
-  - `PageNotFound.vue`: muestra la página para rutas inexistentes.
+* **`presentation`:** `Layout` —estructura general—, `Toolbar`, `LeftSidebar`, `PageHeader`, `MessageCard`, `LanguageSwitcher` —cambio entre español e inglés— y las vistas `PageNotFound` y `Forbidden`. `navigation-config.js` define el menú de cada rol. El diagrama también muestra `LayoutStore`, ubicado en `application`, que mantiene el estado del menú lateral y de la conexión. `App` es el componente raíz.
 
 **Relaciones principales:**
 
-- `BaseApiEndpoint` delega la transformación de datos en `BaseAssembler`.
-- `OfflineSyncService` administra una colección de `PendingOperation`.
-- `TheAppLayout.vue` contiene `LanguageSwitcher.vue` y, si se habilita la función sin conexión, `OfflineStatusBanner.vue`.
-- `TheAppLayout.vue` consulta el store de autenticación de Pinia para mostrar las opciones correspondientes al usuario.
-
+* `BaseEndpoint` --> `BaseApi`: recibe el cliente HTTP configurado para realizar las solicitudes.
+* `BaseApi` --> `installIamInterceptor`: instala el interceptor de IAM para gestionar la autenticación de las solicitudes.
+* `Layout` --> `Toolbar`, `LeftSidebar` y `LayoutStore`: contiene la barra superior y el menú lateral, y consulta el estado del store.
+* `LeftSidebar` --> `IamStore` y `navigation-config.js`: obtiene el rol del usuario y construye el menú correspondiente.
+* `Toolbar` --> `CropStore` y `AuthenticationSection`: permite buscar parcelas y contiene la sección del usuario. `AuthenticationSection` consulta la sesión en `IamStore`.
+* `App` --> `Layout`: muestra el layout de las páginas privadas mediante Vue Router.
 
 ##### RESTful API (ASP.NET Core)
 
-![class-diagram-00-shared-api.puml.png](assets/img/chapter-IV/class-diagrams/restful-api/class-diagram-00-shared-api.puml.png)
+![api-04-interfaces.png](assets/img/chapter-IV/class-diagrams/00-shared/api-04-interfaces.png)
+![api-03-intrastructure.png](assets/img/chapter-IV/class-diagrams/00-shared/api-03-intrastructure.png)
+![api-02-application.png](assets/img/chapter-IV/class-diagrams/00-shared/api-02-application.png)
+![api-01-domain.png](assets/img/chapter-IV/class-diagrams/00-shared/api-01-domain.png)
 
-- **Dominio compartido:**
-  - `AuditableAggregateRoot` y `AuditableEntity`: clases base para entidades que requieren identificador y fechas de creación y actualización.
-  - `EmailAddress`: objeto de valor que representa y valida una dirección de correo.
-  - `Money`: objeto de valor que representa un importe y su moneda; realiza cálculos con `decimal`.
+* **`Domain`:**
+  * `AggregateRoot` e `IAggregateRoot`: permiten registrar eventos mediante `AddDomainEvent`, consultarlos con `DomainEvents` y limpiarlos con `ClearDomainEvents`.
+  * `IEvent`: contrato de los eventos de dominio.
+  * `Error` y `EErrorType`: describen los errores mediante código, mensaje y clasificación.
+  * `IAuditableEntity`: define las propiedades `CreatedAt` y `UpdatedAt`.
+  * `IBaseRepository<TEntity>` e `IUnitOfWork`: contratos compartidos para las operaciones de persistencia y la confirmación de cambios.
 
-- **Infraestructura compartida:**
-  - La configuración de Entity Framework Core establece el mapeo entre entidades y tablas de la base de datos.
-  - `INotificationSender` define el contrato para enviar notificaciones. Sus implementaciones pueden conectar proveedores de correo, SMS o WhatsApp.
-  - `NotificationRequest` y `NotificationResult` representan la solicitud y el resultado de un envío.
+* **`Application`:**
+  * `Result<T>` y `Result`: representan operaciones exitosas o fallidas y permiten consultar el valor o el error correspondiente.
+  * `IEmailSender`: puerto para enviar correos.
+  * `IAfterCommitActions`: contrato para encolar, ejecutar o descartar acciones diferidas.
+  * `IEventHandler<TEvent>`: contrato para los manejadores de eventos integrados con Cortex.Mediator.
 
-- **API y configuración:**
-  - Un manejador global de excepciones convierte los errores de la aplicación en respuestas HTTP coherentes.
-  - La configuración de OpenAPI documenta los endpoints del API.
-  - La configuración de localización permite gestionar mensajes en los idiomas admitidos.
+* **`Infrastructure`:**
+  * `AppDbContext`, `BaseRepository<TEntity>` y `UnitOfWork`: implementan el acceso a MySQL y la persistencia mediante Entity Framework Core.
+  * `AuditableEntityInterceptor`: actualiza las fechas de las entidades que implementan `IAuditableEntity`.
+  * `DispatchDomainEventsInterceptor`: publica los eventos de los agregados mediante Cortex.Mediator durante `SavingChanges`, antes de la escritura en la base de datos, y limpia su colección.
+  * `AfterCommitActions`: implementa la cola de acciones diferidas.
+  * `BrevoEmailSender` y `DisabledEmailSender`: implementaciones de `IEmailSender`; la segunda se utiliza cuando las notificaciones están deshabilitadas.
+  * `EmailNotificationSettings` y `BrevoSettings`: contienen la configuración del servicio de correo.
+  * `GlobalExceptionHandler`: gestiona excepciones no controladas mediante respuestas Problem Details.
+  * `BearerSecuritySchemeTransformer` y `BearerOperationTransformer`: documentan la autenticación JWT en OpenAPI.
+
+* **`Interfaces`:** `ResultController`, que proporciona operaciones para construir respuestas; `ProblemDetailsFactory`, que genera errores conforme a RFC 9457; y `MessageResource`, utilizado para respuestas con un mensaje.
 
 **Relaciones principales:**
 
-- Los agregados y entidades de los distintos contextos reutilizan las clases base auditables.
-- Las implementaciones de notificaciones cumplen el contrato `INotificationSender`.
-- El manejador global de excepciones genera la respuesta de error que recibe la aplicación web.
-
+* `BrevoEmailSender` y `DisabledEmailSender` ..|> `IEmailSender`: los contextos dependen del puerto de correo.
+* `Result<T>` --> `Error`: conserva la información del fallo mediante `DomainError`.
+* `ResultController` --> `Result<T>` y `ProblemDetailsFactory`: construye respuestas exitosas o respuestas de error.
+* `BaseRepository<TEntity>` y `UnitOfWork` --> `AppDbContext`: realizan las operaciones de persistencia y guardan los cambios.
+* `DispatchDomainEventsInterceptor` --> `IAggregateRoot`: obtiene los eventos de los agregados, los limpia y los publica mediante Cortex.Mediator.
 
 #### 4.7.1.2. Identity and Access Management (IAM) Context
 
