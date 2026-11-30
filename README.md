@@ -1,91 +1,111 @@
 # SumaqAgro — Project Documentation Report
 
-[![Build Status](https://img.shields.io/badge/Docs--as--Code-Pandoc%20%7C%20XeLaTeX-blue.svg)](Makefile)
-[![Course](https://img.shields.io/badge/UPC-1ASI0730%20Aplicaciones%20Web-red.svg)](https://www.upc.edu.pe/)
-[![Milestone](https://img.shields.io/badge/Delivery-AV1%20Sprint%20Review-brightgreen.svg)](#tabla-de-contenidos---entregable-av1)
-[![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](LICENSE.md)
+![Release](https://img.shields.io/badge/Release-v2.0.0-blue?style=flat&logo=github&logoColor=white)
+[![Build Status](https://img.shields.io/badge/Docs--as--Code-Pandoc%20%7C%20XeLaTeX-blue.svg)](pandoc/Makefile)
+[![Course](https://img.shields.io/badge/UPC-1ASI0730%20Web%20Application-red.svg)](https://www.upc.edu.pe/)
+[![Milestone](https://img.shields.io/badge/Delivery-TB2%20Release%20Review-brightgreen.svg)](#table-of-contents)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.md)
 
-Repositorio oficial para la gestión, redacción colaborativa y compilación secuencial del **Informe de Proyecto Final** de la startup **Dymbia** y su plataforma SaaS **SumaqAgro**, desarrollado bajo el enfoque **Docs-as-Code**, GitFlow y Conventional Commits para el curso *1ASI0730 Aplicaciones Web* (Ciclo 2026-20).
 
----
-
-## Enlaces Rápidos del Proyecto
-
-- **Repositorio de Código del Landing Page:** [Landing Page - SumaqAgro](https://github.com/dymbia-aplicaciones-web/sumaqAgro-landing-page)
-- **Enlace al Tablero del Product Backlog (Jira):** [Tablero Jira - SumaqAgro](https://sumaq-agro.atlassian.net/jira/software/c/projects/DSB/boards/2/backlog?epics=visible)
-- **Espacio de Trabajo Event Storming (Miro):** [Tablero de Event Storming en Miro](https://miro.com/welcomeonboard/WG5aQ1R0dmR5b0xQWTI5TEZvaXplRmpPTUxmT2pmR1NNVXBVakcxRFI5Yk16dVY3TXpRc0RwbHVKNWFndGJvZDZkZXJrbkN4VFZQdzhHTjV6MWdBNUJtQnhYMVFmcjNLbkxyOWQwZlVuWHVPRUdrWUJzeGVtb1g5cE9UeGFKdjJBd044SHFHaVlWYWk0d3NxeHNmeG9BPT0hdjE=?share_link_id=126689221129)
-
+Official repository for managing, collaboratively writing, and sequentially compiling the **Final Project Report** for the startup **Dymbia** and its SaaS platform **SumaqAgro**, developed using **Docs-as-Code**, GitFlow, and Conventional Commits for the course *1ASI0730 Web Applications* (Academic Term 2026-20).
 
 ---
 
-## Información Académica
+## Project Quick Links
 
-- **Institución:** Universidad Peruana de Ciencias Aplicadas (UPC)
-- **Facultad:** Facultad de Ingeniería
-- **Carrera:** Ingeniería de Software
-- **Curso:** 1ASI0730 - Aplicaciones Web
-- **Ciclo Académico:** 2026-20
-- **Docente:** Villafuerte Bazán, Óscar Iván
+### Source Code Repositories
 
----
+- **Project Report:** [sumaq-agro-report](https://github.com/dymbia-aplicaciones-web/sumaq-agro-report)
+- **Landing Page:** [sumaqAgro-landing-page](https://github.com/dymbia-aplicaciones-web/sumaq-agro-website)
+- **Web Application:** [sumaq-agro-web-app](https://github.com/dymbia-aplicaciones-web/sumaq-agro-web-app)
+- **RESTful Web Services:** [sumaq-agro-platform](https://github.com/dymbia-aplicaciones-web/sumaq-agro-platform)
 
-## Descripción del Proyecto
+### Deployed Products
 
-**Nombre de la Startup:** Dymbia  
-**Nombre del Producto:** SumaqAgro
+- **Landing Page (Vercel Inc.):** [sumaqagro-landing-page.pages.dev](https://sumaq-agro-website-web.vercel.app/)
+- **Web Application (Railway):** [sumaqagro-appweb.web.app](https://sumaqagro-appweb.web.app)
+- **RESTful API Documentation (Scalar):** [backend-production-9f5c96c9.up.railway.app](https://backend-production-9f5c96c9.up.railway.app/)
 
-**Dymbia** es una startup peruana de base tecnológica enfocada en cerrar la brecha de digitalización y tecnificación en el sector agroalimentario nacional, orientándose prioritariamente a pequeños y medianos productores independientes, cooperativas agrarias y asesores técnicos en las cadenas de valor de **papa andina** y **café de especialidad**.
+### Project Management and Design
 
-### Problemática Abordada
-- **Vulnerabilidad a Eventos Climáticos Extremos:** Dependencia del régimen de secano en la sierra y afectaciones por heladas y plagas que provocan pérdidas productivas de hasta un 40%.
-- **Informalidad Contable Rural:** Falta de registro de compras y jornales, impidiendo determinar el costo unitario de producción por saco o quintal.
-- **Asimetría Comercial y Falta de Trazabilidad:** Carencia de mecanismos accesibles para acreditar calibres oficiales o catación SCA ante compradores mayoristas.
-
-### Capacidades Centrales
-1. **Monitoreo Satelital sin Hardware:** Telemetría óptica Sentinel-2 para calcular vigor foliar (NDVI) y balance hídrico (NDWI) sin instalar sensores en tierra.
-2. **Bitácora Contable y Punto de Equilibrio:** Registro financiero ágil (con soporte offline) que calcula el precio mínimo de venta para proteger la inversión.
-3. **Certificación Digital con QR:** Generación de constancias PDF y sellos QR públicos auditables para trazabilidad de cosechas.
+- **Product Backlog Board (Jira):** [Jira Board - SumaqAgro](https://sumaq-agro.atlassian.net/jira/software/c/projects/DSB/boards/2/backlog?epics=visible)
+- **Event Storming Workspace (Miro):** [Event Storming Board on Miro](https://miro.com/welcomeonboard/WG5aQ1R0dmR5b0xQWTI5TEZvaXplRmpPTUxmT2pmR1NNVXBVakcxRFI5Yk16dVY3TXpRc0RwbHVKNWFndGJvZDZkZXJrbkN4VFZQdzhHTjV6MWdBNUJtQnhYMVFmcjNLbkxyOWQwZlVuWHVPRUdrWUJzeGVtb1g5cE9UeGFKdjJBd044SHFHaVlWYWk0d3NxeHNmeG9BPT0hdjE=?share_link_id=126689221129)
 
 ---
 
-## Arquitectura de la Solución y Stack Tecnológico
+## Academic Information
 
-* **Domain-Driven Design (DDD):** Descomposición estratégica en 7 Bounded Contexts y modelado táctico en Agregados, Entidades y Objetos de Valor (Value Objects).
-* **Backend RESTful API (C# / ASP.NET Core Framework):** Servicios del lado servidor bajo arquitectura en capas desacopladas, utilizando **C#** y **Entity Framework Core** para la persistencia de datos relacional sobre **MySQL Server**.
-* **Web Application (Vue Framework):** Aplicación web reactiva desarrollada con **Vue Framework**, adoptando el sistema de diseño **Material Design** y la biblioteca de componentes UI **PrimeVue**.
-* **Landing Page:** Sitio web estático en HTML5, CSS3 y JavaScript vanilla optimizado para redes móviles rurales.
-* **Modelo C4 (Diagrams-as-Code):** Documentación arquitectónica de Contexto, Contenedores y Componentes formalizada mediante Structurizr DSL.
-
-> **Nota de Alcance:** El proyecto abarca exclusivamente software en la nube; no contempla sensores físicos ni dispositivos IoT de campo.
+- **Institution:** Universidad Peruana de Ciencias Aplicadas (UPC)
+- **Faculty:** Faculty of Engineering
+- **Degree Program:** Software Engineering
+- **Course:** 1ASI0730 - Web Applications 
+- **Academic Term:** 2026-20
+- **Instructor:** Villafuerte Bazan, Oscar Ivan
 
 ---
 
-## Tabla de Contenidos - Entregable AV1
+## Project Description
 
-* [Carátula](report/front-matter/01-caratula.md)
-* [Registro de Versiones del Informe](report/front-matter/02-version-history.md)
+**Startup Name:** Dymbia  
+**Product Name:** SumaqAgro
+
+**Dymbia** is a Peruvian technology startup focused on closing the digitalization and technology adoption gap in the national agrifood sector, primarily serving small and medium-sized independent growers, agricultural cooperatives, and technical advisors in the **Andean potato** and **specialty coffee** value chains.
+
+### Problems Addressed
+
+- **Vulnerability to Extreme Weather Events:** Reliance on rainfed agriculture in the highlands and damage from frost and pests, causing production losses of up to 40%.
+- **Informal Rural Accounting:** Missing purchase and farm labor records prevent growers from determining the unit production cost per sack or quintal.
+- **Trade Asymmetry and Lack of Traceability:** Limited access to mechanisms for verifying official size grades or SCA cupping scores for wholesale buyers.
+
+### Core Capabilities
+
+1. **Satellite Monitoring without Hardware:** NDVI (vegetation vigor) and NDWI (water balance) indices and a 5-day weather forecast for each plot, obtained from the AgroMonitoring API, with agroclimatic alerts emailed to the growers of the region.
+2. **Campaign Cost Ledger and Break-Even Analysis:** Input, labor, and freight expenses per crop campaign, the unit production cost, and the minimum selling price that protects the investment. Expenses recorded without connection are queued and sent when the connection returns.
+3. **Digital Certification with QR Codes:** Harvest batch grading (potato calibers and SCA coffee cupping) and PDF quality certificates with a QR code that anyone can verify publicly.
+4. **Cooperative Management:** Member registry linked to the growers' accounts, a technical team of invited agronomists, and the assignment of an agronomist to each plot.
+5. **Subscription Plans:** *Semilla*, *Cooperativa Pro*, and *Asesor Técnico* plans paid through Mercado Pago Checkout Pro.
+
+---
+
+## Solution Architecture and Technology Stack
+
+* **Domain-Driven Design (DDD):** Strategic decomposition into six Bounded Contexts (IAM, Profiles, Subscriptions and Payments, Farming, Crop Health, and Harvest Certification) plus a Shared Kernel, and tactical modeling with Aggregates, Entities, Value Objects, Commands, Queries, and Domain Events.
+* **RESTful Web Services (Spring Boot 4.1 / Java 27):** Layered architecture per bounded context (Interfaces, Application, Domain, Infrastructure) with CQRS, Anti-Corruption Layers between contexts, Spring Data JPA persistence on MySQL, Spring Security with JWT, RFC 9457 Problem Details, and OpenAPI documentation. Deployed on Render.
+* **Web Application (Angular 22 SPA):** Organized by bounded context with Angular Material, signal-based stores, ngx-translate (English and Spanish), and ARIA attributes for accessibility. Deployed on Firebase Hosting.
+* **Landing Page:** Static website built with HTML5, CSS3, and vanilla JavaScript, deployed on Cloudflare Pages.
+* **Third-Party Services:** AgroMonitoring (satellite imagery, plot polygons, and weather), Mercado Pago (payments), and Brevo (transactional email).
+* **Diagrams-as-Code:** C4 Model (Context, Containers, and Components) with Structurizr DSL, and class diagrams with PlantUML.
+
+> **Scope Note:** The project covers cloud software exclusively; it does not include physical sensors or field IoT devices.
+
+---
+
+## Table of Contents
+
+* [Cover Page](report/front-matter/01-caratula.md)
+* [Report Version History](report/front-matter/02-version-history.md)
 * [Project Report Collaboration Insights](report/front-matter/03-collaboration.md)
 * [Student Outcome](report/front-matter/04-student-outcome.md)
-* [Capítulo I: Introducción](report/10-chapter-1-intro.md)
+* [Chapter I: Introduction](report/10-chapter-1-intro.md)
   * [1.1. Startup Profile](report/10-chapter-1-intro.md#11-startup-profile)
-    * [1.1.1. Descripción de la Startup](report/10-chapter-1-intro.md#111-descripción-de-la-startup)
-    * [1.1.2. Perfiles de integrantes del equipo](report/10-chapter-1-intro.md#112-perfiles-de-integrantes-del-equipo)
+    * [1.1.1. Startup Description](report/10-chapter-1-intro.md#111-descripción-de-la-startup)
+    * [1.1.2. Team Member Profiles](report/10-chapter-1-intro.md#112-perfiles-de-integrantes-del-equipo)
   * [1.2. Solution Profile](report/10-chapter-1-intro.md#12-solution-profile)
-    * [1.2.1 Antecedentes y problemática](report/10-chapter-1-intro.md#121-antecedentes-y-problemática)
-    * [1.2.2 Lean UX Process](report/10-chapter-1-intro.md#122-lean-ux-process)
+    * [1.2.1. Background and Problem Statement](report/10-chapter-1-intro.md#121-antecedentes-y-problemática)
+    * [1.2.2. Lean UX Process](report/10-chapter-1-intro.md#122-lean-ux-process)
       * [1.2.2.1. Lean UX Problem Statements](report/10-chapter-1-intro.md#1221-lean-ux-problem-statements)
       * [1.2.2.2. Lean UX Assumptions](report/10-chapter-1-intro.md#1222-lean-ux-assumptions)
       * [1.2.2.3. Lean UX Hypothesis Statements](report/10-chapter-1-intro.md#1223-lean-ux-hypothesis-statements)
       * [1.2.2.4. Lean UX Canvas](report/10-chapter-1-intro.md#1224-lean-ux-canvas)
-  * [1.3. Segmentos objetivo](report/10-chapter-1-intro.md#13-segmentos-objetivo)
-* [Capítulo II: Requirements Elicitation & Analysis](report/20-chapter-2-requirements.md)
-  * [2.1. Competidores](report/20-chapter-2-requirements.md#21-competidores)
-    * [2.1.1. Análisis competitivo](report/20-chapter-2-requirements.md#211-análisis-competitivo)
-    * [2.1.2. Estrategias y tácticas frente a competidores](report/20-chapter-2-requirements.md#212-estrategias-y-tácticas-frente-a-competidores)
-  * [2.2. Entrevistas](report/20-chapter-2-requirements.md#22-entrevistas)
-    * [2.2.1. Diseño de entrevistas](report/20-chapter-2-requirements.md#221-diseño-de-entrevistas)
-    * [2.2.2. Registro de entrevistas](report/20-chapter-2-requirements.md#222-registro-de-entrevistas)
-    * [2.2.3. Análisis de entrevistas](report/20-chapter-2-requirements.md#223-análisis-de-entrevistas)
+  * [1.3. Target Segments](report/10-chapter-1-intro.md#13-segmentos-objetivo)
+* [Chapter II: Requirements Elicitation & Analysis](report/20-chapter-2-requirements.md)
+  * [2.1. Competitors](report/20-chapter-2-requirements.md#21-competidores)
+    * [2.1.1. Competitive Analysis](report/20-chapter-2-requirements.md#211-análisis-competitivo)
+    * [2.1.2. Strategies and Tactics against Competitors](report/20-chapter-2-requirements.md#212-estrategias-y-tácticas-frente-a-competidores)
+  * [2.2. Interviews](report/20-chapter-2-requirements.md#22-entrevistas)
+    * [2.2.1. Interview Design](report/20-chapter-2-requirements.md#221-diseño-de-entrevistas)
+    * [2.2.2. Interview Records](report/20-chapter-2-requirements.md#222-registro-de-entrevistas)
+    * [2.2.3. Interview Analysis](report/20-chapter-2-requirements.md#223-análisis-de-entrevistas)
   * [2.3. Needfinding](report/20-chapter-2-requirements.md#23-needfinding)
     * [2.3.1. User Personas](report/20-chapter-2-requirements.md#231-user-personas)
     * [2.3.2. User Task Matrix](report/20-chapter-2-requirements.md#232-user-task-matrix)
@@ -93,14 +113,15 @@ Repositorio oficial para la gestión, redacción colaborativa y compilación sec
     * [2.3.4. Empathy Mapping](report/20-chapter-2-requirements.md#234-empathy-mapping)
   * [2.4. Big Picture Event Storming](report/20-chapter-2-requirements.md#24-big-picture-event-storming)
   * [2.5. Ubiquitous Language](report/20-chapter-2-requirements.md#25-ubiquitous-language)
-* [Capítulo III: Requirements Specification](report/30-chapter-3-specification.md)
+* [Chapter III: Requirements Specification](report/30-chapter-3-specification.md)
   * [3.1. User Stories](report/30-chapter-3-specification.md#31-user-stories)
   * [3.2. Impact Mapping](report/30-chapter-3-specification.md#32-impact-mapping)
   * [3.3. Product Backlog](report/30-chapter-3-specification.md#33-product-backlog)
-* [Capítulo IV: Product Design](report/40-chapter-4-design.md)
+* [Chapter IV: Product Design](report/40-chapter-4-design.md)
   * [4.1. Style Guidelines](report/40-chapter-4-design.md#41-style-guidelines)
     * [4.1.1. General Style Guidelines](report/40-chapter-4-design.md#411-general-style-guidelines)
     * [4.1.2. Web Style Guidelines](report/40-chapter-4-design.md#412-web-style-guidelines)
+    * [4.1.3. Mobile Style Guidelines](report/40-chapter-4-design.md#413-mobile-style-guidelines)
   * [4.2. Information Architecture](report/40-chapter-4-design.md#42-information-architecture)
     * [4.2.1. Organization Systems](report/40-chapter-4-design.md#421-organization-systems)
     * [4.2.2. Labeling Systems](report/40-chapter-4-design.md#422-labeling-systems)
@@ -121,16 +142,33 @@ Repositorio oficial para la gestión, redacción colaborativa y compilación sec
     * [4.6.2. Software Architecture Context Diagram](report/40-chapter-4-design.md#462-software-architecture-context-diagram)
     * [4.6.3. Software Architecture Container Diagrams](report/40-chapter-4-design.md#463-software-architecture-container-diagrams)
     * [4.6.4. Software Architecture Components Diagrams](report/40-chapter-4-design.md#464-software-architecture-components-diagrams)
+      * [4.6.4.1. Landing Page Container Components Diagram](report/40-chapter-4-design.md#4641-landing-page-container-components-diagram)
+      * [4.6.4.2. Web Application Container Components Diagram (Vue 3 SPA)](report/40-chapter-4-design.md#4642-web-application-container-components-diagram-vue-3-spa)
+      * [4.6.4.3. RESTful API Backend Container Components Diagram (Vue SPA)](report/40-chapter-4-design.md#4643-restful-api-backend-container-components-diagram-vue-spa)
   * [4.7. Software Object-Oriented Design](report/40-chapter-4-design.md#47-software-object-oriented-design)
     * [4.7.1. Class Diagrams](report/40-chapter-4-design.md#471-class-diagrams)
+      * [4.7.1.1. Shared Kernel](report/40-chapter-4-design.md#4711-shared-kernel)
+      * [4.7.1.2. Identity and Access Management (IAM) Context](report/40-chapter-4-design.md#4712-identity-and-access-management-iam-context)
+      * [4.7.1.3. Profiles Context](report/40-chapter-4-design.md#4713-profiles-context)
+      * [4.7.1.4. Subscriptions and Payments Context](report/40-chapter-4-design.md#4714-subscriptions-and-payments-context)
+      * [4.7.1.5. Field Management Context](report/40-chapter-4-design.md#4715-field-management-context)
+      * [4.7.1.6. Crop Health Context](report/40-chapter-4-design.md#4716-crop-health-context)
+      * [4.7.1.7. Harvest Certification Context](report/40-chapter-4-design.md#4717-harvest-certification-context)
   * [4.8. Database Design](report/40-chapter-4-design.md#48-database-design)
     * [4.8.1. Database Diagrams](report/40-chapter-4-design.md#481-database-diagrams)
-* [Capítulo V: Product Implementation, Validation & Deployment](report/50-chapter-5-implementation.md)
+      * [4.8.1.1. Identity and Access Management (IAM) Context](report/40-chapter-4-design.md#4811-identity-and-access-management-iam-context)
+      * [4.8.1.2. Profiles Context](report/40-chapter-4-design.md#4812-profiles-context)
+      * [4.8.1.3. Subscriptions and Payments Context](report/40-chapter-4-design.md#4813-subscriptions-and-payments-context)
+      * [4.8.1.4. Field Management Context](report/40-chapter-4-design.md#4814-field-management-context)
+      * [4.8.1.5. Crop Health Context](report/40-chapter-4-design.md#4815-crop-health-context)
+      * [4.8.1.6. Harvest Certification Context](report/40-chapter-4-design.md#4816-harvest-certification-context)
+* [Chapter V: Product Implementation, Validation & Deployment](report/50-chapter-5-implementation.md)
   * [5.1. Software Configuration Management](report/50-chapter-5-implementation.md#51-software-configuration-management)
     * [5.1.1. Software Development Environment Configuration](report/50-chapter-5-implementation.md#511-software-development-environment-configuration)
     * [5.1.2. Source Code Management](report/50-chapter-5-implementation.md#512-source-code-management)
     * [5.1.3. Source Code Style Guide & Conventions](report/50-chapter-5-implementation.md#513-source-code-style-guide--conventions)
     * [5.1.4. Software Deployment Configuration](report/50-chapter-5-implementation.md#514-software-deployment-configuration)
+      * [5.1.4.1. Landing Page — Cloudflare Pages](report/50-chapter-5-implementation.md#5141-landing-page--cloudflare-pages)
   * [5.2. Landing Page, Services & Applications Implementation](report/50-chapter-5-implementation.md#52-landing-page-services--applications-implementation)
     * [5.2.1. Sprint 1](report/50-chapter-5-implementation.md#521-sprint-1)
       * [5.2.1.1. Sprint Planning 1](report/50-chapter-5-implementation.md#5211-sprint-planning-1)
@@ -141,81 +179,115 @@ Repositorio oficial para la gestión, redacción colaborativa y compilación sec
       * [5.2.1.6. Services Documentation Evidence for Sprint Review](report/50-chapter-5-implementation.md#5216-services-documentation-evidence-for-sprint-review)
       * [5.2.1.7. Software Deployment Evidence for Sprint Review](report/50-chapter-5-implementation.md#5217-software-deployment-evidence-for-sprint-review)
       * [5.2.1.8. Team Collaboration Insights during Sprint](report/50-chapter-5-implementation.md#5218-team-collaboration-insights-during-sprint)
-* [Conclusiones](report/60-conclusions.md)
-* [Bibliografía](report/99-bibliography.md)
-* [Anexos](report/annexes/annex-c-videos.md)
-  * [Anexo A: Student Outcome 3](report/annexes/annex-a-student-outcome.md)
-  * [Anexo B: Performance Report (Team Leader)](report/annexes/annex-b-performance-report.md)
-  * [Anexo C: Video About-the-Product & Sustentación](report/annexes/annex-c-videos.md)
+    * [5.2.2. Sprint 2](report/50-chapter-5-implementation.md#522-sprint-2)
+      * [5.2.2.1. Sprint Planning 2](report/50-chapter-5-implementation.md#5221-sprint-planning-2)
+      * [5.2.2.2. Aspect Leaders and Collaborators](report/50-chapter-5-implementation.md#5222-aspect-leaders-and-collaborators)
+      * [5.2.2.3. Sprint Backlog 2](report/50-chapter-5-implementation.md#5223-sprint-backlog-2)
+      * [5.2.2.4. Development Evidence for Sprint Review](report/50-chapter-5-implementation.md#5224-development-evidence-for-sprint-review)
+      * [5.2.2.5. Execution Evidence for Sprint Review](report/50-chapter-5-implementation.md#5225-execution-evidence-for-sprint-review)
+      * [5.2.2.6. Services Documentation Evidence for Sprint Review](report/50-chapter-5-implementation.md#5226-services-documentation-evidence-for-sprint-review)
+      * [5.2.2.7. Software Deployment Evidence for Sprint Review](report/50-chapter-5-implementation.md#5227-software-deployment-evidence-for-sprint-review)
+      * [5.2.2.8. Team Collaboration Insights during Sprint](report/50-chapter-5-implementation.md#5228-team-collaboration-insights-during-sprint)
+    * [5.2.3. Sprint 3](report/50-chapter-5-implementation.md#523-sprint-3)
+      * [5.2.3.1. Sprint Planning 3](report/50-chapter-5-implementation.md#5231-sprint-planning-3)
+      * [5.2.3.2. Aspect Leaders and Collaborators](report/50-chapter-5-implementation.md#5232-aspect-leaders-and-collaborators)
+      * [5.2.3.3. Sprint Backlog 3](report/50-chapter-5-implementation.md#5233-sprint-backlog-3)
+      * [5.2.3.4. Development Evidence for Sprint Review](report/50-chapter-5-implementation.md#5234-development-evidence-for-sprint-review)
+      * [5.2.3.5. Execution Evidence for Sprint Review](report/50-chapter-5-implementation.md#5235-execution-evidence-for-sprint-review)
+      * [5.2.3.6. Services Documentation Evidence for Sprint Review](report/50-chapter-5-implementation.md#5236-services-documentation-evidence-for-sprint-review)
+      * [5.2.3.7. Software Deployment Evidence for Sprint Review](report/50-chapter-5-implementation.md#5237-software-deployment-evidence-for-sprint-review)
+      * [5.2.3.8. Team Collaboration Insights during Sprint](report/50-chapter-5-implementation.md#5238-team-collaboration-insights-during-sprint)
+    * [5.2.4. Sprint 4](report/50-chapter-5-implementation.md#524-sprint-4)
+      * [5.2.4.1. Sprint Planning 4](report/50-chapter-5-implementation.md#5241-sprint-planning-4)
+      * [5.2.4.2. Aspect Leaders and Collaborators](report/50-chapter-5-implementation.md#5242-aspect-leaders-and-collaborators)
+      * [5.2.4.3. Sprint Backlog 4](report/50-chapter-5-implementation.md#5243-sprint-backlog-4)
+      * [5.2.4.4. Development Evidence for Sprint Review](report/50-chapter-5-implementation.md#5244-development-evidence-for-sprint-review)
+      * [5.2.4.5. Execution Evidence for Sprint Review](report/50-chapter-5-implementation.md#5245-execution-evidence-for-sprint-review)
+      * [5.2.4.6. Services Documentation Evidence for Sprint Review](report/50-chapter-5-implementation.md#5246-services-documentation-evidence-for-sprint-review)
+      * [5.2.4.7. Software Deployment Evidence for Sprint Review](report/50-chapter-5-implementation.md#5247-software-deployment-evidence-for-sprint-review)
+      * [5.2.4.8. Team Collaboration Insights during Sprint](report/50-chapter-5-implementation.md#5248-team-collaboration-insights-during-sprint)
+  * [5.3. Validation Interviews](report/50-chapter-5-implementation.md#53-validation-interviews)
+    * [5.3.1. Interview Design](report/50-chapter-5-implementation.md#531-diseño-de-entrevistas)
+    * [5.3.2. Interview Records](report/50-chapter-5-implementation.md#532-registro-de-entrevistas)
+    * [5.3.3. Heuristic Evaluations](report/50-chapter-5-implementation.md#533-evaluaciones-según-heurísticas)
+  * [5.4. Video About-the-Product](report/50-chapter-5-implementation.md#54-video-about-the-product)
+* [Conclusions and Recommendations](report/60-conclusions.md#conclusiones-y-recomendaciones)
+* [Bibliography](report/99-bibliography.md#referencias)
+* [Annexes](report/annexes/)
+  * [Annex A: Student Outcome](report/annexes/annex-a-student-outcome.md)
+  * [Annex B: Performance Report](report/annexes/annex-b-performance-report.md)
+  * [Annex C: Videos](report/annexes/annex-c-videos.md)
+  * [Annex D: Heuristic Evaluation](report/annexes/annex-d-evaluation-based-on-heuristics.md)
 
 ---
 
-## Arquitectura de Directorios y Nomenclatura
+## Directory Architecture and Naming Conventions
 
-El repositorio implementa la estructura modular de directorios para compilación con Pandoc y XeLaTeX:
+The repository uses a modular directory structure for compilation with Pandoc and XeLaTeX:
 
 ```text
-sumaqAgro-report/
-├── pandoc/                              # Pipeline de exportación a PDF
-│   ├── build.yaml                       # Configuración Pandoc / XeLaTeX (orden de los capítulos)
-│   ├── metadata.yaml                    # Propiedades del PDF (fuentes, márgenes, idioma)
-│   ├── Makefile                         # make -C pandoc pdf MILESTONE=tb1
-│   ├── build.ps1                        # .\pandoc\build.ps1 -Milestone tb1 (Windows)
+sumaq-agro-report/
+├── pandoc/                              # PDF export pipeline
+│   ├── build.yaml                       # Pandoc / XeLaTeX configuration (chapter order)
+│   ├── metadata.yaml                    # PDF properties (fonts, margins, language)
+│   ├── Makefile                         # make -C pandoc pdf MILESTONE=tb2
+│   ├── build.ps1                        # .\pandoc\build.ps1 -Milestone tb2 (Windows)
 │   ├── filters/
-│   │   └── pdf.lua                      # Imágenes y tablas HTML → PDF
+│   │   └── pdf.lua                      # HTML images and tables → PDF
 │   ├── pdf/
-│   │   ├── preamble.tex                 # Ajustes LaTeX
-│   │   └── toc.md                       # Posición de la tabla de contenidos
-│   └── build/                           # Salida del PDF (ignorada por Git)
-├── report/                              # Contenido del informe
-│   ├── front-matter/                    # Prefijos 01-09
+│   │   ├── preamble.tex                 # LaTeX settings
+│   │   └── toc.md                       # Table of contents placement
+│   └── build/                           # PDF output (ignored by Git)
+├── report/                              # Report content
+│   ├── front-matter/                    # Prefixes 01-09
 │   │   ├── 01-caratula.md
 │   │   ├── 02-version-history.md
 │   │   ├── 03-collaboration.md
 │   │   └── 04-student-outcome.md
-│   ├── 10-chapter-1-intro.md            # Prefijos 10-89: capítulos
+│   ├── 10-chapter-1-intro.md            # Prefixes 10-89: chapters
 │   ├── 20-chapter-2-requirements.md
 │   ├── 30-chapter-3-specification.md
 │   ├── 40-chapter-4-design.md
 │   ├── 50-chapter-5-implementation.md
-│   ├── 60-conclusions.md
-│   ├── 99-bibliography.md               # Prefijo 99: referencias APA
+│   ├── 60-conclusions.md                # Conclusions, recommendations, and About-the-Team
+│   ├── 99-bibliography.md               # Prefix 99: APA references
 │   ├── annexes/
-│   │   ├── annex-a-student-outcome.md
-│   │   ├── annex-b-performance-report.md
-│   │   └── annex-c-videos.md
-│   └── assets/img/                      # Imágenes agrupadas por capítulo
+│   │   └── annex-c-videos.md            # Annex A: Presentation Videos (AV1, TB1, AV2, TB2)
+│   └── assets/img/                      # Images grouped by chapter
 │       ├── chapter-1/                   # team/, lean-ux-canvas.png
-│       ├── chapter-2/                   # interviews/, personas, empathy y journey maps
+│       ├── chapter-2/                   # interviews/, personas, empathy and journey maps
 │       ├── chapter-3/                   # impact map, backlog
-│       ├── chapter-4/                   # c4/, class-diagrams/, database/, event-storming/,
-│       │                                # domain-driven-design/, applications-design/, landing-page/, wireflows/
-│       ├── chapter-5/                   # deployment-configuration/, landing-page/, sprint-1/
+│       ├── chapter-4/                   # c4/, class-diagrams/, database/, domain-driven-design/,
+│       │                                # applications-design/, landing-page/, wireflows/
+│       ├── chapter-5/                   # deployment-configuration/, landing-page/, app-angular/,
+│       │                                # sprint-1/ to sprint-4/, validation-interviews/
 │       ├── lean-ux-canvas.png
 │       └── upc-logo.png
-├── CHANGELOG.md                         # Cambios por versión
-├── CONTRIBUTING.md                      # GitFlow, Conventional Commits y compilación
+├── CHANGELOG.md                         # Changes by version
+├── CONTRIBUTING.md                      # GitFlow, Conventional Commits, and compilation
 ├── LICENSE.md                           # MIT
-└── README.md                            # Portada digital e índice navegable
+└── README.md                            # Digital cover page and navigable index
 ```
 
-## Compilación del PDF
+## PDF Compilation
 
-Requisitos: **Pandoc 3.x** y **XeLaTeX** (MiKTeX o TeX Live / MacTeX). Todos los comandos se ejecutan desde la raíz del repositorio.
+Requirements: **Pandoc 3.x** and **XeLaTeX** (MiKTeX or TeX Live / MacTeX). Run all commands from the repository root.
 
 ### Windows (PowerShell)
 
-Instalación (una sola vez):
+Installation (one time only):
 
 ```powershell
 winget install --id JohnMacFarlane.Pandoc
 winget install --id MiKTeX.MiKTeX
 ```
 
-En **MiKTeX Console → Settings**, activa *Install missing packages on-the-fly: Always*.
+In **MiKTeX Console → Settings**, enable *Install missing packages on-the-fly: Always*.
 
-Compilación:
+Compilation:
 
 ```powershell
-.\pandoc\build.ps1 -Milestone tb1
+.\pandoc\build.ps1 -Milestone tb2
 ```
+
+The PDF is generated as `pandoc/build/upc-pre-202620-1asi0730-8130-dymbia-report-tb2.pdf`.
