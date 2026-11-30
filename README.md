@@ -288,4 +288,4 @@ Compilation:
 .\pandoc\build.ps1 -Milestone tb2
 ```
 
-The PDF is generated as `pandoc/build/upc-pre-202620-1asi0729-7742-dymbia-report-tb2.pdf`.
+The PDF is generated as `pandoc/build/upc-pre-202620-1asi0730-8130-dymbia-report-tb2.pdf`.
