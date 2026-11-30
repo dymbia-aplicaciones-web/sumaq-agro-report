@@ -1,9 +1,11 @@
 # SumaqAgro — Project Documentation Report
 
+![Release](https://img.shields.io/badge/Release-v2.0.0-blue?style=flat&logo=github&logoColor=white)
 [![Build Status](https://img.shields.io/badge/Docs--as--Code-Pandoc%20%7C%20XeLaTeX-blue.svg)](pandoc/Makefile)
 [![Course](https://img.shields.io/badge/UPC-1ASI0730%20Web%20Application-red.svg)](https://www.upc.edu.pe/)
 [![Milestone](https://img.shields.io/badge/Delivery-TB2%20Release%20Review-brightgreen.svg)](#table-of-contents)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE.md)
+
 
 Official repository for managing, collaboratively writing, and sequentially compiling the **Final Project Report** for the startup **Dymbia** and its SaaS platform **SumaqAgro**, developed using **Docs-as-Code**, GitFlow, and Conventional Commits for the course *1ASI0730 Web Applications* (Academic Term 2026-20).
 
