@@ -20,9 +20,9 @@ Official repository for managing, collaboratively writing, and sequentially comp
 
 ### Deployed Products
 
-- **Landing Page (Cloudflare Pages):** [sumaqagro-landing-page.pages.dev](https://sumaqagro-landing-page.pages.dev/)
-- **Web Application (Firebase Hosting):** [sumaqagro-appweb.web.app](https://sumaqagro-appweb.web.app)
-- **RESTful API Documentation (Swagger UI on Render):** [sumaq-agro-platform.onrender.com/swagger-ui](https://sumaq-agro-platform.onrender.com/swagger-ui/index.html)
+- **Landing Page (Vercel Inc.):** [sumaqagro-landing-page.pages.dev](https://sumaqagro-landing-page.pages.dev/)
+- **Web Application (Railway):** [sumaqagro-appweb.web.app](https://sumaqagro-appweb.web.app)
+- **RESTful API Documentation (Scalar):** [backend-production-9f5c96c9.up.railway.app](https://backend-production-9f5c96c9.up.railway.app/)
 
 ### Project Management and Design
 
@@ -142,7 +142,7 @@ Official repository for managing, collaboratively writing, and sequentially comp
     * [4.6.4. Software Architecture Components Diagrams](report/40-chapter-4-design.md#464-software-architecture-components-diagrams)
       * [4.6.4.1. Landing Page Container Components Diagram](report/40-chapter-4-design.md#4641-landing-page-container-components-diagram)
       * [4.6.4.2. Web Application Container Components Diagram (Vue 3 SPA)](report/40-chapter-4-design.md#4642-web-application-container-components-diagram-vue-3-spa)
-      * [4.6.4.3. RESTful API Backend Container Components Diagram (Spring Boot)](report/40-chapter-4-design.md#4643-restful-api-backend-container-components-diagram-spring-boot)
+      * [4.6.4.3. RESTful API Backend Container Components Diagram (Vue SPA)](report/40-chapter-4-design.md#4643-restful-api-backend-container-components-diagram-vue-spa)
   * [4.7. Software Object-Oriented Design](report/40-chapter-4-design.md#47-software-object-oriented-design)
     * [4.7.1. Class Diagrams](report/40-chapter-4-design.md#471-class-diagrams)
       * [4.7.1.1. Shared Kernel](report/40-chapter-4-design.md#4711-shared-kernel)
@@ -195,7 +195,7 @@ Official repository for managing, collaboratively writing, and sequentially comp
       * [5.2.3.6. Services Documentation Evidence for Sprint Review](report/50-chapter-5-implementation.md#5236-services-documentation-evidence-for-sprint-review)
       * [5.2.3.7. Software Deployment Evidence for Sprint Review](report/50-chapter-5-implementation.md#5237-software-deployment-evidence-for-sprint-review)
       * [5.2.3.8. Team Collaboration Insights during Sprint](report/50-chapter-5-implementation.md#5238-team-collaboration-insights-during-sprint)
-    * [5.2.4. Sprint 4 (Planned)](report/50-chapter-5-implementation.md#524-sprint-4)
+    * [5.2.4. Sprint 4](report/50-chapter-5-implementation.md#524-sprint-4)
       * [5.2.4.1. Sprint Planning 4](report/50-chapter-5-implementation.md#5241-sprint-planning-4)
       * [5.2.4.2. Aspect Leaders and Collaborators](report/50-chapter-5-implementation.md#5242-aspect-leaders-and-collaborators)
       * [5.2.4.3. Sprint Backlog 4](report/50-chapter-5-implementation.md#5243-sprint-backlog-4)
@@ -212,8 +212,8 @@ Official repository for managing, collaboratively writing, and sequentially comp
 * [Conclusions and Recommendations](report/60-conclusions.md#conclusiones-y-recomendaciones)
 * [Bibliography](report/99-bibliography.md#referencias)
 * [Annexes](report/annexes/)
-  * [Annex A: Student Outcome (Pending)](report/annexes/annex-a-student-outcome.md)
-  * [Annex B: Performance Report (Pending)](report/annexes/annex-b-performance-report.md)
+  * [Annex A: Student Outcome](report/annexes/annex-a-student-outcome.md)
+  * [Annex B: Performance Report](report/annexes/annex-b-performance-report.md)
   * [Annex C: Videos](report/annexes/annex-c-videos.md#anexo-c-videos)
   * [Annex D: Heuristic Evaluation](report/annexes/annex-d-evaluation-based-on-heuristics.md#evaluación-de-user-experience-según-heurísticas)
 
