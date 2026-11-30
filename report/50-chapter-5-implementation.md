@@ -1644,7 +1644,7 @@ El Sprint 4 tiene como objetivo consolidar la integración de la Web Application
 
 Este sprint comprende las semanas 13 y 14 del ciclo académico y culmina con la entrega TB2. Para organizar el trabajo se utiliza el enfoque **Spec-Driven Development (SDD)**, mediante el cual se definen primero los comportamientos esperados y sus criterios de aceptación, luego el plan técnico y finalmente las tareas necesarias para implementar y verificar el incremento.
 
-El alcance parte de los resultados del Sprint 3. Los pendientes registrados se contrastarán con el estado actual de los repositorios antes de incorporarlos al backlog, considerando que algunas funcionalidades pudieron integrarse después del corte de AV2.
+El alcance parte de los resultados del Sprint 3. Los pendientes registrados se contrastarán con el estado actual de los repositorios antes de incorporarlos al backlog, considerando que algunas funcionalidades pudieron integrarse después del corte de la entrega anterior.
 
 #### 5.2.4.1. Sprint Planning 4
 
@@ -1663,186 +1663,462 @@ La planificación del Sprint 4 contempla la revisión de los servicios y las int
 | **Sprint Goal & User Stories** | |
 | Sprint 4 Goal | Our focus is on consolidating the integration between the SumaqAgro Vue Web Application and its ASP.NET Core RESTful Web Services with MySQL persistence. Users will complete the selected authentication, cooperative, campaign expense, crop care and certification flows against the real API. This will be confirmed through reproducible acceptance scenarios, consistent HTTP contracts and execution evidence from the published increment. |
 | Sprint 4 Velocity | Por calcular a partir de las historias aceptadas al cierre. |
-| Sum of Story Points | Por definir después de confirmar el alcance y estimar las historias seleccionadas. |
-| Initial Task Estimate | 102 horas propuestas para el alcance base y 6 horas adicionales para una tarea condicional de programación satelital. |
+| Sum of Story Points | 115 Story Points |
+| Initial Task Estimate | 102 horas de alcance base y 6 horas adicionales para la tarea condicional S4-23. |
 
-##### Especificación del incremento
+Se propone la siguiente selección de historias existentes del Product Backlog, relacionada con las tareas del Sprint Backlog 4. La selección está pendiente de validación por el equipo; no se presenta como un compromiso ya registrado en Jira. El trabajo se limita a completar, corregir e integrar los flujos descritos en las tareas S4-01 a S4-22.
 
-La especificación establece los comportamientos que deberá cumplir el incremento y mantiene la trazabilidad con las historias trabajadas durante el Sprint 3.
+Los Story Points se conservan como referencia de la estimación original del Product Backlog. En las historias arrastradas del Sprint 3, estos valores no equivalen al esfuerzo restante ni a la velocidad del Sprint 4; su estimación debe revisarse antes de confirmar el compromiso.
 
-| Requirement ID | Especificación | Historias relacionadas |
-| :--- | :--- | :--- |
-| RF-01 | Permitir el registro, inicio y cierre de sesión, manteniendo una navegación protegida y un tratamiento consistente de las sesiones inválidas o vencidas. | US-10, US-11, US-14, TS-02. |
-| RF-02 | Consultar el catálogo y la suscripción vigente, y validar desde el backend la cuota de parcelas correspondiente al plan. El checkout conservará su carácter simulado. | US-12, US-22. |
-| RF-03 | Consultar y actualizar el perfil autorizado, y presentar el directorio de socios y parcelas de la cooperativa correspondiente. | US-16, US-18, US-21. |
-| RF-04 | Mantener la relación entre parcela y campaña, y registrar y consultar egresos persistentes de insumos, jornales y transporte. | US-29, US-32, US-33, US-34, US-37, US-38, US-39. |
-| RF-05 | Ejecutar el circuito de reporte de plaga, inspección, receta técnica y confirmación de aplicación, respetando permisos y transiciones válidas. | US-48, US-52; revisar trazabilidad adicional con US-49 y US-50. |
-| RF-06 | Revisar e integrar el registro de lotes, muestras, calificación, certificados y consulta pública de autenticidad. | US-54, US-56, US-59; regularizar la relación con US-60, US-61 y US-62. |
-| RF-07 | Revisar la importación satelital existente, el control de duplicados y el descarte por nubosidad conforme a la configuración del sistema. | TS-01, US-43. |
-| RF-08 | Mantener alineados los contratos OpenAPI y los consumidores de Vue, y demostrar el funcionamiento del incremento publicado. | TS-06, US-05. |
+| **Bounded Context** | **Story ID** | **Título** | **Story Points** |
+| :--- | :---: | :--- | :---: |
+| IAM | **US-11** | Inicio de sesión seguro (Sign In) | 3 |
+| IAM | **US-14** | Cierre de sesión seguro (Sign Out) | 2 |
+| IAM | **TS-02** | Servicio de autenticación JWT y autenticación JWT Bearer de ASP.NET Core | 8 |
+| Subscriptions | **US-12** | Consulta de catálogo de planes durante Onboarding | 2 |
+| Profiles | **US-16** | Actualización de perfil y datos de contacto | 3 |
+| Profiles | **US-21** | Directorio consolidado de miembros y predios | 3 |
+| Farming | **US-36** | Apertura de libro financiero de campaña (CampaignLedger) | 5 |
+| Farming | **US-37** | Registro de egresos en insumos y fertilizantes | 3 |
+| Farming | **US-38** | Registro de egresos en jornales y mano de obra | 3 |
+| Farming | **US-39** | Registro de egresos en transporte y flete rural | 3 |
+| Crop | **US-48** | Registro de reportes textuales de plagas o enfermedades | 5 |
+| Crop | **US-49** | Consulta y gestión básica de la Bandeja de Plagas | 3 |
+| Crop | **US-50** | Programación y registro de inspecciones de campo | 3 |
+| Crop | **US-51** | Emisión y consulta de recetas agronómicas | 8 |
+| Crop | **US-52** | Confirmación de aplicación de tratamiento fitosanitario | 3 |
+| Crop | **TS-01** | Integración con API externa de AgroMonitoring | 8 |
+| Crop | **US-43** | Ingesta de imágenes satelitales y descarte por nubes | 5 |
+| Certification | **US-54** | Registro de lote de cosecha ingresado a acopio | 3 |
+| Certification | **US-55** | Pesaje oficial de entrega en balanza de acopio | 3 |
+| Certification | **US-56** | Extracción y registro de muestra representativa | 3 |
+| Certification | **US-57** | Graduación de calibres de papa (Norma MIDAGRI) | 8 |
+| Certification | **US-58** | Catación sensorial de café de especialidad (Estándar SCA) | 8 |
+| Certification | **US-59** | Asignación de score de calidad global del lote | 5 |
+| Certification | **US-62** | Verificación pública de trazabilidad por escaneo QR | 8 |
+| Transversal | **TS-06** | Documentación de API RESTful con OpenAPI y Scalar | 5 |
+| Transversal | **US-05** | Demostración del producto mediante video | 2 |
+| **Total de referencia** | | | **115** |
 
-La programación automática de consultas satelitales de US-42 se considerará una tarea condicional, sujeta a capacidad y disponibilidad del proveedor. El alcance base no incorpora pagos reales, sincronización offline ni cambios de framework.
+**Historia condicional:** US-42 se incorporará únicamente si el equipo confirma capacidad y alcance para la tarea S4-23. Sus puntos no forman parte del total de referencia anterior.
 
-##### Criterios de aceptación
+| **Bounded Context** | **Story ID** | **Título** | **Story Points** |
+| :--- | :---: | :--- | :---: |
+| Crop | **US-42** | Programación de consulta de telemetría satelital | 5 |
 
-| Acceptance ID | Criterio de aceptación |
-| :--- | :--- |
-| CA-01 | Una cuenta válida puede iniciar sesión y consultar sus datos mediante la API real. |
-| CA-02 | Las credenciales incorrectas y los tokens vencidos son rechazados; la interfaz muestra el error sin conservar una sesión aparente. |
-| CA-03 | Después del cierre de sesión, la navegación hacia una vista protegida exige un nuevo ingreso. |
-| CA-04 | Al alcanzar la cuota del plan, el backend rechaza el registro de una parcela adicional y no modifica el total persistido. |
-| CA-05 | El responsable consulta únicamente el directorio de su cooperativa; el acceso a otra cooperativa sin autorización no revela datos. |
-| CA-06 | Tres egresos de S/ 100, S/ 80 y S/ 20 permanecen después de recargar, presentan un total de S/ 200 y no se duplican por reintentos del mismo envío. |
-| CA-07 | Un importe negativo o un intento de registrar egresos en una campaña ajena es rechazado sin modificar el libro. |
-| CA-08 | El productor y el agrónomo autorizado completan el circuito de atención; un agrónomo sin asignación no puede intervenir. |
-| CA-09 | Un certificado emitido para un lote válido permite verificar su autenticidad mediante el número y hash correspondientes. |
-| CA-10 | Un hash alterado o un certificado inexistente no produce una confirmación de autenticidad. |
-| CA-11 | La importación repetida no duplica observaciones y las imágenes sobre el umbral de nubosidad configurado son descartadas. |
-| CA-12 | Los flujos seleccionados funcionan desde la URL publicada, conservan los datos y permiten recargar las rutas internas. |
+**Relación con el Sprint Backlog 4:**
+
+- **S4-03 y S4-04:** US-11, US-14 y TS-02, para estabilizar la autenticación y la sesión en Vue.
+- **S4-05:** US-12, para revisar el catálogo y su integración con suscripciones. La validación de cuotas se mantiene como verificación de integración entre Subscriptions y Farming; no se reutiliza US-22 con un título distinto al del Product Backlog.
+- **S4-06 y S4-07:** US-16 y US-21, para alinear perfiles y completar el directorio de socios y parcelas.
+- **S4-08 a S4-10:** US-36 a US-39, para completar el libro de campaña y el registro persistido de egresos.
+- **S4-11 y S4-12:** US-48 a US-52, para verificar el circuito de reporte, bandeja, inspección, receta y aplicación.
+- **S4-13:** TS-01 y US-43, para comprobar la importación satelital, los duplicados y el descarte por nubosidad.
+- **S4-14 y S4-15:** US-54 a US-59 y US-62, para integrar lotes, pesaje, muestreo, calificación y consulta pública de autenticidad.
+- **S4-18 y S4-22:** TS-06 y US-05, para actualizar la documentación de servicios y preparar la demostración.
+- **S4-01, S4-02, S4-16, S4-17 y S4-19 a S4-21:** actividades transversales de revisión, contratos, datos de prueba, validación, despliegue y evidencias; no se crean historias nuevas solo para duplicar estas tareas.
+
+
+
+Asimismo, se proponen las versiones que cada producto debe alcanzar al cierre del **Sprint 4**, aplicando **Semantic Versioning 2.0.0** y publicándolas mediante ramas `release/*` integradas en `main`. Como referencia se utilizan las versiones objetivo del Sprint 3; sus etiquetas efectivamente publicadas deberán verificarse antes de preparar las nuevas entregas.
+
+| Producto | Repositorio | Versión de referencia del Sprint 3 | Versión objetivo propuesta del Sprint 4 |
+| :--- | :--- | :---: | :---: |
+| Report | `dymbia-aplicaciones-web/sumaq-agro-report` | 3.0.0 | 4.0.0 |
+| Landing Page (Website) | `dymbia-aplicaciones-web/sumaq-agro-website` | 3.0.0 | 3.1.0 |
+| Web Application | `dymbia-aplicaciones-web/sumaq-agro-web-app` | 2.0.0 | 2.1.0 |
+| RESTful Web Services | `dymbia-aplicaciones-web/sumaq-agro-platform` | 1.0.0 | 1.1.0 |
+
 
 #### 5.2.4.2. Aspect Leaders and Collaborators
 
-Se propone conservar la distribución de la matriz Leadership-and-Collaboration Matrix del Sprint 3 para mantener la continuidad de los Bounded Contexts. Las responsabilidades de Profiles y Certification deberán confirmarse, debido a diferencias entre la matriz y la narración de colaboración del sprint anterior.
+En esta sección se presenta la matriz **Leadership-and-Collaboration Matrix (LACX)** del **Sprint 4**. La distribución se alinea con las responsabilidades propuestas en el Sprint Backlog 4 y mantiene la continuidad de los contextos del Sprint 3. Cada líder coordinará las correcciones de su aspecto, la integración entre la Web Application en Vue y los RESTful Web Services en ASP.NET Core, las pruebas y sus evidencias para TB2.
 
-| Team Member | GitHub Username | IAM & Subscriptions | Farming & Shared Kernel | Crop & AgroMonitoring | Profiles & Cooperatives | Certification |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| Jose Vargas | `JoseAngelKyo` | C | C | C | C | L |
-| Miguel Sanca | `MiguelSanca` | C | L | C | C | C |
-| Benjamin Solorzano | `benjass2` | L | C | C | C | C |
-| Yamil Tejada | `YamilTejada` | C | C | L | C | C |
-| Drago Duarte | `Drago0724` | C | C | C | L | C |
+Los aspectos considerados son los siguientes:
 
-**Leyenda:** L = Leader; C = Collaborator.
+* **Aspect 1 - IAM & Subscriptions:** estabilizar la autenticación JWT, la sesión, el interceptor HTTP y los guards de Vue; revisar el catálogo, las suscripciones y el checkout simulado. La validación de cuotas se coordinará con Farming (**S4-03 a S4-05**).
+* **Aspect 2 - Farming & Shared Kernel:** completar la persistencia del libro de campaña, los servicios de egresos, los permisos y el tratamiento de reintentos; integrar el registro de gastos y los totales persistidos en Vue (**S4-08 a S4-10**). El Shared Kernel dará soporte a las correcciones comunes necesarias.
+* **Aspect 3 - Crop & AgroMonitoring:** integrar el circuito de reporte, inspección, receta y confirmación de aplicación; comprobar las asignaciones, permisos, transiciones e importación satelital, incluidos los duplicados y el descarte por nubosidad (**S4-11 a S4-13**). La consulta satelital programada (**S4-23**) será condicional.
+* **Aspect 4 - Profiles & Cooperatives:** alinear los contratos de perfiles, verificar la actualización autorizada y completar o corregir el directorio consolidado de socios y parcelas (**S4-06 y S4-07**).
+* **Aspect 5 - Certification:** integrar y revisar los lotes, el pesaje, el muestreo y la calificación; validar los certificados y la consulta pública de autenticidad (**S4-14 y S4-15**).
 
-Cada líder tendrá a su cargo la revisión de contratos, las correcciones y las evidencias de su contexto. Las pruebas de integración entre contextos, la regresión y la demostración del producto serán actividades compartidas.
+##### Leadership-and-Collaboration Matrix (LACX) - Sprint 4
+
+| Team Member (Last Name, First Name) | GitHub Username | Aspect 1: IAM & Subscriptions | Aspect 2: Farming & Shared Kernel | Aspect 3: Crop & AgroMonitoring | Aspect 4: Profiles & Cooperatives | Aspect 5: Certification |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Duarte Ruffner, Drago Derick** | `Drago0724` | **C** | **C** | **C** | **L** | **C** |
+| **Sanca Condori, Miguel** | `MiguelSanca` | **C** | **L** | **C** | **C** | **C** |
+| **Solorzano Sullca, Benjamin** | `benjass2` | **L** | **C** | **C** | **C** | **C** |
+| **Tejada Pumacayo, Yamil Jared** | `YamilTejada` | **C** | **C** | **L** | **C** | **C** |
+| **Vargas Enriquez, Jose Carlos** | `JoseAngelKyo` | **C** | **C** | **C** | **C** | **L** |
+
+*Leyenda: **L** = Leader (Líder del Aspecto Técnico) | **C** = Collaborator (Colaborador). Las colaboraciones se concretarán según las dependencias de cada tarea; no implican que todos implementen cada contexto.*
+
+Las actividades transversales se distribuirán de acuerdo con el backlog:
+
+| Actividad compartida | Coordinación propuesta | Participación | Tareas relacionadas |
+| :--- | :--- | :--- | :--- |
+| Revisión de pendientes y acuerdos de contratos | Sanca Condori, Miguel | Líderes de los cinco aspectos | S4-01 y S4-02 |
+| Preparación de cuentas y datos; pruebas de permisos, cuotas, persistencia y duplicados | Líder de cada aspecto | Integrantes de los contextos relacionados | S4-16 y S4-17 |
+| Actualización de OpenAPI, ejemplos HTTP y contratos para Vue | Tejada Pumacayo, Yamil Jared | Líderes de los cinco aspectos | S4-18 |
+| Configuración, publicación y comprobación del incremento | Sanca Condori, Miguel y Solorzano Sullca, Benjamin | Líderes según el producto afectado | S4-19 |
+| Regresión de aceptación | Equipo completo | Los cinco integrantes | S4-20 |
+| Consolidación del reporte y sus evidencias | Sanca Condori, Miguel | Líderes de los cinco aspectos | S4-21 |
+| Demostración, Sprint Review y retrospectiva | Sanca Condori, Miguel | Equipo completo | S4-22 |
+
+Cada líder verificará que las correcciones de su contexto estén integradas, que se comprueben los criterios de aceptación correspondientes y que las evidencias identifiquen la versión evaluada. Los cambios que afecten a varios contextos se revisarán con sus responsables antes de la integración.
 
 #### 5.2.4.3. Sprint Backlog 4
 
-El backlog propuesto contiene 22 tareas de alcance base, con una estimación inicial de 102 horas. También se considera una tarea condicional de 6 horas para la programación de consultas satelitales.
+El objetivo del **Sprint 4** es consolidar la integración de la Web Application en Vue con los RESTful Web Services en ASP.NET Core y la persistencia en MySQL, completando los flujos seleccionados y verificando sus criterios de aceptación. El alcance base se organiza en **15 tareas vinculadas con historias de usuario y técnicas (69 horas)** y **7 tareas transversales (33 horas)**, para un total de **22 tareas y 102 horas**. Se mantiene una tarea condicional de **6 horas**, que elevaría la estimación a **108 horas** si se incorpora al sprint.
 
-Las estimaciones deberán revisarse después de comprobar los arrastres del Sprint 3 y la capacidad disponible. Los estados iniciales se presentan como To-do y se actualizarán según la ejecución real.
+Las tareas conservan sus identificadores S4-01 a S4-23, estimaciones y estados propuestos. Las referencias RF del backlog inicial se mantienen en las descripciones. Una tarea puede contribuir a varias historias; sus horas se contabilizan una sola vez. Los estados iniciales son **To-do** y se actualizarán con la ejecución real. Las estimaciones deberán revisarse tras comprobar los arrastres del Sprint 3 y la capacidad disponible.
 
-| Task ID | Requirement | Task Description | Estimation | Assigned To — Propuesto | Status |
-| :--- | :--- | :--- | ---: | :--- | :--- |
-| S4-01 | RF-01 a RF-08 | Revisar ramas, pendientes e incidencias y registrar la revisión de cada producto. | 4 h | Miguel Sanca y líderes | To-do |
-| S4-02 | RF-08 | Acordar contratos, alcance, URL y responsables; resolver diferencias de trazabilidad. | 4 h | Miguel Sanca y líderes | To-do |
-| S4-03 | RF-01 | Corregir la validación JWT, las credenciales, la expiración y la autorización. | 5 h | Benjamin Solorzano | To-do |
-| S4-04 | RF-01 | Corregir el store de sesión, el interceptor HTTP y los guards de Vue. | 4 h | Benjamin Solorzano | To-do |
-| S4-05 | RF-02 | Revisar catálogo, suscripción, checkout simulado y validación de cuota. | 5 h | Benjamin Solorzano y Miguel Sanca | To-do |
-| S4-06 | RF-03 | Alinear los contratos de perfiles y su actualización autorizada. | 4 h | Drago Duarte | To-do |
-| S4-07 | RF-03 | Completar o corregir el directorio consolidado de socios y parcelas. | 5 h | Drago Duarte | To-do |
-| S4-08 | RF-04 | Completar la persistencia del libro de campaña y sus egresos. | 5 h | Miguel Sanca | To-do |
-| S4-09 | RF-04 | Completar los servicios de egresos, sus permisos y el tratamiento de reintentos. | 5 h | Miguel Sanca | To-do |
-| S4-10 | RF-04 | Integrar en Vue el registro de egresos y los totales persistidos. | 4 h | Miguel Sanca | To-do |
-| S4-11 | RF-05 | Integrar el circuito de reporte, inspección, receta y aplicación. | 5 h | Yamil Tejada | To-do |
-| S4-12 | RF-05 | Validar asignaciones, permisos y transiciones del circuito. | 4 h | Yamil Tejada | To-do |
-| S4-13 | RF-07 | Revisar importación satelital, duplicados y descarte por nubosidad. | 5 h | Yamil Tejada | To-do |
-| S4-14 | RF-06 | Integrar y revisar lotes, pesaje, muestras y calificación. | 5 h | Jose Vargas | To-do |
-| S4-15 | RF-06 | Validar certificados y consulta pública de autenticidad. | 5 h | Jose Vargas | To-do |
-| S4-16 | RF-01 a RF-08 | Preparar cuentas por rol y datos relacionados para las pruebas. | 4 h | Líderes de contexto | To-do |
-| S4-17 | RF-01 a RF-08 | Probar permisos, cuota, persistencia y control de duplicados. | 6 h | Líderes de contexto | To-do |
-| S4-18 | RF-08 | Actualizar OpenAPI, ejemplos y contratos consumidos por Vue. | 4 h | Yamil Tejada y líderes | To-do |
-| S4-19 | RF-08 | Verificar configuración, publicar la revisión y comprobar su funcionamiento. | 5 h | Miguel Sanca y Benjamin Solorzano | To-do |
-| S4-20 | RF-01 a RF-08 | Ejecutar y registrar la regresión de aceptación. | 6 h | Todos los integrantes | To-do |
-| S4-21 | RF-08 | Completar el reporte con los resultados y las evidencias reales. | 4 h | Miguel Sanca y líderes | To-do |
-| S4-22 | RF-08 | Grabar la demostración y registrar la review y retrospectiva. | 4 h | Miguel Sanca y equipo | To-do |
-| **Total base** | | | **102 h** | | |
-| S4-23 | US-42 — Condicional | Completar la consulta satelital programada si se incorpora al alcance. | 6 h | Yamil Tejada | To-do |
+**URL del tablero de seguimiento:**
+[Tablero Jira - SumaqAgro (Sprint 4)](https://sumaq-agro.atlassian.net/jira/software/c/projects/DSB/boards/2)
 
-##### Plan técnico y dependencias
+| Sprint # | Sprint 4 | | | | | | |
+| :--- | :--- | :--- | :--- | :--- | :---: | :--- | :---: |
+| **Story Id** | **Story Title** | **Task Id** | **Task Title** | **Task Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
+| **US-11**<br>**TS-02** | Inicio de sesión seguro (Sign In)<br>Servicio de autenticación JWT y autenticación JWT Bearer de ASP.NET Core | **S4-03** | Autenticación y autorización del backend | Corregir la validación JWT, las credenciales, la expiración y la autorización. Referencia: RF-01. | 5 h | Solorzano Sullca, Benjamin | To-do |
+| **US-11**<br>**US-14** | Inicio de sesión seguro (Sign In)<br>Cierre de sesión seguro (Sign Out) | **S4-04** | Sesión y rutas protegidas en Vue | Corregir el store de sesión, el interceptor HTTP y los guards de Vue. Referencia: RF-01. | 4 h | Solorzano Sullca, Benjamin | To-do |
+| **US-12** | Consulta de catálogo de planes durante Onboarding | **S4-05** | Integración de catálogo, suscripción y cuotas | Revisar catálogo, suscripción, checkout simulado y validación de cuota. Referencia: RF-02. | 5 h | Solorzano Sullca, Benjamin y Sanca Condori, Miguel | To-do |
+| **US-16** | Actualización de perfil y datos de contacto | **S4-06** | Contratos y actualización de perfiles | Alinear los contratos de perfiles y su actualización autorizada. Referencia: RF-03. | 4 h | Duarte Ruffner, Drago Derick | To-do |
+| **US-21** | Directorio consolidado de miembros y predios | **S4-07** | Directorio de socios y parcelas | Completar o corregir el directorio consolidado de socios y parcelas. Referencia: RF-03. | 5 h | Duarte Ruffner, Drago Derick | To-do |
+| **US-36**<br>**US-37**<br>**US-38**<br>**US-39** | Apertura de libro financiero de campaña (CampaignLedger)<br>Registro de egresos en insumos y fertilizantes<br>Registro de egresos en jornales y mano de obra<br>Registro de egresos en transporte y flete rural | **S4-08** | Persistencia del libro de campaña | Completar la persistencia del libro de campaña y sus egresos. Referencia: RF-04. | 5 h | Sanca Condori, Miguel | To-do |
+| **US-37**<br>**US-38**<br>**US-39** | Registro de egresos en insumos y fertilizantes<br>Registro de egresos en jornales y mano de obra<br>Registro de egresos en transporte y flete rural | **S4-09** | Servicios de egresos y reintentos | Completar los servicios de egresos, sus permisos y el tratamiento de reintentos. Referencia: RF-04. | 5 h | Sanca Condori, Miguel | To-do |
+| **US-36**<br>**US-37**<br>**US-38**<br>**US-39** | Apertura de libro financiero de campaña (CampaignLedger)<br>Registro de egresos en insumos y fertilizantes<br>Registro de egresos en jornales y mano de obra<br>Registro de egresos en transporte y flete rural | **S4-10** | Integración de egresos y totales en Vue | Integrar en Vue el registro de egresos y los totales persistidos. Referencia: RF-04. | 4 h | Sanca Condori, Miguel | To-do |
+| **US-48**<br>**US-49**<br>**US-50**<br>**US-51**<br>**US-52** | Registro de reportes textuales de plagas o enfermedades<br>Consulta y gestión básica de la Bandeja de Plagas<br>Programación y registro de inspecciones de campo<br>Emisión y consulta de recetas agronómicas<br>Confirmación de aplicación de tratamiento fitosanitario | **S4-11** | Integración del circuito de atención de plagas | Integrar el circuito de reporte, inspección, receta y aplicación. Referencia: RF-05. | 5 h | Tejada Pumacayo, Yamil Jared | To-do |
+| **US-48**<br>**US-49**<br>**US-50**<br>**US-51**<br>**US-52** | Registro de reportes textuales de plagas o enfermedades<br>Consulta y gestión básica de la Bandeja de Plagas<br>Programación y registro de inspecciones de campo<br>Emisión y consulta de recetas agronómicas<br>Confirmación de aplicación de tratamiento fitosanitario | **S4-12** | Permisos y transiciones del circuito agronómico | Validar asignaciones, permisos y transiciones del circuito. Referencia: RF-05. | 4 h | Tejada Pumacayo, Yamil Jared | To-do |
+| **TS-01**<br>**US-43** | Integración con API externa de AgroMonitoring<br>Ingesta de imágenes satelitales y descarte por nubes | **S4-13** | Validación de importación satelital | Revisar importación satelital, duplicados y descarte por nubosidad. Referencia: RF-07. | 5 h | Tejada Pumacayo, Yamil Jared | To-do |
+| **US-54**<br>**US-55**<br>**US-56**<br>**US-57**<br>**US-58**<br>**US-59** | Registro de lote de cosecha ingresado a acopio<br>Pesaje oficial de entrega en balanza de acopio<br>Extracción y registro de muestra representativa<br>Graduación de calibres de papa (Norma MIDAGRI)<br>Catación sensorial de café de especialidad (Estándar SCA)<br>Asignación de score de calidad global del lote | **S4-14** | Integración del procesamiento de lotes | Integrar y revisar lotes, pesaje, muestras y calificación. Referencia: RF-06. | 5 h | Vargas Enriquez, Jose Carlos | To-do |
+| **US-62** | Verificación pública de trazabilidad por escaneo QR | **S4-15** | Verificación pública de certificados | Validar certificados y consulta pública de autenticidad. Referencia: RF-06. | 5 h | Vargas Enriquez, Jose Carlos | To-do |
+| **TS-06** | Documentación de API RESTful con OpenAPI y Scalar | **S4-18** | Actualización de OpenAPI y ejemplos | Actualizar OpenAPI, ejemplos y contratos consumidos por Vue. Referencia: RF-08. | 4 h | Tejada Pumacayo, Yamil Jared y líderes | To-do |
+| **US-05** | Demostración del producto mediante video | **S4-22** | Demostración y cierre del sprint | Grabar la demostración y registrar la review y retrospectiva. Referencia: RF-08. | 4 h | Sanca Condori, Miguel y equipo | To-do |
+| **Subtotal** | | | | | **69 h** | | |
 
-La ejecución seguirá la siguiente secuencia:
+Adicionalmente, se mantienen las siguientes tareas transversales de revisión, integración, validación y documentación:
 
-1. Revisar los repositorios y confirmar los contratos, responsables y pendientes mediante S4-01 y S4-02.
-2. Estabilizar autenticación y autorización antes de validar los flujos protegidos.
-3. Completar los procesos de cada contexto y conectarlos con sus consumidores en Vue.
-4. Preparar los datos de prueba y ejecutar las verificaciones de integración.
-5. Actualizar OpenAPI y publicar una revisión identificada.
-6. Ejecutar la regresión sobre el incremento publicado y completar las evidencias de TB2.
+| Task Id | Task Title | Task Description | Estimation (Hours) | Assigned To | Status |
+| :---: | :--- | :--- | :---: | :--- | :---: |
+| **S4-01** | Revisión de pendientes y repositorios | Revisar ramas, pendientes e incidencias y registrar la revisión de cada producto. Referencia: RF-01 a RF-08. | 4 h | Sanca Condori, Miguel y líderes | To-do |
+| **S4-02** | Acuerdos de contratos y trazabilidad | Acordar contratos, alcance, URL y responsables; resolver diferencias de trazabilidad. Referencia: RF-08. | 4 h | Sanca Condori, Miguel y líderes | To-do |
+| **S4-16** | Preparación de cuentas y datos de prueba | Preparar cuentas por rol y datos relacionados para las pruebas. Referencia: RF-01 a RF-08. | 4 h | Líderes de contexto | To-do |
+| **S4-17** | Verificación de reglas e integración | Probar permisos, cuota, persistencia y control de duplicados. Referencia: RF-01 a RF-08. | 6 h | Líderes de contexto | To-do |
+| **S4-19** | Publicación y comprobación del incremento | Verificar configuración, publicar la revisión y comprobar su funcionamiento. Referencia: RF-08. | 5 h | Sanca Condori, Miguel y Solorzano Sullca, Benjamin | To-do |
+| **S4-20** | Regresión de aceptación | Ejecutar y registrar la regresión de aceptación. Referencia: RF-01 a RF-08. | 6 h | Todos los integrantes | To-do |
+| **S4-21** | Consolidación del reporte y evidencias | Completar el reporte con los resultados y las evidencias reales. Referencia: RF-08. | 4 h | Sanca Condori, Miguel y líderes | To-do |
+| **Subtotal transversal** | | | **33 h** | | |
 
-Se mantendrá la organización por Bounded Contexts y las capas domain, application, infrastructure e interfaces. Las reglas del negocio permanecerán en el dominio y la persistencia utilizará los repositorios y mapeos de Entity Framework Core.
+**Tarea condicional, excluida de las 102 horas del alcance base:**
 
-Una tarea se considerará terminada cuando su implementación esté integrada, los criterios de aceptación relacionados se hayan comprobado y exista evidencia vinculada con la versión evaluada.
+| **Story Id** | **Story Title** | **Task Id** | **Task Title** | **Task Description** | **Estimation (Hours)** | **Assigned To** | **Status** |
+| :--- | :--- | :--- | :--- | :--- | :---: | :--- | :---: |
+| **US-42** | Programación de consulta de telemetría satelital | **S4-23** | Consulta satelital programada | Completar la consulta satelital programada si se incorpora al alcance. | 6 h | Tejada Pumacayo, Yamil Jared | To-do |
+
 
 #### 5.2.4.4. Development Evidence for Sprint Review
 
-La evidencia de desarrollo relacionará los cambios implementados con los requisitos del sprint. Cada registro incluirá el repositorio, el commit o pull request, la fecha, la descripción del cambio y el requisito atendido.
+Durante el Sprint 4 se realizaron mejoras y correcciones en los RESTful Web Services de SumaqAgro para fortalecer la integración con la Web Application en Vue. Los cambios abarcaron autenticación, perfiles, cooperativas, gestión agrícola, monitoreo satelital y suscripciones. La siguiente tabla presenta una selección de **59 commits** del backend, de los **147 registros** del corte analizado, con sus ramas, identificadores, mensajes y fechas, como evidencia del trabajo registrado durante la iteración.
 
-| Producto | Evidencia requerida | Estado |
-| :--- | :--- | :--- |
-| Web Application | Commits o PR de correcciones en sesión, consumidores HTTP, validaciones y pantallas de los flujos seleccionados. | Pendiente de registrar. |
-| RESTful Web Services | Commits o PR de autenticación, autorización, contratos, persistencia y reglas de negocio. | Pendiente de registrar. |
-| Base de datos | Migraciones aplicables y resultado de su validación. | Pendiente de registrar. |
-| Report | Cambios del Sprint 4 y referencias a sus evidencias. | Pendiente de registrar. |
-| Landing Page | Cambios del acceso al producto o del contenido de TB2, si se incluyen en el alcance. | Según alcance final. |
-
-Los cambios deberán conservar la trazabilidad entre requisito, tarea, implementación y resultado de validación.
+| Repository | Branch | CommitID | Commit message | Commit message body | Commit on (Date) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `f282352212f8144db95eda4404e41bb822c89d23` | feat(crop): update CropAccounts to use IIamContextFacade and rename method for fetching account by email | — | 2026-11-26 22:38:32-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `3a7be56a071a52e97a4ed00c60c6464cc54cddde` | feat(audit): add IAuditableEntity implementation to User for tracking creation and update timestamps | — | 2026-11-26 22:43:28-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `96b81a3187b3376f0ef527bb69aaa10d1d58c9db` | feat(iam): add IamError enum for standardized error reporting in IAM context | — | 2026-11-26 22:43:51-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `ae5919d891686824ced092f4d41274954349c60a` | feat(iam): add command records for password reset and account registration | — | 2026-11-26 22:44:00-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `dd37bf9f3fec624cec436214fe2c506283bacb69` | feat(iam): add Role entity to represent user access roles | — | 2026-11-26 22:44:12-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `d58ba813506fdc9512d935cca6f634918fc4c15b` | feat(iam): add Spanish localization for IAM error messages | — | 2026-11-26 22:44:18-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `f8e028acce995c001d5fe88d334e46ea36550e9c` | feat(iam): add queries for retrieving users by ID and email | — | 2026-11-26 22:44:40-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `afbe0b2781ff4dd92556658a721bf2c5d0fe1a7f` | feat(iam): add ERoles enum and RoleId, UserId value objects for IAM context | — | 2026-11-26 22:44:47-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `1cf24e4ed9828ea443314a8d2a543c1a9ff02d10` | feat(iam): add repositories for password reset tokens and roles | — | 2026-11-26 22:44:54-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `35472435449cec4b8935926f782d4927f05e57de` | feat(iam): add repositories and model builder extensions for user and role management | — | 2026-11-26 22:46:29-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `9e31612140096b1290d197a642dfba444a5de59d` | feat(iam): implement authorization middleware with AllowAnonymous and Authorize attributes | — | 2026-11-26 22:46:35-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `13870d1e64d62ba2547fa05e2ec723286245a0b0` | feat(iam): add TokenSettings class for JWT configuration | — | 2026-11-26 22:46:40-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `36070e9fd189da41b6ef880cde266d02051230ce` | feat(iam): add IIamContextFacade interface and IamAccount record for account management | — | 2026-11-26 22:46:51-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `b64275618151e05dcf933bfb820ffefde08f2064` | feat(iam): add resource models for user authentication and password management | — | 2026-11-26 22:47:01-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `5251d28e64e8f2ce23936136b54f2cfee4c179e3` | feat(iam): add resource files for IAM message catalog in English and Spanish | — | 2026-11-26 22:47:12-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `4727334f1e67044eb6faa524b0b6891bec129807` | feat(iam): implement IamContextFacade for user account retrieval and existence checks | — | 2026-11-26 22:47:24-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `ec06100d303fc36d3a0aa323278e5ea1fc4acd81` | feat(iam): add IRoleCommandService interface for role management commands | — | 2026-11-26 22:47:29-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `ac5b28687343aebe9ed6a12863190ed7ef8b2c80` | feat(iam): implement RoleCommandService and ApplicationReadyEventHandler for role seeding | — | 2026-11-26 22:47:33-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `f0e41890acb7ce33ce272528e9e77830b8f70f71` | feat(iam): add IUserQueryService interface for user query operations | — | 2026-11-26 22:47:38-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `01194a2efbf2e32f4580da27a4523a056853ed4b` | feat(iam): enhance password recovery and user command services with new command handling methods | — | 2026-11-26 22:48:22-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `dea1bc16c6730dec1687abecf244de108aa3cfe4` | feat(email): implement email sending functionality with Brevo integration | — | 2026-11-26 22:59:57-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `845faa3efc473eb6c8da1de07a72d8a5b6a03375` | feat(subscriptions): add query and command structures for plan management and payment processing | — | 2026-11-26 23:00:08-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `2b38db9436a55f4268864c7a1f5b59a99631ca48` | feat(profiles): add query and command structures for profile and cooperative management | — | 2026-11-26 23:00:18-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `39faa81d855e5109af6156c7354c26d71be60fc6` | feat(migrations): add created_at and updated_at columns to profiles, cooperatives, and agronomist_assignments tables | — | 2026-11-26 23:00:24-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `67d2ece7518ef86f88735ec4027eb34245201d49` | feat(facade): enhance FieldPlotFacade and IFieldPlotFacade with improved query methods and documentation | — | 2026-11-26 23:00:31-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `46d41d9eeed86046648a7f8767c368a68dca862e` | feat(controller): refactor HarvestBatchesController to improve authentication and authorization logic | — | 2026-11-26 23:00:36-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `0b051daa167fdbf3e9297a635c1f0340cec5a189` | feat(Program): refactor service registrations and middleware configuration for improved structure and clarity | — | 2026-11-26 23:00:41-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `a8e5ec3189c3aa65be7bf0603e12bcceccb73203` | feat(project): update project file with enhanced package organization and additional properties | — | 2026-11-26 23:00:45-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `94cdaf8bbc71304089d41bbbca14b3dc31b2df5e` | feat(global): add global.json for SDK version management and configuration | — | 2026-11-26 23:00:57-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `350d95d091857aaf5209683b5b7022d6397c8299` | feat(config): expand appsettings.json with new configuration options for token settings, connection strings, CORS, notifications, and payment integrations | — | 2026-11-26 23:01:06-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/iam-connection` | `243b3c08b1bfcede839ab90e0fa808d6250c577c` | feat(gitignore): add audit documentation directory to .gitignore | — | 2026-11-26 23:17:10-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `develop` | `8e04fdc8187428a643ef025d5d00bf5c47296a21` | Merge branch 'feature/iam-connection' into develop | — | 2026-11-26 23:17:40-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/align-shared-iam-with-guide` | `8b9e6f9aa7d572deba53036cf1478324a6e0812a` | refactor(shared): align EF keys authorization metadata and localized errors | — | 2026-11-26 23:47:08-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/align-shared-iam-with-guide` | `ea686439b9b27d94d112cdb1eb4d20cbe7ddf30a` | test(iam): verify Shared and IAM contracts without external services | — | 2026-11-26 23:47:33-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/align-shared-iam-with-guide` | `1f53c9e393faebc57de4220a2ea2aad3913d5931` | feat(password-recovery): implement password reset functionality with token generation and email notifications | — | 2026-11-26 23:47:51-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/align-shared-iam-with-guide` | `9c23b7c7872e63ba75cd3a78584f2aefcc1b0383` | feat(iam): enhance user account handling with additional methods and improve password reset validation | — | 2026-11-26 23:48:06-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/align-shared-iam-with-guide` | `242874a74232b45ce3ccb06575ba9712e3993e91` | fix(build): reconcile legacy profile and subscription type contracts | — | 2026-11-26 23:48:28-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/update-profiles` | `08838b08323b10676aa6a09137062badc5263cfe` | feat(profiles): refactor ProfilesContextFacade for improved command handling and clarity | — | 2026-11-27 15:31:34-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/update-profiles` | `f2ae82e7bd254860804b78ad9ba463529213091e` | feat(profiles): refactor AgronomistAssignmentCommandService and CooperativeCommandService for improved validation and error handling | — | 2026-11-27 15:31:40-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/update-profiles` | `1ba4931723778f604a021273a6d7a303dee2f30d` | feat(profiles): refactor AgronomistInvitedEventHandler for improved email handling and clarity | — | 2026-11-27 15:31:45-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/update-profiles` | `025d049d9a150b682ec83c414ef3fce4398d14d9` | feat(profiles): refactor AgronomistAssignmentQueryService and ProfileQueryService for improved query handling and clarity | — | 2026-11-27 15:31:52-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/update-profiles` | `28c4012d2205e07eb7c1210fd8e2867fe39d849c` | feat(profiles): add external farming service and advisor plot quota | — | 2026-11-27 15:32:36-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/update-profiles` | `5d0eade165842ef592967113a284c1bd19cb162d` | feat(config): update DefaultConnection string to empty for security reasons | — | 2026-11-27 15:33:38-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/update-profiles` | `e8eafc6d6ef261a83dc916f90e7768ca87d15c85` | feat(services): refactor and add new services for improved functionality and integration | — | 2026-11-27 15:36:42-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `develop` | `47173e2e776d77a5380d4aafc970c81503454762` | Merge branch 'feature/update-profiles' into develop | — | 2026-11-27 15:37:34-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/bug-fixes` | `c8d2bf7dc6f33dc6fa6a5e0d3ae60868b413a8de` | feat(commands): add CupCoffeeCommand for handling coffee cupping scores and defects | — | 2026-11-27 15:55:50-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/bug-fixes` | `b2687047464744564fd4f08eb8c9ae39f7aa177a` | refactor: clean up code by removing unnecessary whitespace and unused files | — | 2026-11-27 15:56:12-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/bug-fixes` | `793012e10dee81849dc570d1b41dc55a2cec8568` | feat(database): update AppDbContextModelSnapshot with new properties and relationships | — | 2026-11-27 15:56:18-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/bug-fixes` | `947960b205d147e8b718bb6fff7d53aa88949688` | refactor: remove unused Profiles command and query service interfaces and implementations | — | 2026-11-27 15:56:23-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/bug-fixes` | `ce5510683f9a15f2cea6350f67416b7bd7b370eb` | feat(database): add new certification error messages and update AppDbContext configuration | — | 2026-11-27 15:56:27-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/bug-fixes` | `7b1a83283ccea6ff51686ab7e2a445263218c0b0` | refactor: remove CheckoutController to streamline subscription handling | — | 2026-11-27 15:56:33-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/bug-fixes` | `0d2c9a6b6486eb4b6f63b72f6917d2d8cac18ecf` | refactor: update environment variable names for token settings and demo payments | — | 2026-11-27 15:56:38-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/bug-fixes` | `e17e8186505803f100bc06efbb8f3cfce2f7f83e` | docs(readme): remove outdated frontend handoff and verification sections from README | — | 2026-11-27 15:58:12-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `develop` | `d668519a204d0714a31d9cf6907cb93724ea281c` | Merge branch 'feature/bug-fixes' into develop | — | 2026-11-27 15:58:41-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/backend-synchronize-improvements` | `c459a8fde42d95c3aa63581c0936152296dc4c96` | feat(profiles): add CanViewProducerPlot method to check plot access permissions | — | 2026-11-29 00:21:28-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/backend-synchronize-improvements` | `52ff5987d7d351d9360f52d74bbac3022cc32d39` | feat(satellite): implement satellite raster services and access control for imagery | — | 2026-11-29 00:22:10-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/backend-synchronize-improvements` | `15169ceb216d4f5e1e0b0273642fa0e32765e907` | feat(farming): add satellite raster services and event handling for field plot polygon linking | — | 2026-11-29 00:22:21-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/backend-synchronize-improvements` | `80d7f2baa7771ce1fc8db3f34b10e1ab0ddebefe` | fix(farming): correct yield unit assignment for specialty coffee and potato ledgers | — | 2026-11-29 00:55:20-05:00 |
+| `dymbia-aplicaciones-web/sumaq-agro-platform` | `feature/backend-synchronize-improvements` | `08e1f703095bf54f9d6bd2023200aa43ad2ee336` | feat(subscriptions): add ConfirmCheckoutCommand and implement checkout confirmation logic | — | 2026-11-29 03:59:27-05:00 |
 
 #### 5.2.4.5. Execution Evidence for Sprint Review
 
-Las evidencias de ejecución mostrarán los flujos seleccionados desde la Web Application conectada con la API real. Cada prueba registrará fecha, entorno, revisión del frontend y backend, datos utilizados, resultado esperado y resultado observado.
+> Estas tres secciones reproducen las evidencias del Sprint 3 como referencia. Las capturas y los contratos deberán contrastarse con la versión del Sprint 4 antes de considerarlos evidencia de TB2.
 
-| Escenarios | Evidencia de ejecución requerida | Estado |
-| :--- | :--- | :--- |
-| CA-01 a CA-03 | Ingreso válido, rechazo de credenciales o token inválidos y cierre de sesión. | Pendiente. |
-| CA-04 | Rechazo del registro de una parcela al alcanzar la cuota del plan. | Pendiente. |
-| CA-05 | Consulta del directorio propio y rechazo del acceso a una cooperativa ajena. | Pendiente. |
-| CA-06 y CA-07 | Persistencia de egresos, total de S/ 200 y rechazo de operaciones inválidas. | Pendiente. |
-| CA-08 | Circuito completo de atención y comprobación de permisos del agrónomo. | Pendiente. |
-| CA-09 y CA-10 | Verificación válida del certificado y rechazo de datos alterados o inexistentes. | Pendiente. |
-| CA-11 | Control de duplicados y descarte por nubosidad. | Pendiente. |
-| CA-12 | Recorrido desde el entorno publicado y recarga de las rutas internas. | Pendiente. |
+Para la entrega TB2, la Landing Page se publica en Vercel y la Web Application se despliega en Railway, junto con el backend desarrollado en ASP.NET Core y el servicio MySQL. Las capturas de esta sección ilustran los flujos de ingreso, registro por rol, suscripciones y gestión de cooperativas de la aplicación.
 
-Las capturas se acompañarán de una explicación del comportamiento comprobado. Los datos de prueba del importador satelital se identificarán expresamente para distinguirlos de una consulta real al proveedor.
+##### Landing Page
+
+La pantalla de inicio presenta la propuesta de valor de SumaqAgro para productores de papa y café. Desde **View plans** se consulta el catálogo, y **Sign In** abre el acceso a la aplicación web. La versión publicada muestra tres planes, para agricultores independientes, cooperativas y asesores técnicos. Los botones de selección de plan preparan un correo de consulta.
+
+La portada presenta la propuesta de SumaqAgro y ofrece acceso a los planes y a la demostración.
+
+![mockup-heroandnav.png](assets/img/chapter-IV/landing-page/mock-up/desktop/mockup-heroandnav.png)
+
+La vista previa del panel acompaña una explicación de los riesgos agrícolas, los costos y la falta de trazabilidad.
+
+![mockup-Marqueeeandplataformoveriew.png](assets/img/chapter-IV/landing-page/mock-up/desktop/mockup-Marqueeeandplataformoveriew.png)
+![mockup-problemsection.png](assets/img/chapter-IV/landing-page/mock-up/desktop/mockup-problemsection.png)
+
+Cuatro herramientas reúnen el monitoreo satelital, el registro de costos, la certificación y las alertas.
+
+![mockup-sloution.png](assets/img/chapter-IV/landing-page/mock-up/desktop/mockup-sloution.png)
+
+La sección explica el uso de SumaqAgro en tres pasos e incluye un video demostrativo.
+
+![mockup-howitworks.png](assets/img/chapter-IV/landing-page/mock-up/desktop/mockup-howitworks.png)
+![mockup-productdemo.png](assets/img/chapter-IV/landing-page/mock-up/desktop/mockup-productdemo.png)
+
+Las pestañas presentan a los agricultores independientes, las cooperativas y los asesores técnicos.
+
+![mockup-commubity.png](assets/img/chapter-IV/landing-page/mock-up/desktop/mockup-commubity.png)
+
+El catálogo compara los tres planes y permite alternar entre facturación mensual y anual.
+
+![mockup-pricingsection.png](assets/img/chapter-IV/landing-page/mock-up/desktop/mockup-pricingsection.png)
+
+La sección reúne las metas de impacto del proyecto y los testimonios publicados.
+
+![mockup-impactandtestimonials.png](assets/img/chapter-IV/landing-page/mock-up/desktop/mockup-impactandtestimonials.png)
+
+La presentación de Dymbia reúne su misión, su visión y los perfiles del equipo.
+
+![mockup-aboutus.png](assets/img/chapter-IV/landing-page/mock-up/desktop/mockup-aboutus.png)
+![mockup-ourteam.png](assets/img/chapter-IV/landing-page/mock-up/desktop/mockup-ourteam.png)
+
+El espacio para conocer a Dymbia aparece junto a las preguntas frecuentes sobre el producto.
+
+![mockup-teamvideo.png](assets/img/chapter-IV/landing-page/mock-up/desktop/mockup-teamvideo.png)
+![mockup-faqsection.png](assets/img/chapter-IV/landing-page/mock-up/desktop/mockup-faqsection.png)
+
+El llamado a la acción sugiere un plan según el perfil y el pie de página reúne los enlaces de contacto y soporte.
+
+![mockup-ffinalctaandfooter.png](assets/img/chapter-IV/landing-page/mock-up/desktop/mockup-ffinalctaandfooter.png)
+
+##### Web Application
+
+El enlace de acceso de la Landing Page lleva a la pantalla de **inicio de sesión**, que ofrece ingreso con correo y contraseña y acceso al registro. En **Create your account**, el visitante puede seleccionar su rol de agricultor, directivo de cooperativa o asesor técnico. Las capturas corresponden a la navegación pública hasta los formularios, antes del envío de datos.
+
+Formulario de inicio de sesión con correo y contraseña.
+
+![img-1.png](assets/img/chapter-V/sprint-3/app-web/img-1.png)
+
+Bandeja de diagnóstico para consultar reportes de plagas.
+![img-2.png](assets/img/chapter-V/sprint-3/app-web/img-2.png)
+
+Formulario de registro de una cooperativa.
+![img-3.png](assets/img/chapter-V/sprint-3/app-web/img-3.png)
+
+Suscripción al plan Cooperativa Pro e historial de pagos.
+
+![img-4.png](assets/img/chapter-V/sprint-3/app-web/img-4.png)
+Vista general del mapa satelital de salud del cultivo.
+
+![img-5.png](assets/img/chapter-V/sprint-3/app-web/img-5.png)
+Panel del agricultor con indicadores del cultivo y costos de producción.
+![img-6.png](assets/img/chapter-V/sprint-3/app-web/img-6.png)
+
+Vista satelital con el lindero de la parcela seleccionada.
+![img-7.png](assets/img/chapter-V/sprint-3/app-web/img-7.png)
+
+Listado de parcelas registradas y espacios disponibles del plan.
+![img-8.png](assets/img/chapter-V/sprint-3/app-web/img-8.png)
+
+Listado de campañas agrícolas y su estado.
+![img-9.png](assets/img/chapter-V/sprint-3/app-web/img-9.png)
+
+Vista de consulta al asesor y seguimiento de reportes de plagas.
+![img-10.png](assets/img/chapter-V/sprint-3/app-web/img-10.png)
+
+Sección de certificados oficiales por lote de cosecha.
+![img-11.png](assets/img/chapter-V/sprint-3/app-web/img-11.png)
+
+Vista de alertas, pronósticos y boletines por región.
+![img-12.png](assets/img/chapter-V/sprint-3/app-web/img-12.png)
+
+Configuración de la cuenta del agricultor con datos de contacto, seguridad y preferencias.
+![img-13.png](assets/img/chapter-V/sprint-3/app-web/img-13.png)
+
+Suscripción al plan Semilla e historial de pagos.
+
+![img-14.png](assets/img/chapter-V/sprint-3/app-web/img-14.png)
 
 #### 5.2.4.6. Services Documentation Evidence for Sprint Review
 
-La documentación de los RESTful Web Services se mantendrá mediante OpenAPI y Scalar. Cada operación modificada deberá presentar su método HTTP, ruta, parámetros, cuerpo de solicitud, autenticación, respuesta válida y errores.
+Los RESTful Web Services de SumaqAgro están desarrollados con ASP.NET Core y C# sobre .NET 10. El backend utiliza Microsoft.AspNetCore.OpenApi para generar los contratos HTTP y Scalar como interfaz interactiva para consultar y probar los endpoints. La tabla presenta las operaciones principales del sprint. Los fragmentos JSON son ejemplos abreviados con datos ficticios. La columna de entrada identifica parámetros de ruta, filtros de consulta y campos principales del cuerpo. El esquema completo de cada recurso se consulta en OpenAPI.
 
-| Contexto | Documentación que se debe actualizar | Estado |
-| :--- | :--- | :--- |
-| IAM | Registro, inicio de sesión y respuestas ante credenciales o sesiones inválidas. | Pendiente. |
-| Subscriptions | Catálogo, suscripción vigente, cuota y checkout simulado. | Pendiente. |
-| Profiles | Contratos definitivos de perfiles y directorio de cooperativas. | Pendiente. |
-| Farming | Parcelas, campañas y registro y consulta de egresos. | Pendiente. |
-| Crop | Reportes, inspecciones, recetas y comportamiento de la importación. | Pendiente. |
-| Certification | Lotes, certificados y consulta pública de autenticidad. | Pendiente. |
+![Scalar](assets/img/chapter-V/sprint-3/scalar/scalar-img.png)
 
-Antes del cierre se resolverán las diferencias entre las rutas descritas en el backlog y la tabla de servicios del Sprint 3, especialmente en perfiles y actualización del polígono.
+- **Repositorio de Web Services:** [sumaq-agro-platform](https://github.com/dymbia-aplicaciones-web/sumaq-agro-platform).
+- **Entorno de despliegue:** backend de SumaqAgro desplegado en Railway mediante Docker.
+- **Documentación para ejecución local:** [Scalar local](http://localhost:5192/scalar/v1) y [OpenAPI JSON local](http://localhost:5192/openapi/v1.json).
 
-La disponibilidad de Scalar se documentará según el entorno real. Cuando el visor esté limitado a Development, se incorporará el archivo OpenAPI generado para la versión evaluada.
+##### Operaciones por Bounded Context
+
+Las rutas de la tabla son relativas a `/api/v1`. Las operaciones protegidas usan el encabezado `Authorization: Bearer <token>`, obtenido mediante `POST /tokens`. Los cuerpos de las solicitudes se envían en JSON.
+
+| Contexto y acción | Verbo y ruta | Entrada | Ejemplo de respuesta |
+| :--- | :--- | :--- | :--- |
+| IAM · Registrar cuenta | `POST /users` | `email`, `password`, `roles` y `profile` con nombres y apellidos | `201` con la cuenta creada, por ejemplo `{"id":10,"roles":["ROLE_FARMER"]}`. |
+| IAM · Iniciar sesión | `POST /tokens` | `email` y `password` | `200` con el usuario y su JWT, por ejemplo `{"id":10,"token":"<jwt>"}`. |
+| Subscriptions · Consultar catálogo | `GET /plans` | Sin parámetros | `200` con planes, por ejemplo `[{"code":"SEED","monthlyPrice":49,"currency":"PEN"}]`. |
+| Subscriptions · Consultar suscripción | `GET /subscriptions/me` | Cuenta autenticada | `200` con la suscripción, por ejemplo `{"planCode":"SEED","status":"ACTIVE"}`, o `204` si no existe. |
+| Subscriptions · Registrar checkout | `POST /subscriptions/me/checkout` | `planCode`, `billingCycle` y `simulatedOutcome` opcional | `201` con el pago de demostración, por ejemplo `{"status":"COMPLETED","amount":49}`. El pago es simulado. |
+| Subscriptions · Consultar pagos | `GET /subscriptions/me/payments` | Cuenta autenticada | `200` con el historial, por ejemplo `[]` para una cuenta sin pagos. |
+| Subscriptions · Cancelar suscripción | `POST /subscriptions/me/cancel` | Cuenta autenticada | `200` con la suscripción actualizada, por ejemplo `{"id":5,"status":"CANCELLED"}`. |
+| Profiles · Buscar perfil | `GET /profiles?userId=10` | `userId` como filtro | `200` con perfiles, por ejemplo `[{"id":7,"userId":10}]`. |
+| Profiles · Consultar perfil | `GET /profiles/{profileId}` | `profileId` en la ruta | `200` con el perfil, por ejemplo `{"id":7,"firstName":"Ana"}`. |
+| Profiles · Actualizar perfil | `PUT /profiles/{profileId}` | `profileId` y cuerpo con datos personales o de contacto | `200` con el perfil actualizado, por ejemplo `{"id":7,"firstName":"Ana"}`. |
+| Profiles · Registrar cooperativa | `POST /cooperatives` | `ruc`, `businessName`, `region`, `managerUserId` y datos institucionales | `201` con la cooperativa creada, por ejemplo `{"id":4,"businessName":"Cooperativa Demo"}`. |
+| Profiles · Agregar socio | `POST /cooperatives/{cooperativeId}/members` | `cooperativeId` y datos de identificación del socio | `201` con el socio registrado, por ejemplo `{"id":9,"cooperativeId":4}`. |
+| Profiles · Consultar cooperativas | `GET /cooperatives?directorUserId=10` | Filtro opcional `directorUserId` | `200` con la lista, por ejemplo `[{"id":4,"managerUserId":10}]`. |
+| Profiles · Consultar padrón | `GET /cooperatives/{cooperativeId}/members` | `cooperativeId` en la ruta | `200` con los socios, por ejemplo `[]` para una cooperativa sin socios. |
+| Profiles · Consultar asignaciones | `GET /agronomist-assignments?plotId=8` | Filtros opcionales `plotId`, `agronomistUserId`, `producerUserId` y `cooperativeId` | `200` con las asignaciones que coinciden, por ejemplo `[]` si la parcela todavía no tiene asesor. |
+| Farming · Registrar parcela | `POST /field-plots` | `ownerUserId`, `name`, `region`, `areaHectares` y referencias cooperativas si aplican | `201` con la parcela creada, por ejemplo `{"id":8,"name":"Parcela Demo"}`. |
+| Farming · Listar parcelas del titular | `GET /field-plots?ownerUserId=10` | `ownerUserId` | `200` con las parcelas, por ejemplo `[{"id":8,"ownerUserId":10}]`. |
+| Farming · Consultar parcela | `GET /field-plots/{fieldPlotId}` | `fieldPlotId` en la ruta | `200` con los datos de la parcela, por ejemplo `{"id":8,"areaHectares":1.2}`. |
+| Farming · Delimitar parcela | `PUT /field-plots/{fieldPlotId}/polygon` | `fieldPlotId` y lista `coordinates` | `200` con la parcela y su lindero. Cada elemento de `boundary` contiene `latitude` y `longitude`. |
+| Farming · Abrir campaña | `POST /crop-campaigns` | `fieldPlotId`, `season`, `cropType`, `seedVariety`, `customSeedVariety` y `sowingDate` | `201` con la campaña creada, por ejemplo `{"id":12,"fieldPlotId":8}`. |
+| Farming · Listar campañas de una parcela | `GET /field-plots/{fieldPlotId}/crop-campaigns` | `fieldPlotId` en la ruta | `200` con las campañas, por ejemplo `[{"id":12,"fieldPlotId":8}]`. |
+| Crop · Consultar observaciones | `GET /satellite-observations?plotId=8` | `plotId` | `200` con observaciones registradas, por ejemplo `[{"plotId":8,"ndviMean":0.58,"ndwiMean":0.18}]`. |
+| Crop · Consultar alertas | `GET /agroclimatic-alerts?region=Apurimac` | `region` | `200` con alertas de la región, por ejemplo `[]` cuando no hay registros. |
+| Crop · Registrar reporte de plaga | `POST /pest-reports` | `plotId`, `reporterId`, `description` y `severity` | `201` con el reporte, por ejemplo `{"id":21,"plotId":8,"status":"PENDING"}`. |
+| Crop · Consultar reportes | `GET /pest-reports?plotId=8` | `plotId` | `200` con los reportes de la parcela, por ejemplo `[{"id":21,"plotId":8}]`. |
+| Crop · Eliminar reporte | `DELETE /pest-reports/{pestReportId}` | `pestReportId` en la ruta | `200` con un mensaje en el campo `message` cuando se elimina el reporte. |
+| Crop · Programar inspección | `POST /field-inspections` | `pestReportId`, `agronomistId` y `scheduledAt` | `201` con la inspección creada, por ejemplo `{"id":22,"pestReportId":21}`. |
+| Crop · Completar inspección | `PATCH /field-inspections/{fieldInspectionId}/completion` | `fieldInspectionId` y cuerpo con `findings` | `200` con la inspección actualizada, por ejemplo `{"id":22,"findings":"Manchas en cinco plantas"}`. |
+| Crop · Emitir receta técnica | `POST /technical-prescriptions` | `pestReportId`, `agronomistId`, `product`, `dosage`, `instructions` y `applicationDate` | `201` con la receta registrada, por ejemplo `{"id":23,"pestReportId":21}`. |
+| Certification · Registrar lote | `POST /harvest-batches` | `batchCode`, `cooperativeId`, `memberId`, `plotId`, `cropType` y `harvestedOn` | `201` con el lote, por ejemplo `{"id":30,"batchCode":"LOTE-DEMO","status":"PENDING"}`. |
+| Certification · Registrar pesaje | `POST /harvest-batches/{harvestBatchId}/weight` | `harvestBatchId`, `grossWeightKg` y `tareKg` | `200` con el lote actualizado, por ejemplo `{"id":30,"netWeightKg":95}`. |
+| Certification · Emitir certificado | `POST /quality-certificates` | Cuerpo con `certificateNumber`, `harvestBatchId` e `issuedByUserId` | `201` con el certificado y su huella, por ejemplo `{"certificateNumber":"CERT-DEMO","certificateHash":"…"}`. |
+| Certification · Verificar trazabilidad | `GET /public/traceability?number=CERT-DEMO&hash=<hash>` | Número y huella del certificado | `200` con el resultado de la verificación, por ejemplo `{"certificateNumber":"CERT-DEMO","authentic":true}`. |
+
+La tabla reúne los contratos descritos para los flujos de TB2. Los ejemplos JSON son ilustrativos y deben contrastarse con la especificación OpenAPI de la versión desplegada en Railway; la documentación local de Scalar no sustituye la comprobación del entorno publicado.
+
+
+##### Interacción con Scalar
+
+Para comprobar el contrato con datos de muestra, ejecutar **Tokens** (`POST /api/v1/tokens`) en Scalar, enviar el correo y la contraseña de una cuenta de prueba y comprobar que la respuesta sea `200` con un JWT. Después, configurar la autorización Bearer y ejecutar **Field Plots** con el `fieldPlotId` de una parcela de demostración, comprobando que la respuesta `200` incluya sus datos. Las capturas deben mostrar los parámetros, el código HTTP y el cuerpo de respuesta, con las credenciales y el token ocultos.
+
+La documentación se consulta en [Scalar local](http://localhost:5192/scalar/v1). A continuación, se presentan las evidencias de autenticación y consulta de parcelas mediante Scalar.
+
+![Autenticación Scalar Token](assets/img/chapter-V/sprint-3/scalar/scalar-token.png)
+
+![Autenticación Scalar Token Prueba](assets/img/chapter-V/sprint-3/scalar/scalar-token-prueba.png)
 
 #### 5.2.4.7. Software Deployment Evidence for Sprint Review
 
-Se propone conservar la Web Application en Firebase Hosting y los RESTful Web Services con MySQL en Railway, conforme a los apartados específicos de despliegue del Sprint 3. El destino efectivo de la Landing Page y cualquier alternativa de publicación se confirmarán antes del despliegue.
 
-| Producto | Validación requerida | Estado |
-| :--- | :--- | :--- |
-| Web Application | Compilación correcta, revisión publicada, URL efectiva, rutas internas y conexión con la API. | Pendiente. |
-| RESTful Web Services | Servicio disponible, revisión identificada, configuración CORS y autenticación operativas. | Pendiente. |
-| MySQL | Conexión, migración identificada y persistencia de los datos. | Pendiente. |
-| Landing Page | URL efectiva y enlace correcto hacia la Web Application, si corresponde. | Pendiente. |
-| Integración | Ejecución satisfactoria de CA-12 desde el entorno publicado. | Pendiente. |
+La entrega de TB2 comprende tres productos: la Landing Page, la Web Application desarrollada en Vue y los RESTful Web Services implementados con ASP.NET Core. El frontend y el backend se despliegan en Railway mediante Docker, junto con un servicio MySQL para la persistencia de datos. La Landing Page proporciona el enlace de acceso a la Web Application.
 
-Las evidencias incluirán las revisiones desplegadas y los resultados de las pruebas posteriores a la publicación. Las capturas de configuración ocultarán contraseñas, claves y tokens.
+##### Landing Page en Vercel
 
-Antes del despliegue se identificará la versión anterior compatible y el procedimiento de recuperación aplicable. Las versiones y tags se registrarán después de comprobar su creación.
+1. Se reorganizó el sitio estático bajo el directorio `public/`, con sus páginas legales, estilos, scripts y recursos.
+2. El código de la Landing Page se mantiene en el repositorio [sumaq-agro-website](https://github.com/dymbia-aplicaciones-web/sumaq-agro-website), correspondiente al proyecto de Aplicaciones Web.
+3. La Landing Page se publica en [Vercel](https://sumaqagro-website.vercel.app/). La acción **Sign In** debe dirigir a la Web Application desplegada en Railway. El [panel del proyecto en Vercel](https://vercel.com/benja-corp/sumaqagro-website) corresponde a la administración del despliegue. A continuación, se presenta su evidencia.
+
+![Despliegue de la Landing Page](assets/img/chapter-V/sprint-3/despliegue/landing-page-vercel.png)
+
+##### Web Application en Railway
+
+1. La Web Application desarrollada en Vue se despliega como un servicio de Railway. La compilación de producción genera los archivos que sirve el contenedor del frontend.
+2. El servicio del frontend en Railway debe servir los archivos de producción y resolver las rutas internas de la SPA mediante index.html, para que Vue Router gestione la navegación.
+3. El código se mantiene en el repositorio [sumaq-agro-web-app](https://github.com/dymbia-aplicaciones-web/sumaq-agro-web-app). El [panel del proyecto en Railway](https://railway.com/project/79d1d943-50fb-4689-ae8c-3434704b524c) permite administrar la Web Application, el backend y MySQL. Este enlace corresponde al panel administrativo, no a la URL pública de la aplicación. A continuación, se presenta la evidencia del despliegue.
+
+![Despliegue de la Web Application en Railway Hosting](assets/img/chapter-V/sprint-3/despliegue/frontend-railway-deploy.png)
+
+##### RESTful Web Services en Railway
+
+1. El repositorio [sumaq-agro-platform](https://github.com/dymbia-aplicaciones-web/sumaq-agro-platform) incorpora un `Dockerfile` para desplegar el backend en Railway. La primera etapa utiliza el SDK de .NET 10 y ejecuta `dotnet publish` en configuración Release. La segunda utiliza ASP.NET Core 10 y ejecuta `SumaqAgro.Platform.dll`, escuchando en `0.0.0.0` mediante la variable `PORT`, con `8080` como valor predeterminado.
+2. La configuración de producción utiliza `ASPNETCORE_ENVIRONMENT=Production`. Las variables de entorno permiten configurar la conexión MySQL mediante `ConnectionStrings__DefaultConnection`, la firma JWT mediante `Jwt__SigningKey` y los orígenes permitidos mediante `Cors__AllowedOrigins__0`. La opción `Database__ApplyMigrations=true` permite aplicar las migraciones al iniciar el servicio.
+3. El backend se conecta al servicio MySQL del proyecto de Railway. La documentación interactiva se consulta mediante [Scalar local](http://localhost:5192/scalar/v1), habilitado únicamente en Development. A continuación, se presenta la evidencia del despliegue en Railway, con el estado del servicio y su información de publicación.
+
+![Despliegue de los RESTful Web Services en Railway](assets/img/chapter-V/sprint-3/despliegue/backend-railway-deploy.png)
+![Despliegue de la Base de Datos](assets/img/chapter-V/sprint-3/despliegue/mysql-railway-deploy.png)
 
 #### 5.2.4.8. Team Collaboration Insights during Sprint
 
-La colaboración del equipo se documentará mediante las tareas, commits, pull requests y revisiones relacionados con los requisitos del Sprint 4. Los conteos utilizarán el periodo real de la iteración, en hora de Lima, e identificarán la rama de referencia utilizada.
+Durante el **Sprint 4**, el equipo registró cambios en el backend para mejorar la autenticación, la integración entre contextos, la persistencia, los perfiles y cooperativas, las suscripciones y el monitoreo satelital. La colaboración se evidencia en el desarrollo de ramas de funcionalidad y su integración en `develop`, según los archivos de commits, grafo y merges exportados del repositorio `dymbia-aplicaciones-web/sumaq-agro-platform`.
 
-| Integrante | Responsabilidad propuesta | Evidencia por registrar |
-| :--- | :--- | :--- |
-| Benjamin Solorzano | IAM y Subscriptions. | Tareas, commits, PR y revisiones del periodo. |
-| Miguel Sanca | Farming y Shared Kernel. | Tareas, commits, PR y revisiones del periodo. |
-| Yamil Tejada | Crop y AgroMonitoring. | Tareas, commits, PR y revisiones del periodo. |
-| Drago Duarte | Profiles y Cooperatives, sujeto a confirmación. | Tareas, commits, PR y revisiones del periodo. |
-| Jose Vargas | Certification, sujeto a confirmación. | Tareas, commits, PR y revisiones del periodo. |
+El corte analizado comprende desde el **22 de noviembre de 2026**, fecha de planificación registrada, hasta el **29 de noviembre de 2026 a las 14:18:32**, hora de Lima (`-05:00`), correspondiente al último commit de la exportación: `7ef1be4bfcb4ced10261c9e2213a85a351df55b4`. En este intervalo se identifican **147 commits únicos**: **137 commits de desarrollo y documentación** y **10 commits de integración (*merge*)**. Los registros disponibles tienen fechas del 26, 27 y 29 de noviembre. Este corte representa el avance exportado y no acredita por sí solo el cierre del sprint.
 
-Al finalizar la iteración se incorporarán los gráficos de contribución correspondientes, los resultados de la Sprint Review y los acuerdos de la retrospectiva. Las conclusiones deberán relacionar el trabajo realizado con el cumplimiento del objetivo y los criterios de aceptación del sprint.
+| Integrante | Landing Page | Web Application | Web Services |
+| :--- | ---: | ---: | ---: |
+| Solorzano Sullca, Benjamin | 23 | 24 | 69 |
+| Sanca Condori, Miguel | 12 | 34 | 15 |
+| Tejada Pumacayo, Yamil Jared | 23 | 34 | 49 |
+| Duarte Ruffner, Drago Derick | 42 | 24 | 4 |
+| Vargas Enriquez, Jose Carlos | 35 | 24 | 0 |
+| **Total** | **135** | **140** | **137** |
+
+El conteo de **Web Services** utiliza el campo de autor de Git, la fecha de confirmación (*committer date*) y excluye los merges. Se agrupan las identidades `YamilTejada` y `Yamil Tejada` bajo el mismo integrante. Las identidades `benjass2`, `Miguel` y `Drago0724` se relacionan con los integrantes registrados en el informe. **—** indica que todavía no se ha analizado el historial de ese producto; no equivale a cero contribuciones. El valor **0** de Jose Carlos indica que no se identificaron commits con su autoría en la exportación del backend para este corte; no permite concluir que no participó en otras actividades del sprint.
+
+##### Aportes registrados en el backend
+
+| Integrante | Evidencia del historial |
+| :--- | :--- |
+| **Solorzano Sullca, Benjamin** | Registró cambios en `feature/iam-connection`, `feature/align-shared-iam-with-guide`, `feature/route-correction` y `feature/update-subscription`. Los mensajes describen autenticación y autorización, recuperación de contraseñas, contratos entre contextos, servicios de Crop, migraciones, documentación OpenAPI y servicios de suscripciones y pagos. |
+| **Sanca Condori, Miguel** | Registró cambios en `feature/update-farming` y `feature/backend-synchronize-improvements`. Los mensajes incluyen agregados y servicios de campañas y egresos, fachadas de Farming, acceso a imágenes satelitales, permisos sobre parcelas, unidades de rendimiento y confirmación del checkout. |
+| **Tejada Pumacayo, Yamil Jared** | Registró cambios en `feature/update-profiles` y `feature/bug-fixes`. Los mensajes incluyen perfiles, cooperativas, socios, invitaciones y asignaciones de agrónomos, validación de recursos, controladores, persistencia y correcciones compartidas relacionadas con certificación y suscripciones. |
+| **Duarte Ruffner, Drago Derick** | Registró cambios en `feature/update-shared` y `feature/update-iam`. Los mensajes incluyen la configuración de persistencia, acciones posteriores a la confirmación de transacciones, mensajes de error y creación del perfil inicial durante el registro. |
+| **Vargas Enriquez, Jose Carlos** | No se identificaron commits con su autoría en el backend dentro del corte analizado. Sus aportes mediante tareas, revisiones, pruebas u otros repositorios deberán documentarse con las evidencias correspondientes. |
 
 
+El cuadro cuenta los commits del backend alcanzables desde la rama remota `develop`, cuya fecha de confirmación está entre el 22 y el 29 de noviembre de 2026, hora de Lima, según el corte exportado. El conteo excluye los *merge commits*: se identificaron **137 commits**, distribuidos entre Benjamin Solorzano (69), Miguel Sanca (15), Yamil Tejada (49) y Drago Duarte (4). No se identificaron commits con autoría de Jose Vargas en este corte. Se agruparon las identidades `YamilTejada` y `Yamil Tejada`. El conteo mide aportes registrados en Git; los gráficos públicos pueden diferir por la rama, el intervalo y la fecha de consulta.
+
+##### Landing Page
+
+El cuadro registra **135 commits** de la Landing Page durante el Sprint 4, según las cifras incorporadas por el equipo. El sitio se despliega en Vercel. La descripción de cambios por integrante deberá respaldarse con el historial correspondiente. [Historial de commits](https://github.com/dymbia-aplicaciones-web/sumaq-agro-website/commits/develop/) · [Insights de colaboradores](https://github.com/dymbia-aplicaciones-web/sumaq-agro-website/graphs/contributors)
+
+##### Web Application
+
+El cuadro registra **140 commits** de la Web Application durante el Sprint 4, según las cifras incorporadas por el equipo. La aplicación utiliza Vue, se integra con los servicios de ASP.NET Core y se despliega en Railway. La descripción de cambios por integrante deberá respaldarse con el historial correspondiente. [Historial de commits](https://github.com/dymbia-aplicaciones-web/sumaq-agro-web-app/commits/develop/) · [Insights de colaboradores](https://github.com/dymbia-aplicaciones-web/sumaq-agro-web-app/graphs/contributors)
+
+##### RESTful Web Services
+
+Benjamin Solorzano registró cambios en autenticación, autorización, recuperación de contraseñas, contratos entre contextos, servicios de Crop y suscripciones. Miguel Sanca trabajó en campañas, egresos, fachadas de Farming, servicios satelitales y confirmación del checkout. Yamil Tejada implementó cambios en perfiles, cooperativas, socios, invitaciones y asignaciones de agrónomos, además de correcciones compartidas. Drago Duarte actualizó componentes de persistencia, mensajes de error y el registro de usuarios con creación del perfil inicial. No se identificaron commits con autoría de Jose Vargas en el corte analizado; esto no descarta su participación en pruebas, revisiones u otras actividades. La sección 5.2.4.4 presenta los commits como evidencia de desarrollo. [Historial de commits](https://github.com/dymbia-aplicaciones-web/sumaq-agro-platform/commits/develop/) · [Insights de colaboradores](https://github.com/dymbia-aplicaciones-web/sumaq-agro-platform/graphs/contributors)
 
 ## 5.3. Validation Interviews.
 
@@ -2234,7 +2510,7 @@ El video "About the Product" presenta la propuesta de valor de SumaqAgro, el pro
 | Campo | Detalle |
 | :--- | :--- |
 | **Título del Video** | SumaqAgro: Accessible Precision Agriculture for Potato and Coffee Farmers |
-| **Nombre del archivo** | upc-pre-202620-1ASI073-2620-8130-dymbia-about-the-product-sprint-3.mp4 |
+| **Nombre del archivo** | upc-pre-202620-1ASI073-2620-8130-dymbia-about-the-product.mp4 |
 | **Duración** | 1 minuto 45 segundos |
 | **Fecha de Grabación** | 15/11/2026 |
 | **URL YouTube** | [https://youtu.be/QbSAPVPGZsU](https://youtu.be/QbSAPVPGZsU) |
