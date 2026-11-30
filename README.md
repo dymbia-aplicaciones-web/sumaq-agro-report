@@ -214,8 +214,8 @@ Official repository for managing, collaboratively writing, and sequentially comp
 * [Annexes](report/annexes/)
   * [Annex A: Student Outcome](report/annexes/annex-a-student-outcome.md)
   * [Annex B: Performance Report](report/annexes/annex-b-performance-report.md)
-  * [Annex C: Videos](report/annexes/annex-c-videos.md#anexo-c-videos)
-  * [Annex D: Heuristic Evaluation](report/annexes/annex-d-evaluation-based-on-heuristics.md#evaluación-de-user-experience-según-heurísticas)
+  * [Annex C: Videos](report/annexes/annex-c-videos.md)
+  * [Annex D: Heuristic Evaluation](report/annexes/annex-d-evaluation-based-on-heuristics.md)
 
 ---
 
