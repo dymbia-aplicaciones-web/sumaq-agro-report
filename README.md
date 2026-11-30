@@ -20,7 +20,7 @@ Official repository for managing, collaboratively writing, and sequentially comp
 
 ### Deployed Products
 
-- **Landing Page (Vercel Inc.):** [sumaqagro-landing-page.pages.dev](https://sumaqagro-website.vercel.app/)
+- **Landing Page (Vercel Inc.):** [sumaqagro-landing-page.pages.dev](https://sumaq-agro-website-web.vercel.app/)
 - **Web Application (Railway):** [sumaqagro-appweb.web.app](https://sumaqagro-appweb.web.app)
 - **RESTful API Documentation (Scalar):** [backend-production-9f5c96c9.up.railway.app](https://backend-production-9f5c96c9.up.railway.app/)
 
